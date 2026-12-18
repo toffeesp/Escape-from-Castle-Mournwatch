@@ -1,0 +1,59 @@
+name: Publish
+
+# Push a tag equal to the version in module-src/module.json (for example 1.0.0),
+# or run this workflow by hand from the Actions tab to publish the current version.
+on:
+  push:
+    tags:
+      - "*.*.*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Read module version
+        id: version
+        run: echo "version=$(node -p "require('./module-src/module.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Check tag matches module version
+        if: github.event_name == 'push'
+        env:
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          if [ "$TAG" != "$VERSION" ]; then
+            echo "Tag $TAG does not match module version $VERSION"
+            exit 1
+          fi
+
+      - name: Build scene
+        run: python tools/build_castle_scene.py
+
+      - name: Build module
+        env:
+          MODULE_REPO: ${{ github.repository }}
+        run: node tools/build-module.mjs
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.version }}
+          name: Escape from Castle Mornwatch ${{ steps.version.outputs.version }}
+          files: |
+            dist/release/module.json
+            dist/release/escape-from-castle-mornwatch.zip
+          fail_on_unmatched_files: true
