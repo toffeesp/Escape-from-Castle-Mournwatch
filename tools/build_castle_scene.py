@@ -27,23 +27,60 @@ TEXT = "#f3e9d2"
 TITLE = "#ecd9a0"
 
 # ---------------------------------------------------------------------------
-# Spaces. Rooms keep enlarged size. Corridors are 100 px wide (1 square).
+# Spaces. Rooms are 50% larger than the original layout. Every room, corridor and
+# door edge sits on a grid line (multiple of 100); corridors are exactly 1 square wide.
 # ---------------------------------------------------------------------------
 SPACES = {
-    "library":    (0, 400, 600, 1000),
-    "vault":      (0, 1000, 600, 1600),
-    "w_lib":      (600, 700, 800, 800),
-    "w_vault":    (600, 1050, 800, 1150),
-    "hall":       (800, 600, 1600, 1200),
-    "e_guard":    (1600, 700, 1800, 800),
-    "e_armory":   (1600, 1050, 1800, 1150),
-    "secret":     (600, 450, 1800, 550),
-    "crypt":      (950, 200, 1450, 450),
-    "guard":      (1800, 400, 2400, 1000),
-    "armory":     (1800, 1000, 2400, 1600),
-    "s_entrance": (1150, 1200, 1250, 1500),
-    "entrance":   (1000, 1500, 1400, 1800),
+    "library":    (0, 300, 900, 1200),
+    "vault":      (0, 1200, 900, 2100),
+    "w_lib":      (900, 800, 1100, 900),
+    "w_vault":    (900, 1400, 1100, 1500),
+    "hall":       (1100, 700, 2300, 1600),
+    "e_guard":    (2300, 800, 2500, 900),
+    "e_armory":   (2300, 1400, 2500, 1500),
+    "secret":     (900, 500, 2500, 600),
+    "crypt":      (1300, 100, 2100, 500),
+    "guard":      (2500, 300, 3400, 1200),
+    "armory":     (2500, 1200, 3400, 2100),
+    "s_entrance": (1600, 1600, 1700, 1900),
+    "entrance":   (1400, 1900, 2000, 2400),
 }
+
+# Room decor and room notes are authored in the original coordinates and mapped
+# into the enlarged layout: (original rect) -> new origin, scaled by SCALE.
+SCALE = 1.5
+ROOM_MAP = [
+    ((0, 400, 600, 1000), (0, 300)),          # library
+    ((0, 1000, 600, 1600), (0, 1200)),        # vault
+    ((800, 600, 1600, 1200), (1100, 700)),    # hall
+    ((1800, 400, 2400, 1000), (2500, 300)),   # guard
+    ((1800, 1000, 2400, 1600), (2500, 1200)), # armory
+    ((1000, 1500, 1400, 1800), (1400, 1900)), # entrance
+    ((950, 200, 1450, 450), (1300, 100)),     # crypt
+]
+
+def _room_at(x, y, margin=0):
+    best = None
+    for (x1, y1, x2, y2), origin in ROOM_MAP:
+        dx = max(x1 - x, 0, x - x2)
+        dy = max(y1 - y, 0, y - y2)
+        dist = math.hypot(dx, dy)
+        if best is None or dist < best[0]:
+            best = (dist, (x1, y1), origin)
+    if best[0] > margin:
+        raise ValueError(f"point ({x},{y}) is not inside a room")
+    return best[1], best[2]
+
+def _num(v):
+    return int(v) if float(v).is_integer() else round(v, 2)
+
+def MAP(x, y):
+    (ox, oy), (nx, ny) = _room_at(x, y)
+    return _num(nx + (x - ox) * SCALE), _num(ny + (y - oy) * SCALE)
+
+def _rect_text(key):
+    x1, y1, x2, y2 = SPACES[key]
+    return f"({x1},{y1})-({x2},{y2})"
 
 LIB = SPACES["library"]
 VAU = SPACES["vault"]
@@ -284,7 +321,7 @@ ROOM_NOTES = [
         "key": "crypt",
         "title": "Crypt",
         "read": "Stone coffins lie in cold alcoves. Bone piles and skull niches line the walls, and pale flames gutter in the dark. A funerary relief marks the north wall.",
-        "gm": "Reached only through the secret Library–Guard Hall passage. Door at (1150,450)-(1250,450). Three coffins hold former lords; the central lid is loose and hides a stamped signet ring. Funerary relief points to that coffin.",
+        "gm": "Reached only through the secret Library–Guard Hall passage. Door at (1600,500)-(1700,500). Three coffins hold former lords; the central lid is loose and hides a stamped signet ring. Funerary relief points to that coffin.",
         "x": 980, "y": 230, "w": 420, "h": 130
     }
 ]
@@ -312,78 +349,62 @@ def pillar(cx, cy, r=12):
 
 exterior = exterior_segments(SPACES)
 # Main entrance splits the south wall of the Entrance Hall.
-exterior = [s for s in exterior if not (s[1] == s[3] == 1800 and s[0] == 1000 and s[2] == 1400)]
-solid(1000, 1800, 1150, 1800)
-door(1150, 1800, 1250, 1800)
-solid(1250, 1800, 1400, 1800)
+ENT_X1, ENT_Y1, ENT_X2, ENT_Y2 = SPACES["entrance"]
+exterior = [s for s in exterior if not (s[1] == s[3] == ENT_Y2 and ENT_X1 <= s[0] and s[2] <= ENT_X2)]
+solid(1400, 2400, 1600, 2400)
+door(1600, 2400, 1700, 2400)
+solid(1700, 2400, 2000, 2400)
 for x1, y1, x2, y2 in exterior:
     solid(x1, y1, x2, y2)
 
 # Library <-> Vault
-solid(0, 1000, 250, 1000)
-door(250, 1000, 350, 1000)
-solid(350, 1000, 600, 1000)
+solid(0, 1200, 300, 1200)
+door(300, 1200, 400, 1200)
+solid(400, 1200, 900, 1200)
 
 # Guard Hall <-> Armory
-solid(1800, 1000, 2050, 1000)
-door(2050, 1000, 2150, 1000)
-solid(2150, 1000, 2400, 1000)
+solid(2500, 1200, 2900, 1200)
+door(2900, 1200, 3000, 1200)
+solid(3000, 1200, 3400, 1200)
 
-# Library east wall: secret passage mouth, regular corridor, vault side
-solid(600, 400, 600, 450)
-door(600, 450, 600, 550, flags=SECRET_DOOR_FLAGS, kind=2)
-solid(600, 550, 600, 700)
-door(600, 700, 600, 800)
-solid(600, 800, 600, 1000)
-solid(600, 1000, 600, 1050)
-door(600, 1050, 600, 1150, flags=TRAP_FLAGS)
-solid(600, 1150, 600, 1600)
+# Library east wall: secret passage mouth, regular corridor
+door(900, 500, 900, 600, flags=SECRET_DOOR_FLAGS, kind=2)
+door(900, 800, 900, 900)
+
+# Vault east wall: regular corridor, trapped exit door
+door(900, 1400, 900, 1500, flags=TRAP_FLAGS)
 
 # Crypt south wall: door from the secret corridor
-solid(950, 450, 1150, 450)
-door(1150, 450, 1250, 450, flags=CRYPT_DOOR_FLAGS)
-solid(1250, 450, 1450, 450)
+solid(1300, 500, 1600, 500)
+door(1600, 500, 1700, 500, flags=CRYPT_DOOR_FLAGS)
+solid(1700, 500, 2100, 500)
 
 # Great Hall west wall: two corridor mouths
-solid(800, 600, 800, 700)
-door(800, 700, 800, 800)
-solid(800, 800, 800, 1050)
-door(800, 1050, 800, 1150)
-solid(800, 1150, 800, 1200)
+door(1100, 800, 1100, 900)
+door(1100, 1400, 1100, 1500)
 
 # Great Hall east wall: two corridor mouths
-solid(1600, 600, 1600, 700)
-door(1600, 700, 1600, 800)
-solid(1600, 800, 1600, 1050)
-door(1600, 1050, 1600, 1150)
-solid(1600, 1150, 1600, 1200)
+door(2300, 800, 2300, 900)
+door(2300, 1400, 2300, 1500)
 
 # Guard and Armory west walls: secret passage mouth, regular corridor
-solid(1800, 400, 1800, 450)
-door(1800, 450, 1800, 550, flags=SECRET_DOOR_FLAGS, kind=2)
-solid(1800, 550, 1800, 700)
-door(1800, 700, 1800, 800)
-solid(1800, 800, 1800, 1000)
-solid(1800, 1000, 1800, 1050)
-door(1800, 1050, 1800, 1150)
-solid(1800, 1150, 1800, 1600)
+door(2500, 500, 2500, 600, flags=SECRET_DOOR_FLAGS, kind=2)
+door(2500, 800, 2500, 900)
+door(2500, 1400, 2500, 1500)
 
 # Great Hall -> Entrance Hall corridor
-solid(800, 1200, 1150, 1200)
-door(1150, 1200, 1250, 1200)
-solid(1250, 1200, 1600, 1200)
-solid(1000, 1500, 1150, 1500)
-door(1150, 1500, 1250, 1500)
-solid(1250, 1500, 1400, 1500)
+door(1600, 1600, 1700, 1600)
+door(1600, 1900, 1700, 1900)
 
-# Inner vault
-icx1, icy1, icx2, icy2 = 120, 1250, 420, 1350
-solid(icx1, icy1, icx2, icy1)
-solid(icx1, icy1, icx1, icy2)
-solid(icx2, icy1, icx2, icy2)
-solid(icx1, icy2, 240, icy2)
-door(240, icy2, 300, icy2, flags=VAULT_DOOR_FLAGS, ds=2)  # locked until the seals are solved
-solid(300, icy2, icx2, icy2)
+# Inner vault: a 4x2 square chamber on grid lines; its door is one square wide
+IV_X1, IV_Y1, IV_X2, IV_Y2 = 200, 1600, 600, 1800
+IV_DX1, IV_DX2 = 300, 400
+solid(IV_X1, IV_Y1, IV_X2, IV_Y1)
+solid(IV_X1, IV_Y1, IV_X1, IV_Y2)
+solid(IV_X2, IV_Y1, IV_X2, IV_Y2)
+solid(IV_X1, IV_Y2, IV_DX1, IV_Y2)
+door(IV_DX1, IV_Y2, IV_DX2, IV_Y2, flags=VAULT_DOOR_FLAGS, ds=2)  # locked until the seals are solved
+solid(IV_DX2, IV_Y2, IV_X2, IV_Y2)
 
 # ---------------------------------------------------------------------------
 # Drawings
@@ -395,23 +416,32 @@ lights = []
 for x1, y1, x2, y2 in exterior:
     drawings.append(line(x1 + 14, y1 + 14, x2 + 14, y2 + 14, "#000000", 20, alpha=0.5))
 
+CORRIDOR_FLOORS = {
+    "w_lib":      SPACES["w_lib"] + ("#2d2a26",),
+    "w_vault":    SPACES["w_vault"] + ("#2d2a26",),
+    "e_guard":    SPACES["e_guard"] + ("#2d2a26",),
+    "e_armory":   SPACES["e_armory"] + ("#2d2a26",),
+    "secret":     SPACES["secret"] + ("#241d2a",),
+    "s_entrance": SPACES["s_entrance"] + ("#2d2a26",),
+}
+for x1, y1, x2, y2, c in CORRIDOR_FLOORS.values():
+    drawings.append(rect(x1, y1, x2 - x1, y2 - y1, c, stroke="#000000", sw=0))
+
+# Everything from here to the "end of room decor" marker is authored in the
+# original room coordinates and remapped into the enlarged rooms afterwards.
+room_decor_start = len(drawings)
+room_light_start = len(lights)
+
 FLOORS = {
     "library":    (0, 400, 600, 600, "#3d2b1f"),
     "vault":      (0, 1000, 600, 600, "#2a2733"),
-    "w_lib":      (600, 700, 200, 100, "#2d2a26"),
-    "w_vault":    (600, 1050, 200, 100, "#2d2a26"),
     "hall":       (800, 600, 800, 600, "#4a4038"),
-    "e_guard":    (1600, 700, 200, 100, "#2d2a26"),
-    "e_armory":   (1600, 1050, 200, 100, "#2d2a26"),
-    "secret":     (600, 450, 1200, 100, "#241d2a"),
-    "crypt":      (950, 200, 500, 250, "#2b2a31"),
     "guard":      (1800, 400, 600, 600, "#393a3f"),
     "armory":     (1800, 1000, 600, 600, "#33373a"),
-    "s_entrance": (1150, 1200, 100, 300, "#2d2a26"),
-    "entrance":   (1000, 1500, 400, 300, "#423a31"),
 }
 for x, y, w, h, c in FLOORS.values():
     drawings.append(rect(x, y, w, h, c, stroke="#000000", sw=0))
+FLOOR_FILL_AT = len(drawings)
 
 for py in range(425, 1000, 25):
     drawings.append(line(0, py, 600, py, "#000000", 1, alpha=0.3))
@@ -423,7 +453,6 @@ for px in range(850, 1600, 50):
     drawings.append(line(px, 600, px, 1200, "#000000", 1, alpha=0.18))
 for py in range(650, 1200, 50):
     drawings.append(line(800, py, 1600, py, "#000000", 1, alpha=0.18))
-drawings.append(rect(icx1, icy1, icx2 - icx1, icy2 - icy1, "#1d1a24", stroke="#000000", sw=0))
 
 SHOW_LABELS = True
 deco = random.Random(42)
@@ -1047,6 +1076,7 @@ wall_sconce(588, 620, facing="w")
 wall_sconce(588, 880, facing="w")
 
 # --- Vault ---
+icx1, icy1, icx2, icy2 = 120, 1250, 420, 1350
 coin_chest(icx1 + 30, icy1 + 20, 70, 36)
 coin_chest(icx2 - 100, icy1 + 20, 70, 36)
 gold_pile((icx1 + icx2) / 2, icy1 + 40, 90, 40)
@@ -1074,7 +1104,7 @@ drawings.append(label("The inner door wakes only to the ordered lights.",
                       40, 1224, 340, 20, fs=12, tc="#ffd27f"))
 
 gm = label(
-    "GM: Seals order Sun → Moon → Star. Correct order unlocks the inner vault door (240,1350)-(300,1350). Wrong order: alarm; seals reset.",
+    "GM: Seals order Sun → Moon → Star. Correct order unlocks the inner vault door (300,1800)-(400,1800). Wrong order: alarm; seals reset.",
     40, 1370, 360, 40, fs=12, tc="#ff9a9a", hidden=True
 )
 gm["flags"][SCOPE] = {"puzzle": PUZZLE_ID, "solution": SOLUTION, "gmOnly": True}
@@ -1095,7 +1125,7 @@ shield_rack(2355, 580, 30, 180)
 banner(2140, 404, 40, 60)
 for cx in (1920, 2060):
     for cy in (520, 820):
-        pillar(cx, cy)
+        pillar(*MAP(cx, cy), r=18)
 torch(1815, 440)
 torch(2385, 440)
 torch(2130, 960)
@@ -1155,16 +1185,6 @@ framed_panel(830, 1080, 90, 55, "Orders", ("West watch", "East watch"))
 wall_sconce(815, 850, facing="e")
 wall_sconce(1590, 930, facing="w")
 
-# --- Corridors ---
-for x, y, w, h in [(600, 700, 200, 100), (600, 1050, 200, 100),
-                   (1600, 700, 200, 100), (1600, 1050, 200, 100),
-                   (1150, 1200, 100, 300)]:
-    cx, cy = x + w / 2, y + h / 2
-    lights.append(light(cx, cy, 12, 5, "#ffb86b", anim="torch", speed=3, intensity=2))
-rug(1165, 1230, 70, 240, fill="#5a2a1a")
-wall_sconce(700, 455, facing="s", color="#b26bff")
-wall_sconce(1700, 455, facing="s", color="#b26bff")
-
 # --- Entrance Hall ---
 rug(1100, 1600, 200, 60)
 bench(1012, 1610, 26, 90)
@@ -1179,6 +1199,55 @@ tapestry(1310, 1510, 70, 80, fill="#6e1c1c")
 relief(1180, 1520, 60, 60, "shield")
 wall_sconce(1005, 1570, facing="e")
 wall_sconce(1395, 1570, facing="w")
+
+drawings += [
+    plaque("Library", 16, 414, 150),
+    plaque("Vault", 16, 1014, 130),
+    plaque("Guard Hall", 1816, 414, 190),
+    plaque("Armory", 1816, 1014, 150),
+    plaque("Great Hall", 816, 614, 200),
+    plaque("Entrance Hall", 1016, 1514, 220),
+    label("Inner vault door", 200, 1360, 120, 22, fs=13, tc="#ffd27f", hidden=True),
+]
+
+def remap_drawing(d):
+    s = d["shape"]
+    (ox, oy), (nx, ny) = _room_at(d["x"] + s["width"] / 2, d["y"] + s["height"] / 2, margin=40)
+    d["x"] = _num(nx + (d["x"] - ox) * SCALE)
+    d["y"] = _num(ny + (d["y"] - oy) * SCALE)
+    s["width"] = _num(s["width"] * SCALE)
+    s["height"] = _num(s["height"] * SCALE)
+    s["points"] = [_num(p * SCALE) for p in s["points"]]
+    d["fontSize"] = int(round(d["fontSize"] * SCALE))
+
+def remap_light(l):
+    (ox, oy), (nx, ny) = _room_at(l["x"], l["y"])
+    l["x"] = _num(nx + (l["x"] - ox) * SCALE)
+    l["y"] = _num(ny + (l["y"] - oy) * SCALE)
+    l["config"]["bright"] = _num(l["config"]["bright"] * SCALE)
+    l["config"]["dim"] = _num(l["config"]["dim"] * SCALE)
+
+for d in drawings[room_decor_start:]:
+    remap_drawing(d)
+for l in lights[room_light_start:]:
+    remap_light(l)
+
+# Floors whose rooms are already in final coordinates, drawn above the room floors
+drawings[FLOOR_FILL_AT:FLOOR_FILL_AT] = [
+    rect(1300, 100, 800, 400, "#2b2a31", stroke="#000000", sw=0),
+    rect(1400, 1900, 600, 500, "#423a31", stroke="#000000", sw=0),
+    rect(IV_X1, IV_Y1, IV_X2 - IV_X1, IV_Y2 - IV_Y1, "#1d1a24", stroke="#000000", sw=0),
+]
+
+# --- Corridors (new coordinates, each one square wide on grid lines) ---
+for x, y, w, h in [(900, 800, 200, 100), (900, 1400, 200, 100),
+                   (2300, 800, 200, 100), (2300, 1400, 200, 100),
+                   (1600, 1600, 100, 300)]:
+    cx, cy = x + w / 2, y + h / 2
+    lights.append(light(cx, cy, 12, 5, "#ffb86b", anim="torch", speed=3, intensity=2))
+rug(1615, 1630, 70, 240, fill="#5a2a1a")
+wall_sconce(1000, 505, facing="s", color="#b26bff")
+wall_sconce(2400, 505, facing="s", color="#b26bff")
 
 # Structure on top
 for cx, cy, r in pillars:
@@ -1210,32 +1279,28 @@ for x1, y1, x2, y2, flags, kind in door_lines:
         drawings.append(outline(x - 4, y - 4, w + 8, h + 8, "#7fd4ff", 3, hidden=True))
 
 drawings += [
-    plaque("Library", 16, 414, 150),
-    plaque("Vault", 16, 1014, 130),
-    plaque("Guard Hall", 1816, 414, 190),
-    plaque("Armory", 1816, 1014, 150),
-    plaque("Great Hall", 816, 614, 200),
-    plaque("Entrance Hall", 1016, 1514, 220),
-    label("West corridor", 610, 810, 180, 20, fs=12, tc="#cbbfa6"),
-    label("East corridor", 1610, 810, 180, 20, fs=12, tc="#cbbfa6"),
+    label("West corridor", 910, 810, 180, 20, fs=12, tc="#cbbfa6"),
+    label("East corridor", 2310, 810, 180, 20, fs=12, tc="#cbbfa6"),
 ]
 
 drawings += [
-    label("⚠ TRAP: poison needle\n(DC15 Perc/Thievery, 2d6 poison)", 612, 1000, 260, 40,
+    label("⚠ TRAP: poison needle\n(DC15 Perc/Thievery, 2d6 poison)", 912, 1340, 260, 40,
           fs=14, tc="#ff8080", hidden=True),
-    label("Trapped vault exit door", 612, 1060, 180, 22, fs=13, tc="#ffaaaa", hidden=True),
-    label("Inner vault door", 200, 1360, 120, 22, fs=13, tc="#ffd27f", hidden=True),
+    label("Trapped vault exit door", 912, 1510, 180, 22, fs=13, tc="#ffaaaa", hidden=True),
 ]
 
 for note in ROOM_NOTES:
+    note["x"], note["y"] = MAP(note["x"], note["y"])
+    note["w"] = _num(note["w"] * SCALE)
+    note["h"] = _num(note["h"] * SCALE)
     drawings.append(gm_note(note))
 
 drawings.append(label(
-    "SECRET: Library ↔ Guard Hall passage (600,450)-(1800,550).\n"
-    "Secret doors: west (600,450)-(600,550), east (1800,450)-(1800,550).\n"
-    "Crypt door: north at (1150,450)-(1250,450).\n"
+    "SECRET: Library ↔ Guard Hall passage (900,500)-(2500,600).\n"
+    "Secret doors: west (900,500)-(900,600), east (2500,500)-(2500,600).\n"
+    "Crypt door: north at (1600,500)-(1700,500).\n"
     "DC 20 Perception to spot from either room.",
-    650, 455, 1100, 75, fs=12, tc="#d9a6ff", hidden=True
+    950, 610, 1100, 75, fs=12, tc="#d9a6ff", hidden=True
 ))
 
 for i, d in enumerate(drawings):
@@ -1247,8 +1312,8 @@ scene = {
     "active": False, "navigation": True, "navOrder": 0, "navName": "",
     "background": {"src": None, "scaleX": 1, "scaleY": 1, "offsetX": 0, "offsetY": 0, "rotation": 0, "tint": None},
     "foregroundElevation": 20, "foreground": None, "thumb": None,
-    "width": 2500, "height": 1900, "padding": 0.1,
-    "initial": {"x": 1200, "y": 1100, "scale": 0.4},
+    "width": 3500, "height": 2500, "padding": 0.1,
+    "initial": {"x": 1700, "y": 1250, "scale": 0.3},
     "backgroundColor": "#121110",
     "grid": {"type": 1, "size": 100, "color": "#000000", "alpha": 0.3, "distance": 5, "units": "ft"},
     "tokenVision": True,
@@ -1266,33 +1331,33 @@ scene = {
     "ownership": {"default": 0},
     "flags": {
         SCOPE: {
-            "version": 10,
-            "description": "5 rooms plus entrance hall and crypt, linked by corridors. Library and Vault adjacent; Guard Hall and Armory adjacent. Entrance Hall leads to Great Hall. Vault exit door to Great Hall trapped. Vault has rune-seal puzzle. Hidden secret corridor links Library to Guard Hall and opens into a crypt. Wall decorations added and described in the seven GM room notes.",
+            "version": 12,
+            "description": "5 rooms plus entrance hall and crypt, linked by corridors. Library and Vault adjacent; Guard Hall and Armory adjacent. Entrance Hall leads to Great Hall. Vault exit door to Great Hall trapped. Vault has rune-seal puzzle. Hidden secret corridor links Library to Guard Hall and opens into a crypt. Rooms are 50% larger than v10; corridors are 1 square (100 px) wide and sit on grid lines. Wall decorations added and described in the seven GM room notes.",
             "rooms": {
-                "1": "Library (0,400)-(600,1000)",
-                "2": "Guard Hall (1800,400)-(2400,1000)",
-                "3": "Armory (1800,1000)-(2400,1600)",
-                "4": "Great Hall (800,600)-(1600,1200)",
-                "5": "Vault (0,1000)-(600,1600)",
-                "6": "Entrance Hall (1000,1500)-(1400,1800)",
-                "7": "Crypt (950,200)-(1450,450)",
-                "corridors": "W library (600,700)-(800,800); W vault (600,1050)-(800,1150); E guard (1600,700)-(1800,800); E armory (1600,1050)-(1800,1150); S entrance (1150,1200)-(1250,1500); secret (600,450)-(1800,550); crypt door (1150,450)-(1250,450)"
+                "1": "Library " + _rect_text("library"),
+                "2": "Guard Hall " + _rect_text("guard"),
+                "3": "Armory " + _rect_text("armory"),
+                "4": "Great Hall " + _rect_text("hall"),
+                "5": "Vault " + _rect_text("vault"),
+                "6": "Entrance Hall " + _rect_text("entrance"),
+                "7": "Crypt " + _rect_text("crypt"),
+                "corridors": f"W library {_rect_text('w_lib')}; W vault {_rect_text('w_vault')}; E guard {_rect_text('e_guard')}; E armory {_rect_text('e_armory')}; S entrance {_rect_text('s_entrance')}; secret {_rect_text('secret')}; crypt door (1600,500)-(1700,500)"
             },
             "roomNotes": ROOM_NOTES,
             "secretCorridor": {
                 "id": "library-guard-secret",
                 "name": "Hidden passage between Library and Guard Hall",
-                "bounds": [600, 450, 1800, 550],
+                "bounds": list(SPACES["secret"]),
                 "doors": [
-                    {"side": "Library", "c": [600, 450, 600, 550]},
-                    {"side": "Guard Hall", "c": [1800, 450, 1800, 550]}
+                    {"side": "Library", "c": [900, 500, 900, 600]},
+                    {"side": "Guard Hall", "c": [2500, 500, 2500, 600]}
                 ],
                 "perceptionDC": 20,
                 "crypt": {
                     "id": "castle-crypt",
                     "name": "Crypt",
-                    "bounds": [950, 200, 1450, 450],
-                    "door": [1150, 450, 1250, 450]
+                    "bounds": list(SPACES["crypt"]),
+                    "door": [1600, 500, 1700, 500]
                 }
             },
             "wallDecor": {
@@ -1308,11 +1373,11 @@ scene = {
                 "clue": "Dawn - Dusk - Guide",
                 "solutionHash": "0x63be7036",
                 "seals": [
-                    {"rune": "sun", "glyph": "☀", "x": 70, "y": 1080, "order": 1},
-                    {"rune": "moon", "glyph": "☾", "x": 300, "y": 1080, "order": 2},
-                    {"rune": "star", "glyph": "✦", "x": 530, "y": 1080, "order": 3}
+                    {"rune": "sun", "glyph": "☀", "x": MAP(70, 1080)[0], "y": MAP(70, 1080)[1], "order": 1},
+                    {"rune": "moon", "glyph": "☾", "x": MAP(300, 1080)[0], "y": MAP(300, 1080)[1], "order": 2},
+                    {"rune": "star", "glyph": "✦", "x": MAP(530, 1080)[0], "y": MAP(530, 1080)[1], "order": 3}
                 ],
-                "unlocks": "Inner vault door (240,1350)-(300,1350)",
+                "unlocks": "Inner vault door (300,1800)-(400,1800)",
                 "failure": "Alarm; seals reset."
             }
         }
