@@ -43,13 +43,13 @@
     }
   },
   "environment": {
-    "darknessLevel": 0.6,
+    "darknessLevel": 0.56,
     "darknessLock": false,
     "globalLight": {
       "enabled": true,
-      "alpha": 0.32,
+      "alpha": 0.3,
       "bright": false,
-      "color": "#9fb6d8",
+      "color": "#a8e6d2",
       "coloration": 1,
       "luminosity": 0,
       "saturation": 0,
@@ -69,7 +69,7 @@
       "shadows": 0
     },
     "dark": {
-      "hue": 0.64,
+      "hue": 0.5,
       "intensity": 0,
       "luminosity": -0.3,
       "saturation": 0,

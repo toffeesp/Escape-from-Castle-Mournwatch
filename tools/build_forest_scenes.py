@@ -967,7 +967,7 @@ def trail(stage_id, order, goal, read, gm, prev="", nxt="", prev_label="", next_
 # ===========================================================================
 def build_hunters_gate():
     b = SceneBuilder(201, "hunters-gate", 2200, 1600, nav_order=10)
-    b.environment = env(0.42, 0.45, "#d8c4e8")
+    b.environment = env(0.4, 0.42, "#ffd2a8", moon_hue=0.7)
     b.initial = {"x": 1080, "y": 1120, "scale": 0.47}
     W, H = b.width, b.height
     gaps = {"south": [(1000, 1200)], "north": [(460, 580)]}
@@ -1305,7 +1305,7 @@ def build_broken_bridge():
 # ===========================================================================
 def build_tangled_hollow():
     b = SceneBuilder(203, "tangled-hollow", 2200, 1600, nav_order=12)
-    b.environment = env(0.6, 0.32, "#9fb6d8")
+    b.environment = env(0.56, 0.3, "#a8e6d2", moon_hue=0.5)
     b.initial = {"x": 1100, "y": 860, "scale": 0.45}
     W, H = b.width, b.height
     gaps = {"south": [(500, 640)], "north": [(1600, 1740)]}
@@ -1688,7 +1688,7 @@ WARDEN_WALL_FLAGS = {
 
 def build_wardens_gate():
     b = SceneBuilder(205, "wardens-gate", 2200, 1600, nav_order=14)
-    b.environment = env(0.5, 0.42, "#d8c8e8")
+    b.environment = env(0.46, 0.4, "#f6d6c0", moon_hue=0.8)
     b.initial = {"x": 1080, "y": 900, "scale": 0.46}
     W, H = b.width, b.height
     gaps = {"south": [(1020, 1180)], "north": [(1020, 1180)]}
