@@ -1,6 +1,6 @@
 # Escape from Castle Mournwatch
 
-A two-part adventure for Foundry VTT (v12-v13), packaged as a module.
+A two-part adventure for Foundry VTT (v14+), packaged as a module.
 
 ## Contents
 

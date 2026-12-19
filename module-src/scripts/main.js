@@ -24,7 +24,7 @@
    macro without its scene is allowed, but the puzzle needs the scene to open
    its thorn gate.
 
-   Foundry v12 - v13.
+   Foundry v14+.
    ========================================================================== */
 
 const MODULE_ID = "escape-from-castle-mournwatch";
