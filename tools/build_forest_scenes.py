@@ -1233,6 +1233,8 @@ def build_broken_bridge():
     b.add_light(1710, 1200, 24, 6, "#7ad49a", anim="pulse", alpha=0.3, speed=2, intensity=2)
     b.add_light(550, 800, 18, 4, "#8fd8ef", anim="pulse", alpha=0.22, speed=3, intensity=1.5)
     b.add_light(1960, 800, 16, 4, "#8fd8ef", anim="pulse", alpha=0.2, speed=3, intensity=1.5)
+    b.add_light(1120, 648, 14, 4, "#ffb86b", anim="torch", alpha=0.35, speed=3, intensity=2)
+    b.add_light(1280, 952, 14, 4, "#ffb86b", anim="torch", alpha=0.35, speed=3, intensity=2)
 
     # Scatter ground + trees
     avoid_rects = [(1520, 1040, 400, 360), (300, 1000, 380, 300), (1860, 980, 200, 380), (1050, 920, 300, 180)]
@@ -1803,6 +1805,8 @@ def build_wardens_gate():
     # Braziers at the gate + lights
     b.brazier(915, 372)
     b.brazier(1285, 372)
+    b.add_light(994, 296, 14, 4, "#ffd27f", anim="torch", alpha=0.35, speed=3, intensity=2)
+    b.add_light(1206, 296, 14, 4, "#ffd27f", anim="torch", alpha=0.35, speed=3, intensity=2)
     for gx, gy, col in ((700, 900, "#e8ffb0"), (1540, 980, "#e8ffb0"), (1240, 1280, "#cfe4ff"), (480, 980, "#ffd27f"), (1740, 1000, "#ffd27f")):
         b.add_light(gx, gy, 8, 2, col, anim="pulse", alpha=0.26, speed=3, intensity=1.5)
 
