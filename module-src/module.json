@@ -1,8 +1,8 @@
 {
   "id": "escape-from-castle-mornwatch",
   "title": "Escape from Castle Mornwatch",
-  "description": "A castle adventure map for Foundry VTT: Library with a trapped exit and a spellbook pedestal, Vault with the Seals of the Three Lights puzzle, Guard Hall, Armory, Great Hall, Entrance Hall and a hidden crypt. Walls, doors, lights and furniture included.",
-  "version": "1.0.1",
+  "description": "A two-part adventure for Foundry VTT. Part 1: Castle Mornwatch — a Library with a trapped exit and spellbook pedestal, Vault with the Seals of the Three Lights rune puzzle, Guard Hall, Armory, Great Hall, Entrance Hall and hidden crypt, plus the Vault Seals macro. Part 2: Mornwatch Wood — five linked forest scenes with encounters, hazards and puzzles (The Hunter's Gate, The Broken Bridge, The Tangled Hollow, The Lantern Glade, The Warden's Gate), plus the Lantern Glade and Forest Trail macros. Walls, doors, lights, furniture, terrain and GM notes included.",
+  "version": "1.1.0",
   "authors": [
     {
       "name": "toffeesp"

@@ -1,27 +1,91 @@
 /* ============================================================================
    FOUNDRY VTT MODULE - Escape from Castle Mornwatch
 
-   Imports the Castle Mornwatch scene and the Vault Seals macro into the
-   world. The active GM is asked once per module version. Existing documents
-   are kept unless the GM chooses to replace them.
+   Imports the adventure content into the world: Castle Mornwatch and the
+   Vault Seals puzzle macro (Part 1), plus the five Mornwatch Wood scenes and
+   the Lantern Glade and Forest Trail macros (Part 2). The active GM is asked
+   once per module version. Existing documents are kept unless the GM chooses
+   to replace them.
+
+   Content:
+     Part 1  Castle Mornwatch (scene), Vault Seals (macro)
+     Part 2  Mornwatch Wood — The Hunter's Gate, The Broken Bridge,
+             The Tangled Hollow, The Lantern Glade, The Warden's Gate
+             (scenes), Lantern Glade and Forest Trail (macros)
 
    Console API (GM):
      game.castleMornwatch.open()     show the import dialog
      game.castleMornwatch.import({ scene: true, macro: true, replace: false })
+     game.castleMornwatch.import({ scene: ["lantern-glade"], macro: ["lantern-glade"], replace: true })
+
+   In the import() options, scene and macro accept a boolean (true = every
+   item in that group) or an array of content keys, names or file paths.
+   Dependencies are not resolved automatically: importing the Lantern Glade
+   macro without its scene is allowed, but the puzzle needs the scene to open
+   its thorn gate.
 
    Foundry v12 - v13.
    ========================================================================== */
 
 const MODULE_ID = "escape-from-castle-mornwatch";
 const IMPORTED_KEY = "importedVersion";
-const SCENE_NAME = "Castle Mornwatch";
-const MACRO_NAME = "Vault Seals";
-const MACRO_ALIASES = ["Vault Seals", "vault-seals", "Seals of the Three Lights"];
 const FOLDER_NAME = "Castle Mornwatch";
+
+const SCENES = [
+  {
+    key: "castle", part: 1, name: "Castle Mornwatch",
+    file: "scenes/castle-mornwatch.json"
+  },
+  {
+    key: "hunters-gate", part: 2, name: "Mornwatch Wood — The Hunter's Gate",
+    file: "scenes/forest-hunters-gate.json"
+  },
+  {
+    key: "broken-bridge", part: 2, name: "Mornwatch Wood — The Broken Bridge",
+    file: "scenes/forest-broken-bridge.json"
+  },
+  {
+    key: "tangled-hollow", part: 2, name: "Mornwatch Wood — The Tangled Hollow",
+    file: "scenes/forest-tangled-hollow.json"
+  },
+  {
+    key: "lantern-glade", part: 2, name: "Mornwatch Wood — The Lantern Glade",
+    file: "scenes/forest-lantern-glade.json"
+  },
+  {
+    key: "wardens-gate", part: 2, name: "Mornwatch Wood — The Warden's Gate",
+    file: "scenes/forest-wardens-gate.json"
+  }
+];
+
+const MACROS = [
+  {
+    key: "vault-seals", part: 1, name: "Vault Seals",
+    file: "macros/vault-seals.js",
+    aliases: ["Vault Seals", "vault-seals", "Seals of the Three Lights"],
+    img: "icons/svg/sun.svg"
+  },
+  {
+    key: "lantern-glade", part: 2, name: "Lantern Glade",
+    file: "macros/lantern-glade.js",
+    aliases: ["Lantern Glade", "lantern-glade", "The Lantern Glade"],
+    img: "icons/svg/sun.svg"
+  },
+  {
+    key: "forest-trail", part: 2, name: "Forest Trail",
+    file: "macros/forest-trail.js",
+    aliases: ["Forest Trail", "forest-trail", "Mornwatch Wood Trail"],
+    img: "icons/svg/compass.svg"
+  }
+];
 
 const levels = () => CONST.DOCUMENT_OWNERSHIP_LEVELS ?? { NONE: 0, LIMITED: 1, OBSERVER: 2, OWNER: 3 };
 const normalize = (s) => String(s ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
 const moduleVersion = () => game.modules.get(MODULE_ID)?.version ?? "";
+const escapeText = (s) => {
+  const e = foundry.utils?.escapeHTML;
+  return e ? e(String(s ?? "")) : String(s ?? "");
+};
 
 async function fetchAsset(path, as = "text") {
   const url = new URL(`../${path}`, import.meta.url);
@@ -31,15 +95,23 @@ async function fetchAsset(path, as = "text") {
   return as === "json" ? response.json() : (await response.text()).replace(/\r\n/g, "\n");
 }
 
-const findScene = () => game.scenes?.find((s) => s.name === SCENE_NAME) ?? null;
+function findSceneByName(name) {
+  return game.scenes?.find?.((s) => s.name === name) ?? null;
+}
 
-function findMacro() {
+function findMacro(item) {
   const all = game.macros?.contents ?? [];
-  for (const name of MACRO_ALIASES.map(normalize)) {
-    const hit = all.find((m) => normalize(m.name) === name);
-    if (hit) return hit;
-  }
-  return null;
+  const names = [item.name, ...(item.aliases ?? [])].map(normalize);
+  return all.find((m) => names.includes(normalize(m.name))) ?? null;
+}
+
+function selectedItems(items, selector) {
+  if (selector === true) return [...items];
+  if (!selector) return [];
+  const wanted = new Set((Array.isArray(selector) ? selector : [selector]).map(normalize));
+  return items.filter((item) =>
+    [item.key, item.name, item.file, ...(item.aliases ?? [])].some((v) => wanted.has(normalize(v)))
+  );
 }
 
 async function folderFor(type) {
@@ -53,8 +125,8 @@ async function folderFor(type) {
   }
 }
 
-// The scene file is plain data. Ids, authors and stats are reassigned here so
-// it imports cleanly into any world.
+// Scene files are plain data. Ids, authors and stats are reassigned here so
+// they import cleanly into any world.
 function prepareScene(data, folder) {
   const scene = foundry.utils.deepClone(data);
   delete scene._id;
@@ -71,11 +143,11 @@ function prepareScene(data, folder) {
   return scene;
 }
 
-async function importScene(replace) {
-  const existing = findScene();
+async function importScene(item, replace) {
+  const existing = findSceneByName(item.name);
   if (existing && !replace) return "kept";
 
-  const data = await fetchAsset("scenes/castle-mornwatch.json", "json");
+  const data = await fetchAsset(item.file, "json");
   const folder = await folderFor("Scene");
   if (existing) await existing.delete();
 
@@ -84,14 +156,14 @@ async function importScene(replace) {
     const thumb = await scene.createThumbnail();
     if (thumb?.thumb) await scene.update({ thumb: thumb.thumb });
   } catch (err) {
-    console.warn(`${MODULE_ID} | thumbnail not created:`, err);
+    console.warn(`${MODULE_ID} | thumbnail not created for "${item.name}":`, err);
   }
   return existing ? "replaced" : "created";
 }
 
-async function importMacro(replace) {
-  const command = await fetchAsset("macros/vault-seals.js");
-  const existing = findMacro();
+async function importMacro(item, replace) {
+  const command = await fetchAsset(item.file);
+  const existing = findMacro(item);
 
   if (existing) {
     if (!replace) return "kept";
@@ -101,9 +173,9 @@ async function importMacro(replace) {
 
   const folder = await folderFor("Macro");
   await Macro.create({
-    name: MACRO_NAME,
+    name: item.name,
     type: "script",
-    img: "icons/svg/sun.svg",
+    img: item.img,
     command,
     folder: folder?.id ?? null,
     ownership: { default: levels().OBSERVER }
@@ -111,34 +183,48 @@ async function importMacro(replace) {
   return "created";
 }
 
+function statusOf(doc) {
+  return doc ? "already in this world" : "will be created";
+}
+
 function dialogContent() {
-  const scene = findScene();
-  const macro = findMacro();
-  const state = (doc) => (doc ? "already in this world" : "will be created");
+  const row = (type, item, doc) => `
+    <label style="display:flex;gap:6px;align-items:center">
+      <input type="checkbox" name="${type}:${escapeText(item.key)}" checked />
+      <span>${type === "scene" ? "Scene" : "Macro"} "${escapeText(item.name)}" <span style="opacity:.65">(${statusOf(doc)})</span></span>
+    </label>`;
+  const heading = (text) => `<div style="font-weight:700;font-size:.8em;text-transform:uppercase;letter-spacing:.06em;opacity:.65;margin-top:4px">${escapeText(text)}</div>`;
+
+  const sceneRows = SCENES.map((s) => row("scene", s, findSceneByName(s.name))).join("");
+  const macroRows = MACROS.map((m) => row("macro", m, findMacro(m))).join("");
+
   return `
-    <div style="display:flex;flex-direction:column;gap:8px">
-      <p style="margin:0">Escape from Castle Mornwatch ${foundry.utils.escapeHTML(moduleVersion())}</p>
-      <label style="display:flex;gap:6px;align-items:center">
-        <input type="checkbox" name="scene" checked /> Scene "${SCENE_NAME}" (${state(scene)})
-      </label>
-      <label style="display:flex;gap:6px;align-items:center">
-        <input type="checkbox" name="macro" checked /> Macro "${MACRO_NAME}" (${state(macro)})
-      </label>
-      <label style="display:flex;gap:6px;align-items:center">
+    <div style="display:flex;flex-direction:column;gap:6px;max-height:60vh;overflow:auto;padding-right:4px">
+      <p style="margin:0">Escape from Castle Mornwatch ${escapeText(moduleVersion())}</p>
+      <p style="margin:0;font-size:.9em;opacity:.8">Part 1 is the castle and Vault Seals. Part 2 adds the five Mornwatch Wood scenes, Lantern Glade and Forest Trail.</p>
+      ${heading("Scenes")}
+      ${sceneRows}
+      ${heading("Macros")}
+      ${macroRows}
+      <label style="display:flex;gap:6px;align-items:center;margin-top:6px">
         <input type="checkbox" name="replace" /> Replace existing copies (deletes your edits)
       </label>
     </div>`;
 }
 
 function readForm(root) {
-  const get = (name) => root?.querySelector?.(`input[name="${name}"]`)?.checked === true;
-  return { scene: get("scene"), macro: get("macro"), replace: get("replace") };
+  const checked = (name) => root?.querySelector?.(`input[name="${name}"]`)?.checked === true;
+  return {
+    scene: SCENES.filter((s) => checked(`scene:${s.key}`)).map((s) => s.key),
+    macro: MACROS.filter((m) => checked(`macro:${m.key}`)).map((m) => m.key),
+    replace: checked("replace")
+  };
 }
 
 function ask() {
   return foundry.applications.api.DialogV2.wait({
     window: { title: "Import Castle Mornwatch" },
-    position: { width: 480 },
+    position: { width: 520 },
     content: dialogContent(),
     buttons: [
       {
@@ -153,6 +239,12 @@ function ask() {
   });
 }
 
+function summarize(results) {
+  const counts = {};
+  for (const value of Object.values(results)) counts[value] = (counts[value] ?? 0) + 1;
+  return Object.entries(counts).map(([key, n]) => `${n} ${key}`).join(", ");
+}
+
 async function runImport(choice = null) {
   if (!game.user.isGM) {
     ui.notifications.warn("Only a GM can import Castle Mornwatch.");
@@ -162,20 +254,40 @@ async function runImport(choice = null) {
   choice ??= await ask();
   if (!choice) return null;
 
-  const results = {};
-  try {
-    if (choice.scene) results.scene = await importScene(choice.replace);
-    if (choice.macro) results.macro = await importMacro(choice.replace);
-  } catch (err) {
-    console.error(`${MODULE_ID} | import failed:`, err);
-    ui.notifications.error(`Castle Mornwatch import failed: ${err.message}`);
-    return null;
+  const sceneItems = selectedItems(SCENES, choice.scene ?? false);
+  const macroItems = selectedItems(MACROS, choice.macro ?? false);
+  const replace = Boolean(choice.replace);
+  const results = { scenes: {}, macros: {} };
+  const errors = [];
+
+  for (const item of sceneItems) {
+    try {
+      results.scenes[item.key] = await importScene(item, replace);
+    } catch (err) {
+      console.error(`${MODULE_ID} | scene "${item.name}" import failed:`, err);
+      errors.push(`scene "${item.name}": ${err.message}`);
+    }
+  }
+  for (const item of macroItems) {
+    try {
+      results.macros[item.key] = await importMacro(item, replace);
+    } catch (err) {
+      console.error(`${MODULE_ID} | macro "${item.name}" import failed:`, err);
+      errors.push(`macro "${item.name}": ${err.message}`);
+    }
   }
 
-  await game.settings.set(MODULE_ID, IMPORTED_KEY, moduleVersion());
+  if (!errors.length) await game.settings.set(MODULE_ID, IMPORTED_KEY, moduleVersion());
 
-  const parts = Object.entries(results).map(([k, v]) => `${k} ${v}`);
-  ui.notifications.info(`Castle Mornwatch: ${parts.join(", ") || "nothing imported"}.`);
+  const parts = [];
+  if (Object.keys(results.scenes).length) parts.push(`scenes: ${summarize(results.scenes)}`);
+  if (Object.keys(results.macros).length) parts.push(`macros: ${summarize(results.macros)}`);
+  if (errors.length) {
+    console.error(`${MODULE_ID} | import errors:`, errors);
+    ui.notifications.error(`Castle Mornwatch import had ${errors.length} problem(s): ${errors[0]}`);
+  }
+  ui.notifications.info(`Castle Mornwatch: ${parts.join("; ") || (errors.length ? "nothing imported" : "nothing selected")}.`);
+  results.errors = errors;
   return results;
 }
 

@@ -1,6 +1,7 @@
 // Builds the Foundry VTT module from module-src/, scenes/ and macros/.
 //
 //   python tools/build_castle_scene.py      (regenerates scenes/castle-mornwatch.json)
+//   python tools/build_forest_scenes.py     (regenerates the five forest scene JSONs)
 //   node tools/build-module.mjs
 //   MODULE_REPO=owner/repo node tools/build-module.mjs
 //
@@ -19,14 +20,34 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "dist", MODULE_ID);
 const release = join(root, "dist/release");
 
+const SCENE_FILES = [
+  "castle-mornwatch.json",
+  "forest-hunters-gate.json",
+  "forest-broken-bridge.json",
+  "forest-tangled-hollow.json",
+  "forest-lantern-glade.json",
+  "forest-wardens-gate.json"
+];
+const MACRO_FILES = ["vault-seals.js", "lantern-glade.js", "forest-trail.js"];
+
 const moduleJson = JSON.parse(readFileSync(join(root, "module-src/module.json"), "utf8"));
 if (moduleJson.id !== MODULE_ID) {
   throw new Error(`module.json id is "${moduleJson.id}", expected "${MODULE_ID}".`);
 }
 
-const scenePath = join(root, "scenes/castle-mornwatch.json");
-if (!existsSync(scenePath)) throw new Error("scenes/castle-mornwatch.json missing. Run python tools/build_castle_scene.py.");
-JSON.parse(readFileSync(scenePath, "utf8"));
+for (const file of SCENE_FILES) {
+  const scenePath = join(root, "scenes", file);
+  if (!existsSync(scenePath)) {
+    throw new Error(`scenes/${file} missing. Run python tools/build_castle_scene.py and python tools/build_forest_scenes.py.`);
+  }
+  JSON.parse(readFileSync(scenePath, "utf8"));
+}
+for (const file of MACRO_FILES) {
+  if (!existsSync(join(root, "macros", file))) {
+    throw new Error(`macros/${file} missing.`);
+  }
+}
+if (!existsSync(join(root, "README.md"))) throw new Error("README.md missing.");
 
 const repo = (process.env.MODULE_REPO ?? "OWNER/REPO")
   .trim()
@@ -51,8 +72,12 @@ mkdirSync(release, { recursive: true });
 writeFileSync(join(out, "module.json"), moduleJsonText, "utf8");
 copyFileSync(join(root, "module-src/scripts/main.js"), join(out, "scripts/main.js"));
 copyFileSync(join(root, "README.md"), join(out, "README.md"));
-copyFileSync(scenePath, join(out, "scenes/castle-mornwatch.json"));
-copyFileSync(join(root, "macros/vault-seals.js"), join(out, "macros/vault-seals.js"));
+for (const file of SCENE_FILES) {
+  copyFileSync(join(root, "scenes", file), join(out, "scenes", file));
+}
+for (const file of MACRO_FILES) {
+  copyFileSync(join(root, "macros", file), join(out, "macros", file));
+}
 
 // Foundry expects module.json at the root of the zip.
 const zipPath = join(release, `${MODULE_ID}.zip`);
@@ -74,7 +99,7 @@ for (const [command, args] of tries) {
 
 writeFileSync(join(release, "module.json"), moduleJsonText, "utf8");
 
-console.log(`module ${moduleJson.version} -> dist/${MODULE_ID}`);
+console.log(`module ${moduleJson.version} -> dist/${MODULE_ID} (${SCENE_FILES.length} scenes, ${MACRO_FILES.length} macros)`);
 console.log(`release assets -> dist/release (${zipTool})`);
 if (repo === "OWNER/REPO") {
   console.warn("MODULE_REPO not set: manifest/download use OWNER/REPO. Set it before publishing.");
