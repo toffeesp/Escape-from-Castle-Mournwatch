@@ -71,7 +71,7 @@
 
   // Map flags live under the module id. getProperty never throws when the
   // module is inactive, unlike getFlag.
-  const MAP_SCOPE = "escape-from-castle-mornwatch";
+  const MAP_SCOPE = "escape-from-castle-mournwatch";
   const mapFlag = (doc, key) => foundry.utils.getProperty(doc ?? {}, `flags.${MAP_SCOPE}.${key}`);
 
   const scenePuzzle = mapFlag(canvas.scene, "puzzle") ?? null;

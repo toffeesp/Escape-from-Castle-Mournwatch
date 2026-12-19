@@ -1,5 +1,5 @@
 {
-  "name": "Mornwatch Wood — The Broken Bridge",
+  "name": "Mournwatch Wood — The Broken Bridge",
   "active": false,
   "navigation": true,
   "navOrder": 11,
@@ -30503,7 +30503,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "hazard": "broken-span",
           "part": 2
         }
@@ -31154,7 +31154,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "hazard": "stepping-stones",
           "part": 2
         }
@@ -31801,7 +31801,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "hazard": "fallen-log",
           "part": 2
         }
@@ -31840,7 +31840,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "hazard": "river",
           "part": 2
         }
@@ -34209,7 +34209,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "encounter": "mossback",
           "part": 2
         }
@@ -109508,7 +109508,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "gmNote": true,
           "room": "broken-bridge",
           "part": 2
@@ -109548,7 +109548,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "gmNote": true,
           "room": "broken-bridge-hazards",
           "part": 2
@@ -109588,7 +109588,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "gmNote": true,
           "room": "broken-bridge-troll",
           "part": 2
@@ -111336,7 +111336,7 @@
     "default": 0
   },
   "flags": {
-    "escape-from-castle-mornwatch": {
+    "escape-from-castle-mournwatch": {
       "part": 2,
       "version": 1,
       "description": "Part 2, scene 2 of 5. River gorge with broken stone bridge, stepping stones, fallen log, carved lantern-rhyme clue and Mossback's den.",
@@ -111378,13 +111378,13 @@
         "order": 2,
         "total": 5,
         "title": "The Broken Bridge",
-        "sceneName": "Mornwatch Wood — The Broken Bridge",
-        "subtitle": "Mornwatch Wood — Stage 2 of 5",
+        "sceneName": "Mournwatch Wood — The Broken Bridge",
+        "subtitle": "Mournwatch Wood — Stage 2 of 5",
         "goal": "Cross the river and keep north along the Warden's Walk.",
         "read": "The trees open onto a narrow gorge where a chill river churns east to west. A moss-eaten stone bridge once carried the Warden's Walk across, but its middle has fallen into the water. Three ways cross: stepping stones to the west, the broken bridge in the center, and a fallen oak to the east. Beneath the southern span, something big shifts in the shadows.",
         "gm": "Three crossings: stepping stones west (4× DC 12 Acrobatics, fall 1d6), broken bridge center (12-ft gap, DC 15 Athletics leap, fall 20 ft / 2d6 + swept), fallen log east (DC 14 Acrobatics / DC 12 Athletics). River current: swept 20 ft unless DC 15 Athletics. Mossback the bridge-troll (Ogre Warrior reskinned, regeneration shut off by fire/acid; scale down for low levels) demands a toll of 10 gp, a hot meal, or a good riddle; DC 18 Diplomacy / DC 17 Deception or fight. Cache under south span (DC 16 Perception): 18 gp, 2 potions of healing, silvered shortsword (25 gp). Carved clue: 'Quick-foot leads, round-eye follows, crown-antler closes.' North trail → The Tangled Hollow.",
-        "prev": "Mornwatch Wood — The Hunter's Gate",
-        "next": "Mornwatch Wood — The Tangled Hollow",
+        "prev": "Mournwatch Wood — The Hunter's Gate",
+        "next": "Mournwatch Wood — The Tangled Hollow",
         "prevLabel": "The Hunter's Gate",
         "nextLabel": "The Tangled Hollow"
       },

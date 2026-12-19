@@ -1,5 +1,5 @@
 {
-  "name": "Castle Mornwatch",
+  "name": "Castle Mournwatch",
   "active": false,
   "navigation": true,
   "navOrder": 0,
@@ -23030,7 +23030,7 @@
       "hidden": false,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "puzzle": "seals-of-three-lights",
           "rune": "sun",
           "order": 1,
@@ -23071,7 +23071,7 @@
       "hidden": false,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "puzzle": "seals-of-three-lights",
           "rune": "sun",
           "order": 1
@@ -23111,7 +23111,7 @@
       "hidden": false,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "puzzle": "seals-of-three-lights",
           "rune": "moon",
           "order": 2,
@@ -23152,7 +23152,7 @@
       "hidden": false,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "puzzle": "seals-of-three-lights",
           "rune": "moon",
           "order": 2
@@ -23192,7 +23192,7 @@
       "hidden": false,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "puzzle": "seals-of-three-lights",
           "rune": "star",
           "order": 3,
@@ -23233,7 +23233,7 @@
       "hidden": false,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "puzzle": "seals-of-three-lights",
           "rune": "star",
           "order": 3
@@ -23273,7 +23273,7 @@
       "hidden": false,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "puzzle": "seals-of-three-lights",
           "clue": true
         }
@@ -23346,7 +23346,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "puzzle": "seals-of-three-lights",
           "solution": [
             "sun",
@@ -63057,7 +63057,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "gmNote": true,
           "room": "entrance"
         }
@@ -63096,7 +63096,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "gmNote": true,
           "room": "great-hall"
         }
@@ -63135,7 +63135,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "gmNote": true,
           "room": "library"
         }
@@ -63174,7 +63174,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "gmNote": true,
           "room": "vault"
         }
@@ -63213,7 +63213,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "gmNote": true,
           "room": "guard-hall"
         }
@@ -63252,7 +63252,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "gmNote": true,
           "room": "armory"
         }
@@ -63291,7 +63291,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "gmNote": true,
           "room": "crypt"
         }
@@ -65664,7 +65664,7 @@
         "attenuation": false
       },
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "secret": true,
           "name": "Hidden passage between Library and Guard Hall",
           "secretDetail": "DC 20 Perception to spot from either side. GM-only secret door; toggle it when found."
@@ -65785,7 +65785,7 @@
         "attenuation": false
       },
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "trap": "Poison needle trap on vault exit door to Great Hall",
           "trapDetail": "DC 15 Perception to spot; DC 15 Thievery to disable; Trigger: open door; Effect: 2d6 poison damage (basic Fortitude DC 15).",
           "trapped": true
@@ -65860,7 +65860,7 @@
         "attenuation": false
       },
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "cryptDoor": true,
           "name": "Crypt door",
           "cryptDetail": "Iron-bound door from the secret corridor into the crypt."
@@ -66165,7 +66165,7 @@
         "attenuation": false
       },
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "secret": true,
           "name": "Hidden passage between Library and Guard Hall",
           "secretDetail": "DC 20 Perception to spot from either side. GM-only secret door; toggle it when found."
@@ -66562,7 +66562,7 @@
         "attenuation": false
       },
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "locked": true,
           "puzzle": "seals-of-three-lights",
           "puzzleDetail": "Set the three rune seals in the order Dawn, Dusk, Guide to unlock this door."
@@ -66971,7 +66971,7 @@
     "default": 0
   },
   "flags": {
-    "escape-from-castle-mornwatch": {
+    "escape-from-castle-mournwatch": {
       "version": 10,
       "description": "5 rooms plus entrance hall and crypt, linked by corridors. Library and Vault adjacent; Guard Hall and Armory adjacent. Entrance Hall leads to Great Hall. Vault exit door to Great Hall trapped. Vault has rune-seal puzzle. Hidden secret corridor links Library to Guard Hall and opens into a crypt. Wall decorations added and described in the seven GM room notes.",
       "rooms": {

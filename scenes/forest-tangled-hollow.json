@@ -1,5 +1,5 @@
 {
-  "name": "Mornwatch Wood — The Tangled Hollow",
+  "name": "Mournwatch Wood — The Tangled Hollow",
   "active": false,
   "navigation": true,
   "navOrder": 12,
@@ -124085,7 +124085,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "npc": "brina",
           "part": 2
         }
@@ -125044,7 +125044,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "loot": true,
           "part": 2
         }
@@ -135608,7 +135608,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "hazard": "webbing",
           "part": 2
         }
@@ -135647,7 +135647,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "encounter": "spiders",
           "part": 2
         }
@@ -135686,7 +135686,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "exits": true,
           "part": 2
         }
@@ -135827,7 +135827,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "gmNote": true,
           "room": "tangled-hollow",
           "part": 2
@@ -135867,7 +135867,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "gmNote": true,
           "room": "tangled-hollow-webs",
           "part": 2
@@ -135907,7 +135907,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "gmNote": true,
           "room": "tangled-hollow-spiders",
           "part": 2
@@ -136020,7 +136020,7 @@
         "attenuation": false
       },
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "cliff": "west",
           "part": 2
         }
@@ -136048,7 +136048,7 @@
         "attenuation": false
       },
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "cliff": "east",
           "part": 2
         }
@@ -136663,7 +136663,7 @@
     "default": 0
   },
   "flags": {
-    "escape-from-castle-mornwatch": {
+    "escape-from-castle-mournwatch": {
       "part": 2,
       "version": 1,
       "description": "Part 2, scene 3 of 5. Cliff-walled web-choked ravine with spider ambush, cocooned merchant Brina and NE exit to The Lantern Glade.",
@@ -136705,13 +136705,13 @@
         "order": 3,
         "total": 5,
         "title": "The Tangled Hollow",
-        "sceneName": "Mornwatch Wood — The Tangled Hollow",
-        "subtitle": "Mornwatch Wood — Stage 3 of 5",
+        "sceneName": "Mournwatch Wood — The Tangled Hollow",
+        "subtitle": "Mournwatch Wood — Stage 3 of 5",
         "goal": "Get through the web-choked hollow and climb out at the north-east trail.",
         "read": "The path drops into a close, humid hollow where grey webs hang between dead trees like funeral shrouds. High rocky cliffs wall the ravine on both sides. Shapes wrapped in silk hang among the branches — and one of them is moving.",
         "gm": "Web bands cross the path (DC 17 Perception to spot; DC 15 Acrobatics or DC 16 Athletics to pass; failure restrained, Escape DC 15 / Athletics DC 16; fire burns a 5-ft section in 1 round). 2 giant hunting spiders ambush from the canopy (DC 18 Perception; PF2e Hunting Spider, creature 1, or Giant Spider, creature 2, for level 2+). Brina of Greymark is cocooned at (700,1070): free her in 1 minute or DC 13 Athletics/Thievery; she gives a carved fox token (+1 circumstance to one Lantern Glade check) and the rhyme 'Quick-foot leads, round-eye follows, crown-antler closes.' Dead scout's cocoon: 22 gp, potion of healing, masterwork shortsword (25 gp). North-east exit → The Lantern Glade.",
-        "prev": "Mornwatch Wood — The Broken Bridge",
-        "next": "Mornwatch Wood — The Lantern Glade",
+        "prev": "Mournwatch Wood — The Broken Bridge",
+        "next": "Mournwatch Wood — The Lantern Glade",
         "prevLabel": "The Broken Bridge",
         "nextLabel": "The Lantern Glade"
       },

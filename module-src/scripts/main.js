@@ -1,22 +1,22 @@
 /* ============================================================================
-   FOUNDRY VTT MODULE - Escape from Castle Mornwatch
+   FOUNDRY VTT MODULE - Escape from Castle Mournwatch
 
-   Imports the adventure content into the world: Castle Mornwatch and the
-   Vault Seals puzzle macro (Part 1), plus the five Mornwatch Wood scenes and
+   Imports the adventure content into the world: Castle Mournwatch and the
+   Vault Seals puzzle macro (Part 1), plus the five Mournwatch Wood scenes and
    the Lantern Glade and Forest Trail macros (Part 2). The active GM is asked
    once per module version. Existing documents are kept unless the GM chooses
    to replace them.
 
    Content:
-     Part 1  Castle Mornwatch (scene), Vault Seals (macro)
-     Part 2  Mornwatch Wood — The Hunter's Gate, The Broken Bridge,
+     Part 1  Castle Mournwatch (scene), Vault Seals (macro)
+     Part 2  Mournwatch Wood — The Hunter's Gate, The Broken Bridge,
              The Tangled Hollow, The Lantern Glade, The Warden's Gate
              (scenes), Lantern Glade and Forest Trail (macros)
 
    Console API (GM):
-     game.castleMornwatch.open()     show the import dialog
-     game.castleMornwatch.import({ scene: true, macro: true, replace: false })
-     game.castleMornwatch.import({ scene: ["lantern-glade"], macro: ["lantern-glade"], replace: true })
+     game.castleMournwatch.open()     show the import dialog
+     game.castleMournwatch.import({ scene: true, macro: true, replace: false })
+     game.castleMournwatch.import({ scene: ["lantern-glade"], macro: ["lantern-glade"], replace: true })
 
    In the import() options, scene and macro accept a boolean (true = every
    item in that group) or an array of content keys, names or file paths.
@@ -27,33 +27,33 @@
    Foundry v12 - v13.
    ========================================================================== */
 
-const MODULE_ID = "escape-from-castle-mornwatch";
+const MODULE_ID = "escape-from-castle-mournwatch";
 const IMPORTED_KEY = "importedVersion";
-const FOLDER_NAME = "Castle Mornwatch";
+const FOLDER_NAME = "Castle Mournwatch";
 
 const SCENES = [
   {
-    key: "castle", part: 1, name: "Castle Mornwatch",
-    file: "scenes/castle-mornwatch.json"
+    key: "castle", part: 1, name: "Castle Mournwatch",
+    file: "scenes/castle-mournwatch.json"
   },
   {
-    key: "hunters-gate", part: 2, name: "Mornwatch Wood — The Hunter's Gate",
+    key: "hunters-gate", part: 2, name: "Mournwatch Wood — The Hunter's Gate",
     file: "scenes/forest-hunters-gate.json"
   },
   {
-    key: "broken-bridge", part: 2, name: "Mornwatch Wood — The Broken Bridge",
+    key: "broken-bridge", part: 2, name: "Mournwatch Wood — The Broken Bridge",
     file: "scenes/forest-broken-bridge.json"
   },
   {
-    key: "tangled-hollow", part: 2, name: "Mornwatch Wood — The Tangled Hollow",
+    key: "tangled-hollow", part: 2, name: "Mournwatch Wood — The Tangled Hollow",
     file: "scenes/forest-tangled-hollow.json"
   },
   {
-    key: "lantern-glade", part: 2, name: "Mornwatch Wood — The Lantern Glade",
+    key: "lantern-glade", part: 2, name: "Mournwatch Wood — The Lantern Glade",
     file: "scenes/forest-lantern-glade.json"
   },
   {
-    key: "wardens-gate", part: 2, name: "Mornwatch Wood — The Warden's Gate",
+    key: "wardens-gate", part: 2, name: "Mournwatch Wood — The Warden's Gate",
     file: "scenes/forest-wardens-gate.json"
   }
 ];
@@ -74,7 +74,7 @@ const MACROS = [
   {
     key: "forest-trail", part: 2, name: "Forest Trail",
     file: "macros/forest-trail.js",
-    aliases: ["Forest Trail", "forest-trail", "Mornwatch Wood Trail"],
+    aliases: ["Forest Trail", "forest-trail", "Mournwatch Wood Trail"],
     img: "icons/svg/compass.svg"
   }
 ];
@@ -200,8 +200,8 @@ function dialogContent() {
 
   return `
     <div style="display:flex;flex-direction:column;gap:6px;max-height:60vh;overflow:auto;padding-right:4px">
-      <p style="margin:0">Escape from Castle Mornwatch ${escapeText(moduleVersion())}</p>
-      <p style="margin:0;font-size:.9em;opacity:.8">Part 1 is the castle and Vault Seals. Part 2 adds the five Mornwatch Wood scenes, Lantern Glade and Forest Trail.</p>
+      <p style="margin:0">Escape from Castle Mournwatch ${escapeText(moduleVersion())}</p>
+      <p style="margin:0;font-size:.9em;opacity:.8">Part 1 is the castle and Vault Seals. Part 2 adds the five Mournwatch Wood scenes, Lantern Glade and Forest Trail.</p>
       ${heading("Scenes")}
       ${sceneRows}
       ${heading("Macros")}
@@ -223,7 +223,7 @@ function readForm(root) {
 
 function ask() {
   return foundry.applications.api.DialogV2.wait({
-    window: { title: "Import Castle Mornwatch" },
+    window: { title: "Import Castle Mournwatch" },
     position: { width: 520 },
     content: dialogContent(),
     buttons: [
@@ -247,7 +247,7 @@ function summarize(results) {
 
 async function runImport(choice = null) {
   if (!game.user.isGM) {
-    ui.notifications.warn("Only a GM can import Castle Mornwatch.");
+    ui.notifications.warn("Only a GM can import Castle Mournwatch.");
     return null;
   }
 
@@ -284,9 +284,9 @@ async function runImport(choice = null) {
   if (Object.keys(results.macros).length) parts.push(`macros: ${summarize(results.macros)}`);
   if (errors.length) {
     console.error(`${MODULE_ID} | import errors:`, errors);
-    ui.notifications.error(`Castle Mornwatch import had ${errors.length} problem(s): ${errors[0]}`);
+    ui.notifications.error(`Castle Mournwatch import had ${errors.length} problem(s): ${errors[0]}`);
   }
-  ui.notifications.info(`Castle Mornwatch: ${parts.join("; ") || (errors.length ? "nothing imported" : "nothing selected")}.`);
+  ui.notifications.info(`Castle Mournwatch: ${parts.join("; ") || (errors.length ? "nothing imported" : "nothing selected")}.`);
   results.errors = errors;
   return results;
 }
@@ -302,7 +302,7 @@ Hooks.once("init", () => {
 });
 
 Hooks.once("ready", () => {
-  game.castleMornwatch = {
+  game.castleMournwatch = {
     open: () => runImport(null),
     import: (choice) => runImport(choice ?? { scene: true, macro: true, replace: false })
   };

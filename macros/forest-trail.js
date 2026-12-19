@@ -1,8 +1,8 @@
 /* ============================================================================
    FOUNDRY VTT MACRO — Forest Trail (Part 2 tracker)
 
-   Companion tool for the five Mornwatch Wood scenes. Run it from anywhere; on
-   a forest scene it reads that scene's flags.escape-from-castle-mornwatch.
+   Companion tool for the five Mournwatch Wood scenes. Run it from anywhere; on
+   a forest scene it reads that scene's flags.escape-from-castle-mournwatch.
    forestTrail object and shows the stage, read-aloud text, goal and progress.
 
    Setup
@@ -31,17 +31,17 @@
   if (!game?.user) return;
 
   const CFG = {
-    title: "Mornwatch Wood — Forest Trail",
+    title: "Mournwatch Wood — Forest Trail",
     width: 540,
     stateJournal: "Forest Trail — State",
     lanternJournal: "Lantern Glade — State",
     totalStages: 5,
     stages: [
-      { id: "hunters-gate", order: 1, title: "The Hunter's Gate", short: "Hunter's Gate", scene: "Mornwatch Wood — The Hunter's Gate" },
-      { id: "broken-bridge", order: 2, title: "The Broken Bridge", short: "Broken Bridge", scene: "Mornwatch Wood — The Broken Bridge" },
-      { id: "tangled-hollow", order: 3, title: "The Tangled Hollow", short: "Tangled Hollow", scene: "Mornwatch Wood — The Tangled Hollow" },
-      { id: "lantern-glade", order: 4, title: "The Lantern Glade", short: "Lantern Glade", scene: "Mornwatch Wood — The Lantern Glade" },
-      { id: "wardens-gate", order: 5, title: "The Warden's Gate", short: "Warden's Gate", scene: "Mornwatch Wood — The Warden's Gate" }
+      { id: "hunters-gate", order: 1, title: "The Hunter's Gate", short: "Hunter's Gate", scene: "Mournwatch Wood — The Hunter's Gate" },
+      { id: "broken-bridge", order: 2, title: "The Broken Bridge", short: "Broken Bridge", scene: "Mournwatch Wood — The Broken Bridge" },
+      { id: "tangled-hollow", order: 3, title: "The Tangled Hollow", short: "Tangled Hollow", scene: "Mournwatch Wood — The Tangled Hollow" },
+      { id: "lantern-glade", order: 4, title: "The Lantern Glade", short: "Lantern Glade", scene: "Mournwatch Wood — The Lantern Glade" },
+      { id: "wardens-gate", order: 5, title: "The Warden's Gate", short: "Warden's Gate", scene: "Mournwatch Wood — The Warden's Gate" }
     ]
   };
 
@@ -53,7 +53,7 @@
 
   // Map flags live under the module id. getProperty never throws when the
   // module is inactive, unlike getFlag.
-  const MAP_SCOPE = "escape-from-castle-mornwatch";
+  const MAP_SCOPE = "escape-from-castle-mournwatch";
   const mapFlag = (doc, key) => foundry.utils.getProperty(doc ?? {}, `flags.${MAP_SCOPE}.${key}`);
 
   const stageIds = new Set(CFG.stages.map((s) => s.id));
@@ -207,7 +207,7 @@
   async function goScene(sceneName) {
     const scene = findScene(sceneName);
     if (!scene) {
-      ui.notifications.warn(`Scene "${sceneName}" is not in this world. Import it from the Castle Mornwatch dialog.`);
+      ui.notifications.warn(`Scene "${sceneName}" is not in this world. Import it from the Castle Mournwatch dialog.`);
       return false;
     }
 
@@ -319,7 +319,7 @@
           ${nav.length ? `<p class="wpn-ft-nav">${nav.join(" &nbsp;·&nbsp; ")}</p>` : ""}
         </div>`;
     } else {
-      stageHtml = `<p class="wpn-ft-read">You are not standing on the Mornwatch Wood trail. Part 2 begins south of Castle Mornwatch and runs through five linked clearings, from The Hunter's Gate to the Warden's Gate.</p>`;
+      stageHtml = `<p class="wpn-ft-read">You are not standing on the Mournwatch Wood trail. Part 2 begins south of Castle Mournwatch and runs through five linked clearings, from The Hunter's Gate to the Warden's Gate.</p>`;
     }
 
     const favorHtml = `<p class="wpn-ft-favor${favor ? " is-on" : ""}">${favor
@@ -357,7 +357,7 @@
     }
 
     return `
-      <p class="wpn-ft-sub">Part 2 trail tracker — Mornwatch Wood</p>
+      <p class="wpn-ft-sub">Part 2 trail tracker — Mournwatch Wood</p>
       <div class="wpn-ft-progress" title="Trail progress">${pips}<span class="wpn-ft-pip-label">${Object.keys(st.completed).length} of ${CFG.totalStages} complete</span></div>
       ${stageHtml}
       ${favorHtml}

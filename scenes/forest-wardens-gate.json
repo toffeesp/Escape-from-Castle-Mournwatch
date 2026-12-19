@@ -1,5 +1,5 @@
 {
-  "name": "Mornwatch Wood — The Warden's Gate",
+  "name": "Mournwatch Wood — The Warden's Gate",
   "active": false,
   "navigation": true,
   "navOrder": 14,
@@ -19762,7 +19762,7 @@
       "hidden": false,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "glyph": "fox",
           "part": 2
         }
@@ -19869,7 +19869,7 @@
       "hidden": false,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "glyph": "fox",
           "part": 2
         }
@@ -19976,7 +19976,7 @@
       "hidden": false,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "glyph": "owl",
           "part": 2
         }
@@ -20083,7 +20083,7 @@
       "hidden": false,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "glyph": "owl",
           "part": 2
         }
@@ -20190,7 +20190,7 @@
       "hidden": false,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "glyph": "stag",
           "part": 2
         }
@@ -20297,7 +20297,7 @@
       "hidden": false,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "glyph": "stag",
           "part": 2
         }
@@ -20404,7 +20404,7 @@
       "hidden": false,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "glyph": "warden",
           "part": 2
         }
@@ -20511,7 +20511,7 @@
       "hidden": false,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "glyph": "warden",
           "part": 2
         }
@@ -22503,7 +22503,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "encounter": "hollow-warden",
           "part": 2
         }
@@ -25602,7 +25602,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "wardenGate": true,
           "part": 2
         }
@@ -25777,7 +25777,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "gate": "wardens-gate",
           "part": 2
         }
@@ -86320,7 +86320,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "gmNote": true,
           "room": "wardens-gate",
           "part": 2
@@ -86360,7 +86360,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "gmNote": true,
           "room": "wardens-gate-trial",
           "part": 2
@@ -86400,7 +86400,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "gmNote": true,
           "room": "wardens-gate-reward",
           "part": 2
@@ -87133,7 +87133,7 @@
         "attenuation": false
       },
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "wardenSeat": true,
           "part": 2
         }
@@ -87161,7 +87161,7 @@
         "attenuation": false
       },
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "wardenSeat": true,
           "part": 2
         }
@@ -87189,7 +87189,7 @@
         "attenuation": false
       },
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "wardenSeat": true,
           "part": 2
         }
@@ -87217,7 +87217,7 @@
         "attenuation": false
       },
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "wardenSeat": true,
           "part": 2
         }
@@ -88395,7 +88395,7 @@
         "attenuation": false
       },
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "ancientWall": true,
           "part": 2
         }
@@ -88423,7 +88423,7 @@
         "attenuation": false
       },
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "ancientWall": true,
           "part": 2
         }
@@ -88451,7 +88451,7 @@
         "attenuation": false
       },
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "locked": true,
           "wardenGate": true,
           "name": "The Warden's Gate",
@@ -88471,7 +88471,7 @@
     "default": 0
   },
   "flags": {
-    "escape-from-castle-mornwatch": {
+    "escape-from-castle-mournwatch": {
       "part": 2,
       "version": 1,
       "description": "Part 2, scene 5 of 5. Hilltop ring of fox/owl/stag standing stones, the Hollow Warden's antlered seat and the locked Warden's Gate leading to the Wayfarer's Road.",
@@ -88513,12 +88513,12 @@
         "order": 5,
         "total": 5,
         "title": "The Warden's Gate",
-        "sceneName": "Mornwatch Wood — The Warden's Gate",
-        "subtitle": "Mornwatch Wood — Stage 5 of 5",
+        "sceneName": "Mournwatch Wood — The Warden's Gate",
+        "subtitle": "Mournwatch Wood — Stage 5 of 5",
         "goal": "Pass the Warden's Gate and reach the Wayfarer's Road — by earning the Warden's blessing, passing its trial, or defeating the corruption that grips it.",
         "read": "Beyond the brambles, the forest climbs to a hilltop ringed by standing stones. At its heart stands an ancient tree with a hollow like a dark doorway; antlered branches twist above it. At the crest, a massive stone wall and gate bar the road north — the Warden's Gate. On the stones are carved a fox, an owl, and a stag. As you approach, roots grind across the earth and two emerald lights open in the hollow of the tree.",
         "gm": "The Hollow Warden (ancient tree guardian at 1100,650) is gripped by a bramble crown and asks 'Who walks my Walk?' If the party has the Warden's Favor (Lantern Glade solved), the fox-owl-stag sigil cleanses it: it opens the gate and grants the Boon. Otherwise: Trial of the Wood (party gains 3 successes before 3 failures; Athletics/Acrobatics/Nature/Survival DC 15, Diplomacy/Religion DC 16; each failed round roots lash for 1d6 bludgeoning, basic Reflex DC 15; clever play or DC 18 Diplomacy/Religion earns 1 automatic success), or combat vs a scaled plant/wood guardian (PF2e Awakened Tree creature 3 for level 2–3, or Treant creature 8 for level 6–7; fire weakness; yields at 25% HP). The Warden's Gate is the locked wardenGate door at (1020,300)-(1180,300): unlock/open via the Forest Trail GM button or manually. Reward: Warden's Boon — each PC gains a single-use silver-green wood charm that restores 1d8 HP. North road leads to the Wayfarer's Road and Greymark, ending Part 2.",
-        "prev": "Mornwatch Wood — The Lantern Glade",
+        "prev": "Mournwatch Wood — The Lantern Glade",
         "next": "",
         "prevLabel": "The Lantern Glade",
         "nextLabel": "Wayfarer's Road — Part 2 complete"

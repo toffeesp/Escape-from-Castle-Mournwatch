@@ -1,5 +1,5 @@
 {
-  "name": "Mornwatch Wood — The Lantern Glade",
+  "name": "Mournwatch Wood — The Lantern Glade",
   "active": false,
   "navigation": true,
   "navOrder": 13,
@@ -20071,7 +20071,7 @@
       "hidden": false,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "puzzle": "lantern-glade",
           "clue": true,
           "part": 2
@@ -20213,7 +20213,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "puzzle": "lantern-glade",
           "solution": [
             "fox",
@@ -21889,7 +21889,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "feature": "standing-stones",
           "part": 2
         }
@@ -21962,7 +21962,7 @@
       "hidden": false,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "puzzle": "lantern-glade",
           "lantern": "fox",
           "name": "Fox",
@@ -22003,7 +22003,7 @@
       "hidden": false,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "puzzle": "lantern-glade",
           "lantern": "fox",
           "name": "Fox",
@@ -22044,7 +22044,7 @@
       "hidden": false,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "puzzle": "lantern-glade",
           "lantern": "fox",
           "name": "Fox",
@@ -22085,7 +22085,7 @@
       "hidden": false,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "puzzle": "lantern-glade",
           "lantern": "fox",
           "name": "Fox",
@@ -22228,7 +22228,7 @@
       "hidden": false,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "puzzle": "lantern-glade",
           "lantern": "owl",
           "name": "Owl",
@@ -22269,7 +22269,7 @@
       "hidden": false,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "puzzle": "lantern-glade",
           "lantern": "owl",
           "name": "Owl",
@@ -22310,7 +22310,7 @@
       "hidden": false,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "puzzle": "lantern-glade",
           "lantern": "owl",
           "name": "Owl",
@@ -22351,7 +22351,7 @@
       "hidden": false,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "puzzle": "lantern-glade",
           "lantern": "owl",
           "name": "Owl",
@@ -22494,7 +22494,7 @@
       "hidden": false,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "puzzle": "lantern-glade",
           "lantern": "stag",
           "name": "Stag",
@@ -22535,7 +22535,7 @@
       "hidden": false,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "puzzle": "lantern-glade",
           "lantern": "stag",
           "name": "Stag",
@@ -22576,7 +22576,7 @@
       "hidden": false,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "puzzle": "lantern-glade",
           "lantern": "stag",
           "name": "Stag",
@@ -22617,7 +22617,7 @@
       "hidden": false,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "puzzle": "lantern-glade",
           "lantern": "stag",
           "name": "Stag",
@@ -30575,7 +30575,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "puzzle": "lantern-glade",
           "part": 2
         }
@@ -30648,7 +30648,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "puzzle": "lantern-glade",
           "gate": true,
           "part": 2
@@ -31606,7 +31606,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "npc": "elowen",
           "part": 2
         }
@@ -91743,7 +91743,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "gmNote": true,
           "room": "lantern-glade",
           "part": 2
@@ -91783,7 +91783,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "gmNote": true,
           "room": "lantern-glade-keeper",
           "part": 2
@@ -91823,7 +91823,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "gmNote": true,
           "room": "lantern-glade-exits",
           "part": 2
@@ -92888,7 +92888,7 @@
         "attenuation": false
       },
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "thornWall": true,
           "part": 2
         }
@@ -92916,7 +92916,7 @@
         "attenuation": false
       },
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "thornWall": true,
           "part": 2
         }
@@ -93910,7 +93910,7 @@
         "attenuation": false
       },
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "locked": true,
           "puzzle": "lantern-glade",
           "puzzleDetail": "Light the three lanterns in the order of the old rhyme (Fox, Owl, Stag) to part the thorn gate.",
@@ -93929,7 +93929,7 @@
     "default": 0
   },
   "flags": {
-    "escape-from-castle-mornwatch": {
+    "escape-from-castle-mournwatch": {
       "part": 2,
       "version": 1,
       "description": "Part 2, scene 4 of 5. Moonlit ring of standing stones with three lantern posts (Fox, Owl, Stag), riddle monolith, keeper's oak and locked thorn gate for the Lantern Glade puzzle.",
@@ -93971,13 +93971,13 @@
         "order": 4,
         "total": 5,
         "title": "The Lantern Glade",
-        "sceneName": "Mornwatch Wood — The Lantern Glade",
-        "subtitle": "Mornwatch Wood — Stage 4 of 5",
+        "sceneName": "Mournwatch Wood — The Lantern Glade",
+        "subtitle": "Mournwatch Wood — Stage 4 of 5",
         "goal": "Solve the riddle of the lanterns to part the thorn gate and earn the Warden's Favor.",
         "read": "The ravine opens into a round glade washed in silver moonlight. Eight ancient stones ring a mossy clearing, and three unlit lanterns stand on posts — one carved with a fox, one with an owl, one with a stag. At the glade's north edge, a wall of thorned brambles bars the way. A moss-covered monolith at the south entrance bears a weathered rhyme.",
         "gm": "Puzzle: light Fox → Owl → Stag (riddle: 'Quick-foot leads. Round-eye follows. Crown-antler closes.'). Run the Lantern Glade macro to play it; it opens the locked thorn gate at y=280. Wrong order resets the lanterns; after repeated failures the glade may lash out (DC 16 Reflex or 2d6 piercing). Success earns the Warden's Favor (recognized at the Warden's Gate). Keeper Elowen the dryad watches from the great oak at (1940,620): on success she offers a boon (1d8 HP and +1 status vs. fear for 24 hours); if attacked or the brambles are burned she defends the glade. Forcing the gate: hardness 10, 40 HP per 5-ft section, vulnerability to fire, DC 20 Athletics or DC 18 Thievery (1 minute). North gate → The Warden's Gate.",
-        "prev": "Mornwatch Wood — The Tangled Hollow",
-        "next": "Mornwatch Wood — The Warden's Gate",
+        "prev": "Mournwatch Wood — The Tangled Hollow",
+        "next": "Mournwatch Wood — The Warden's Gate",
         "prevLabel": "The Tangled Hollow",
         "nextLabel": "The Warden's Gate"
       },

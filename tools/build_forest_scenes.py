@@ -1,6 +1,6 @@
-"""Builds the five Mornwatch Wood (Part 2) scene JSONs into scenes/.
+"""Builds the five Mournwatch Wood (Part 2) scene JSONs into scenes/.
 
-Part 2 follows the party out of Castle Mornwatch and north through the old
+Part 2 follows the party out of Castle Mournwatch and north through the old
 Warden's Walk:
 
   1. forest-hunters-gate.json   The Hunter's Gate   (wolf pack, snare, wrecked cart)
@@ -15,7 +15,7 @@ Run from the project folder:
 
 Each file is one Foundry VTT Scene document, matching the format produced by
 tools/build_castle_scene.py. Scene flags live under the module id
-"escape-from-castle-mornwatch"; each forest scene carries a "forestTrail"
+"escape-from-castle-mournwatch"; each forest scene carries a "forestTrail"
 object read by the Forest Trail macro. Scene 4 carries the "puzzle" object
 read by the Lantern Glade macro (answer hash: fox -> owl -> stag).
 """
@@ -29,7 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "scenes"
 
-SCOPE = "escape-from-castle-mornwatch"
+SCOPE = "escape-from-castle-mournwatch"
 PART = 2
 
 PUZZLE_ID = "lantern-glade"
@@ -39,11 +39,11 @@ LANTERN_ORDER = ["fox", "owl", "stag"]
 LANTERN_HASH = "0x13333764"
 
 SCENE_NAMES = {
-    "hunters-gate": "Mornwatch Wood — The Hunter's Gate",
-    "broken-bridge": "Mornwatch Wood — The Broken Bridge",
-    "tangled-hollow": "Mornwatch Wood — The Tangled Hollow",
-    "lantern-glade": "Mornwatch Wood — The Lantern Glade",
-    "wardens-gate": "Mornwatch Wood — The Warden's Gate",
+    "hunters-gate": "Mournwatch Wood — The Hunter's Gate",
+    "broken-bridge": "Mournwatch Wood — The Broken Bridge",
+    "tangled-hollow": "Mournwatch Wood — The Tangled Hollow",
+    "lantern-glade": "Mournwatch Wood — The Lantern Glade",
+    "wardens-gate": "Mournwatch Wood — The Warden's Gate",
 }
 SCENE_FILES = {
     "hunters-gate": "forest-hunters-gate.json",
@@ -951,7 +951,7 @@ def trail(stage_id, order, goal, read, gm, prev="", nxt="", prev_label="", next_
         "total": 5,
         "title": SCENE_NAMES[stage_id].split(" — ", 1)[1],
         "sceneName": SCENE_NAMES[stage_id],
-        "subtitle": f"Mornwatch Wood — Stage {order} of 5",
+        "subtitle": f"Mournwatch Wood — Stage {order} of 5",
         "goal": goal,
         "read": read,
         "gm": gm,
@@ -1031,7 +1031,7 @@ def build_hunters_gate():
         b.add(b.outline(px + 5, 1439, 34, 44, STONE_HI, 2, 0.65))
         b.add(b.ellipse(px + 8, 1448, 28, 16, "#4d6a34", stroke="#26361b", sw=1, alpha=0.75))
     b.add(b.plaque("Hunter's Gate", 985, 1500, 230, 38))
-    b.add(b.label("To Castle Mornwatch ↓", 1000, 1552, 200, 22, fs=13, tc="#e8dcc0"))
+    b.add(b.label("To Castle Mournwatch ↓", 1000, 1552, 200, 22, fs=13, tc="#e8dcc0"))
     b.add(b.label("↑ Warden's Walk", 512, 36, 190, 22, fs=13, tc="#e8dcc0"))
 
     # Scatter interior trees
@@ -1051,9 +1051,9 @@ def build_hunters_gate():
 
     # GM notes
     b.gm_note({
-        "key": "hunters-gate", "title": "Part 2 — Mornwatch Wood: The Hunter's Gate",
-        "read": "The trees close in behind you. A ruined stone gateway marks the edge of the Mornwatch estate; beyond it an overgrown hunter's path winds north beneath ancient oaks. Dusk is falling, and something moves in the thicket east of the wrecked cart.",
-        "gm": "PART 2 INTRO: After escaping Castle Mornwatch through the Entrance Hall's south door, the party flees into the old Mornwatch Wood. The castle alarm has roused a hunting party behind them; safety lies north along the ancient Warden's Walk through five clearings to the Warden's Gate and the Wayfarer's Road. Run the scenes in order: Hunter's Gate → Broken Bridge → Tangled Hollow → Lantern Glade → Warden's Gate. The Forest Trail macro tracks progress; the Lantern Glade macro runs the lantern puzzle in scene 4. South gate returns to Castle Mornwatch; north trail exits to The Broken Bridge.",
+        "key": "hunters-gate", "title": "Part 2 — Mournwatch Wood: The Hunter's Gate",
+        "read": "The trees close in behind you. A ruined stone gateway marks the edge of the Mournwatch estate; beyond it an overgrown hunter's path winds north beneath ancient oaks. Dusk is falling, and something moves in the thicket east of the wrecked cart.",
+        "gm": "PART 2 INTRO: After escaping Castle Mournwatch through the Entrance Hall's south door, the party flees into the old Mournwatch Wood. The castle alarm has roused a hunting party behind them; safety lies north along the ancient Warden's Walk through five clearings to the Warden's Gate and the Wayfarer's Road. Run the scenes in order: Hunter's Gate → Broken Bridge → Tangled Hollow → Lantern Glade → Warden's Gate. The Forest Trail macro tracks progress; the Lantern Glade macro runs the lantern puzzle in scene 4. South gate returns to Castle Mournwatch; north trail exits to The Broken Bridge.",
         "x": 56, "y": 52, "w": 620
     })
     b.gm_note({
@@ -1072,10 +1072,10 @@ def build_hunters_gate():
     t = trail(
         "hunters-gate", 1,
         "Follow the old Warden's Walk north and get clear of the castle's hunting ground.",
-        "The trees close in behind you. A ruined stone gateway marks the edge of the Mornwatch estate; beyond it an overgrown hunter's path winds north beneath ancient oaks. Dusk is falling, and something moves in the thicket east of the wrecked cart.",
+        "The trees close in behind you. A ruined stone gateway marks the edge of the Mournwatch estate; beyond it an overgrown hunter's path winds north beneath ancient oaks. Dusk is falling, and something moves in the thicket east of the wrecked cart.",
         "2 wolves (PF2e Wolf, creature 1) shadow the party from the eastern thicket; fire or Intimidation DC 15 drives them off. Hidden snare beside the cart path (DC 15 Perception; 1d6 piercing + grabbed, Escape DC 14 / Thievery DC 13). Cart holds rations, 50 ft rope, strongbox (Thievery DC 15, 12 gp). North trail → The Broken Bridge.",
-        prev="Castle Mornwatch", nxt=SCENE_NAMES["broken-bridge"],
-        prev_label="Castle Mornwatch", next_label="The Broken Bridge"
+        prev="Castle Mournwatch", nxt=SCENE_NAMES["broken-bridge"],
+        prev_label="Castle Mournwatch", next_label="The Broken Bridge"
     )
     extra = {
         "hazards": [

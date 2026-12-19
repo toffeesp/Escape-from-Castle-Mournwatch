@@ -1,27 +1,27 @@
 // Builds the Foundry VTT module from module-src/, scenes/ and macros/.
 //
-//   python tools/build_castle_scene.py      (regenerates scenes/castle-mornwatch.json)
+//   python tools/build_castle_scene.py      (regenerates scenes/castle-mournwatch.json)
 //   python tools/build_forest_scenes.py     (regenerates the five forest scene JSONs)
 //   node tools/build-module.mjs
 //   MODULE_REPO=owner/repo node tools/build-module.mjs
 //
 // Outputs:
-//   dist/escape-from-castle-mornwatch/                 installable module folder
+//   dist/escape-from-castle-mournwatch/                 installable module folder
 //   dist/release/module.json                           release manifest asset
-//   dist/release/escape-from-castle-mornwatch.zip      release download asset
+//   dist/release/escape-from-castle-mournwatch.zip      release download asset
 
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const MODULE_ID = "escape-from-castle-mornwatch";
+const MODULE_ID = "escape-from-castle-mournwatch";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "dist", MODULE_ID);
 const release = join(root, "dist/release");
 
 const SCENE_FILES = [
-  "castle-mornwatch.json",
+  "castle-mournwatch.json",
   "forest-hunters-gate.json",
   "forest-broken-bridge.json",
   "forest-tangled-hollow.json",

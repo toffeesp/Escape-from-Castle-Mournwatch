@@ -1,12 +1,12 @@
-# Escape from Castle Mornwatch
+# Escape from Castle Mournwatch
 
 A two-part adventure for Foundry VTT (v12-v13), packaged as a module.
 
 ## Contents
 
-### Part 1 — Castle Mornwatch
+### Part 1 — Castle Mournwatch
 
-- **Castle Mornwatch** scene: Library, Vault, Great Hall, Guard Hall, Armory,
+- **Castle Mournwatch** scene: Library, Vault, Great Hall, Guard Hall, Armory,
   Entrance Hall and a hidden Crypt, linked by corridors and a secret passage.
   Walls, doors, lights, furniture and GM room notes are included.
   - Library: central pedestal holding a spellbook.
@@ -17,23 +17,23 @@ A two-part adventure for Foundry VTT (v12-v13), packaged as a module.
 - **Vault Seals** macro: the rune-sequence puzzle that unlocks the inner vault
   door.
 
-### Part 2 — Mornwatch Wood
+### Part 2 — Mournwatch Wood
 
-After escaping Castle Mornwatch through the Entrance Hall's south door, the
+After escaping Castle Mournwatch through the Entrance Hall's south door, the
 party flees north along the old Warden's Walk through five linked forest scenes
 (each with its own map, walls, terrain, lights, GM notes and encounter flags):
 
-1. **Mornwatch Wood — The Hunter's Gate**: forest edge with the ruined Hunter's
+1. **Mournwatch Wood — The Hunter's Gate**: forest edge with the ruined Hunter's
    Gate, wrecked cart, wolf pack, hidden snare and the trail north.
-2. **Mornwatch Wood — The Broken Bridge**: river gorge with three crossings
+2. **Mournwatch Wood — The Broken Bridge**: river gorge with three crossings
    (stepping stones, broken bridge gap to leap, fallen log), carved lantern
    rhyme, and Mossback the bridge-troll's toll.
-3. **Mornwatch Wood — The Tangled Hollow**: cliff-walled web-choked ravine with
+3. **Mournwatch Wood — The Tangled Hollow**: cliff-walled web-choked ravine with
    webbing hazards, canopy spiders and the cocooned merchant Brina of Greymark.
-4. **Mornwatch Wood — The Lantern Glade**: moonlit ring of standing stones with
+4. **Mournwatch Wood — The Lantern Glade**: moonlit ring of standing stones with
    three lantern posts, a riddle monolith, keeper's oak and the locked thorn
    gate.
-5. **Mornwatch Wood — The Warden's Gate**: hilltop ring of fox/owl/stag stones,
+5. **Mournwatch Wood — The Warden's Gate**: hilltop ring of fox/owl/stag stones,
    the Hollow Warden (parley, trial or combat) and the locked Warden's Gate
    leading to the Wayfarer's Road.
 
@@ -53,18 +53,18 @@ Supporting Part 2 macros:
 
 In Foundry: Game Setup -> Add-on Modules -> Install Module -> Manifest URL:
 
-    https://github.com/toffeesp/Escape-from-Castle-Mornwatch/releases/latest/download/module.json
+    https://github.com/toffeesp/Escape-from-Castle-Mournwatch/releases/latest/download/module.json
 
 Enable the module in a world and log in as GM. The import dialog creates the
-scenes and macros in a "Castle Mornwatch" folder. Existing copies are kept
+scenes and macros in a "Castle Mournwatch" folder. Existing copies are kept
 unless you tick "Replace existing copies". Re-open the dialog at any time with:
 
-    game.castleMornwatch.open()
+    game.castleMournwatch.open()
 
 Console API (GM):
 
-    game.castleMornwatch.import({ scene: true, macro: true, replace: false })
-    game.castleMornwatch.import({ scene: ["lantern-glade"], macro: ["lantern-glade"], replace: true })
+    game.castleMournwatch.import({ scene: true, macro: true, replace: false })
+    game.castleMournwatch.import({ scene: ["lantern-glade"], macro: ["lantern-glade"], replace: true })
 
 `scene` and `macro` accept `true` (all items) or an array of content keys,
 names or file paths.
@@ -80,14 +80,14 @@ permission for players by default.
     python tools/build_forest_scenes.py
     node tools/build-module.mjs
 
-`build_castle_scene.py` writes `scenes/castle-mornwatch.json`.
+`build_castle_scene.py` writes `scenes/castle-mournwatch.json`.
 `build_forest_scenes.py` writes the five `scenes/forest-*.json` Part 2 scenes.
 `build-module.mjs` writes the module folder and release assets to `dist/`.
 
 ## Publish
 
 The `Publish` GitHub Action builds and attaches `module.json` and
-`escape-from-castle-mornwatch.zip` to a release.
+`escape-from-castle-mournwatch.zip` to a release.
 
 1. Increase `version` in `module-src/module.json`.
 2. Commit and push.

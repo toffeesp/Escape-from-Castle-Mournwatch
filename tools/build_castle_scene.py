@@ -5,7 +5,7 @@ random.seed(5)
 
 # Flag scope is the module id: Foundry only accepts getFlag/setFlag scopes of
 # core, world, the system id or an active module id.
-SCOPE = "escape-from-castle-mornwatch"
+SCOPE = "escape-from-castle-mournwatch"
 
 def uid():
     return ''.join(random.choices(string.ascii_letters + string.digits, k=16))
@@ -1243,7 +1243,7 @@ for i, d in enumerate(drawings):
     d["z"] = i
 
 scene = {
-    "name": "Castle Mornwatch",
+    "name": "Castle Mournwatch",
     "active": False, "navigation": True, "navOrder": 0, "navName": "",
     "background": {"src": None, "scaleX": 1, "scaleY": 1, "offsetX": 0, "offsetY": 0, "rotation": 0, "tint": None},
     "foregroundElevation": 20, "foreground": None, "thumb": None,
@@ -1323,7 +1323,7 @@ scene = {
     }
 }
 
-out = Path(__file__).resolve().parent.parent / "scenes" / "castle-mornwatch.json"
+out = Path(__file__).resolve().parent.parent / "scenes" / "castle-mournwatch.json"
 out.parent.mkdir(parents=True, exist_ok=True)
 with open(out, "w", encoding="utf-8", newline="\n") as f:
     json.dump(scene, f, indent=2, ensure_ascii=False)

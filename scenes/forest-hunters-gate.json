@@ -1,5 +1,5 @@
 {
-  "name": "Mornwatch Wood — The Hunter's Gate",
+  "name": "Mournwatch Wood — The Hunter's Gate",
   "active": false,
   "navigation": true,
   "navOrder": 10,
@@ -62790,7 +62790,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "hazard": "hunters-snare",
           "part": 2
         }
@@ -65254,7 +65254,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "encounter": "wolves",
           "part": 2
         }
@@ -65891,7 +65891,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "loot": true,
           "part": 2
         }
@@ -68100,7 +68100,7 @@
       "strokeColor": "#000000",
       "strokeAlpha": 1.0,
       "texture": null,
-      "text": "To Castle Mornwatch ↓",
+      "text": "To Castle Mournwatch ↓",
       "fontFamily": "Signika",
       "fontSize": 13,
       "textColor": "#e8dcc0",
@@ -97328,7 +97328,7 @@
       "strokeColor": "#b28cff",
       "strokeAlpha": 1.0,
       "texture": null,
-      "text": "Part 2 — Mornwatch Wood: The Hunter's Gate\n\nThe trees close in behind you. A ruined stone gateway marks the edge of the Mornwatch estate; beyond it an overgrown hunter's path winds north beneath ancient oaks. Dusk is falling, and something moves in the thicket east of the wrecked cart.\n\nGM: PART 2 INTRO: After escaping Castle Mornwatch through the Entrance Hall's south door, the party flees into the old Mornwatch Wood. The castle alarm has roused a hunting party behind them; safety lies north along the ancient Warden's Walk through five clearings to the Warden's Gate and the Wayfarer's Road. Run the scenes in order: Hunter's Gate → Broken Bridge → Tangled Hollow → Lantern Glade → Warden's Gate. The Forest Trail macro tracks progress; the Lantern Glade macro runs the lantern puzzle in scene 4. South gate returns to Castle Mornwatch; north trail exits to The Broken Bridge.",
+      "text": "Part 2 — Mournwatch Wood: The Hunter's Gate\n\nThe trees close in behind you. A ruined stone gateway marks the edge of the Mournwatch estate; beyond it an overgrown hunter's path winds north beneath ancient oaks. Dusk is falling, and something moves in the thicket east of the wrecked cart.\n\nGM: PART 2 INTRO: After escaping Castle Mournwatch through the Entrance Hall's south door, the party flees into the old Mournwatch Wood. The castle alarm has roused a hunting party behind them; safety lies north along the ancient Warden's Walk through five clearings to the Warden's Gate and the Wayfarer's Road. Run the scenes in order: Hunter's Gate → Broken Bridge → Tangled Hollow → Lantern Glade → Warden's Gate. The Forest Trail macro tracks progress; the Lantern Glade macro runs the lantern puzzle in scene 4. South gate returns to Castle Mournwatch; north trail exits to The Broken Bridge.",
       "fontFamily": "Signika",
       "fontSize": 11,
       "textColor": "#e8dcc0",
@@ -97336,7 +97336,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "gmNote": true,
           "room": "hunters-gate",
           "part": 2
@@ -97376,7 +97376,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "gmNote": true,
           "room": "hunters-gate-wolves",
           "part": 2
@@ -97416,7 +97416,7 @@
       "hidden": true,
       "locked": true,
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "gmNote": true,
           "room": "hunters-gate-hazard",
           "part": 2
@@ -97693,7 +97693,7 @@
         "attenuation": false
       },
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "gate": "hunters-gate",
           "name": "The Hunter's Gate",
           "part": 2
@@ -97722,7 +97722,7 @@
         "attenuation": false
       },
       "flags": {
-        "escape-from-castle-mornwatch": {
+        "escape-from-castle-mournwatch": {
           "gate": "hunters-gate",
           "name": "The Hunter's Gate",
           "part": 2
@@ -99350,16 +99350,16 @@
     "default": 0
   },
   "flags": {
-    "escape-from-castle-mornwatch": {
+    "escape-from-castle-mournwatch": {
       "part": 2,
       "version": 1,
       "description": "Part 2, scene 1 of 5. Forest edge with ruined Hunter's Gate, wrecked cart, wolf-den thicket and north trail to The Broken Bridge.",
       "roomNotes": [
         {
           "key": "hunters-gate",
-          "title": "Part 2 — Mornwatch Wood: The Hunter's Gate",
-          "read": "The trees close in behind you. A ruined stone gateway marks the edge of the Mornwatch estate; beyond it an overgrown hunter's path winds north beneath ancient oaks. Dusk is falling, and something moves in the thicket east of the wrecked cart.",
-          "gm": "PART 2 INTRO: After escaping Castle Mornwatch through the Entrance Hall's south door, the party flees into the old Mornwatch Wood. The castle alarm has roused a hunting party behind them; safety lies north along the ancient Warden's Walk through five clearings to the Warden's Gate and the Wayfarer's Road. Run the scenes in order: Hunter's Gate → Broken Bridge → Tangled Hollow → Lantern Glade → Warden's Gate. The Forest Trail macro tracks progress; the Lantern Glade macro runs the lantern puzzle in scene 4. South gate returns to Castle Mornwatch; north trail exits to The Broken Bridge.",
+          "title": "Part 2 — Mournwatch Wood: The Hunter's Gate",
+          "read": "The trees close in behind you. A ruined stone gateway marks the edge of the Mournwatch estate; beyond it an overgrown hunter's path winds north beneath ancient oaks. Dusk is falling, and something moves in the thicket east of the wrecked cart.",
+          "gm": "PART 2 INTRO: After escaping Castle Mournwatch through the Entrance Hall's south door, the party flees into the old Mournwatch Wood. The castle alarm has roused a hunting party behind them; safety lies north along the ancient Warden's Walk through five clearings to the Warden's Gate and the Wayfarer's Road. Run the scenes in order: Hunter's Gate → Broken Bridge → Tangled Hollow → Lantern Glade → Warden's Gate. The Forest Trail macro tracks progress; the Lantern Glade macro runs the lantern puzzle in scene 4. South gate returns to Castle Mournwatch; north trail exits to The Broken Bridge.",
           "x": 56,
           "y": 52,
           "w": 620,
@@ -99392,14 +99392,14 @@
         "order": 1,
         "total": 5,
         "title": "The Hunter's Gate",
-        "sceneName": "Mornwatch Wood — The Hunter's Gate",
-        "subtitle": "Mornwatch Wood — Stage 1 of 5",
+        "sceneName": "Mournwatch Wood — The Hunter's Gate",
+        "subtitle": "Mournwatch Wood — Stage 1 of 5",
         "goal": "Follow the old Warden's Walk north and get clear of the castle's hunting ground.",
-        "read": "The trees close in behind you. A ruined stone gateway marks the edge of the Mornwatch estate; beyond it an overgrown hunter's path winds north beneath ancient oaks. Dusk is falling, and something moves in the thicket east of the wrecked cart.",
+        "read": "The trees close in behind you. A ruined stone gateway marks the edge of the Mournwatch estate; beyond it an overgrown hunter's path winds north beneath ancient oaks. Dusk is falling, and something moves in the thicket east of the wrecked cart.",
         "gm": "2 wolves (PF2e Wolf, creature 1) shadow the party from the eastern thicket; fire or Intimidation DC 15 drives them off. Hidden snare beside the cart path (DC 15 Perception; 1d6 piercing + grabbed, Escape DC 14 / Thievery DC 13). Cart holds rations, 50 ft rope, strongbox (Thievery DC 15, 12 gp). North trail → The Broken Bridge.",
-        "prev": "Castle Mornwatch",
-        "next": "Mornwatch Wood — The Broken Bridge",
-        "prevLabel": "Castle Mornwatch",
+        "prev": "Castle Mournwatch",
+        "next": "Mournwatch Wood — The Broken Bridge",
+        "prevLabel": "Castle Mournwatch",
         "nextLabel": "The Broken Bridge"
       },
       "hazards": [
