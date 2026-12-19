@@ -2,7 +2,7 @@
   "id": "escape-from-castle-mornwatch",
   "title": "Escape from Castle Mornwatch",
   "description": "A castle adventure map for Foundry VTT: Library with a trapped exit and a spellbook pedestal, Vault with the Seals of the Three Lights puzzle, Guard Hall, Armory, Great Hall, Entrance Hall and a hidden crypt. Walls, doors, lights and furniture included.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "authors": [
     {
       "name": "toffeesp"
