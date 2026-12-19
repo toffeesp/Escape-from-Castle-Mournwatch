@@ -182,6 +182,7 @@ class SceneBuilder:
     def __init__(self, seed, stage_id, width=2200, height=1600, nav_order=0):
         self.rng = random.Random(seed)
         self.deco = random.Random(seed + 101)
+        self.vis = random.Random(seed + 303)
         self.stage_id = stage_id
         self.name = SCENE_NAMES[stage_id]
         self.width = width
@@ -265,6 +266,9 @@ class SceneBuilder:
                             font=font)
 
     def caption(self, text, x, y, w=110, tc="#f6ecd2"):
+        bw = min(w, len(text) * 6.4 + 14)
+        self.add(self.rect(x + (w - bw) / 2, y - 1, bw, 18, "#0b0d09", stroke="#000000", sw=0,
+                           alpha=0.5))
         return self.add(self.label(text, x, y, w, 16, fs=11, tc=tc))
 
     def plaque(self, text, x, y, w, h=34, fs=22):
@@ -314,35 +318,109 @@ class SceneBuilder:
     # -- terrain ------------------------------------------------------------
     def fill_ground(self):
         self.add(self.rect(0, 0, self.width, self.height, GRASS_DK, stroke="#000000", sw=0))
+        v = self.vis
+        for _ in range(90):
+            cx, cy = v.uniform(0, self.width), v.uniform(0, self.height)
+            rx, ry = v.uniform(90, 300), v.uniform(60, 220)
+            col = v.choice((GRASS, GRASS, GRASS_LT, MOSS, "#1a2b1b", DIRT_DK))
+            self.add(self.polygon(self.blob(cx, cy, rx, ry, 0.22), col,
+                                  alpha=v.uniform(0.16, 0.3)))
+        for _ in range(170):
+            x, y = v.uniform(0, self.width), v.uniform(0, self.height)
+            col = v.choice(("#6d4a2a", "#8a6a3a", "#4d5a25", "#5b3f22"))
+            self.add(self.ellipse(x, y, v.uniform(4, 9), v.uniform(3, 6), col,
+                                  stroke="#000000", sw=0, alpha=v.uniform(0.25, 0.5)))
+
+    def blob(self, cx, cy, rx, ry, jitter=0.12, n=40):
+        pts = []
+        phase = self.vis.uniform(0, math.tau)
+        for i in range(n):
+            a = math.tau * i / n
+            k = 1.0 + jitter * math.sin(3 * a + phase) + jitter * 0.5 * math.sin(5 * a + 2 * phase)
+            k *= self.vis.uniform(1 - jitter * 0.4, 1 + jitter * 0.4)
+            pts.append((cx + math.cos(a) * rx * k, cy + math.sin(a) * ry * k))
+        return pts
 
     def clearing(self, cx, cy, rx, ry, base=GRASS, mid=GRASS_LT, inner=None, alpha=1.0):
-        self.add(self.ellipse(cx - rx - 18, cy - ry - 18, 2 * rx + 36, 2 * ry + 36, "#101c12",
-                              stroke="#000000", sw=0, alpha=0.55 * alpha))
-        self.add(self.ellipse(cx - rx, cy - ry, 2 * rx, 2 * ry, base, stroke="#162a18", sw=3, alpha=alpha))
-        self.add(self.ellipse(cx - rx * 0.8, cy - ry * 0.8, 1.6 * rx, 1.6 * ry, mid,
-                              stroke="#000000", sw=0, alpha=0.55 * alpha))
+        self.add(self.polygon(self.blob(cx, cy, rx + 18, ry + 18, 0.08), "#101c12",
+                              alpha=0.55 * alpha))
+        self.add(self.polygon(self.blob(cx, cy, rx, ry, 0.1), base, stroke="#162a18", sw=3,
+                              alpha=alpha))
+        self.add(self.polygon(self.blob(cx, cy, rx * 0.8, ry * 0.8, 0.12), mid,
+                              alpha=0.55 * alpha))
         if inner:
-            self.add(self.ellipse(cx - rx * 0.52, cy - ry * 0.52, 1.04 * rx, 1.04 * ry, inner,
-                                  stroke="#000000", sw=0, alpha=0.5 * alpha))
+            self.add(self.polygon(self.blob(cx, cy, rx * 0.52, ry * 0.52, 0.14), inner,
+                                  alpha=0.5 * alpha))
+        for _ in range(int(rx * ry / 9000) + 3):
+            px = cx + self.vis.uniform(-rx, rx) * 0.7
+            py = cy + self.vis.uniform(-ry, ry) * 0.7
+            self.add(self.ellipse(px, py, self.vis.uniform(10, 26), self.vis.uniform(6, 14),
+                                  MOSS_HI, stroke="#000000", sw=0, alpha=0.18))
+
+    def smooth(self, pts, steps=8):
+        if len(pts) == 2:
+            (x1, y1), (x2, y2) = pts
+            return [(x1 + (x2 - x1) * i / steps, y1 + (y2 - y1) * i / steps) for i in range(steps + 1)]
+        P = [pts[0]] + list(pts) + [pts[-1]]
+        out = []
+        for i in range(1, len(P) - 2):
+            p0, p1, p2, p3 = P[i - 1], P[i], P[i + 1], P[i + 2]
+            for s in range(steps):
+                t = s / steps
+                t2, t3 = t * t, t * t * t
+                out.append(tuple(0.5 * ((2 * p1[k]) + (-p0[k] + p2[k]) * t
+                                        + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t2
+                                        + (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * t3)
+                                 for k in (0, 1)))
+        out.append(tuple(pts[-1]))
+        return out
+
+    def _frame(self, samples):
+        normals = []
+        n = len(samples)
+        for i in range(n):
+            a = samples[max(0, i - 1)]
+            c = samples[min(n - 1, i + 1)]
+            tx, ty = c[0] - a[0], c[1] - a[1]
+            d = math.hypot(tx, ty) or 1.0
+            normals.append((-ty / d, tx / d))
+        return normals
+
+    def band(self, samples, normals, o1, o2):
+        left = [(x + nx * o2, y + ny * o2) for (x, y), (nx, ny) in zip(samples, normals)]
+        right = [(x + nx * o1, y + ny * o1) for (x, y), (nx, ny) in zip(samples, normals)]
+        return left + right[::-1]
 
     def path(self, pts, width=56, color=DIRT, edge=DIRT_DK, center=None):
         if len(pts) < 2:
             return
-        for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
-            self.add(self.line(x1, y1, x2, y2, edge, width + 8, 1.0))
-        for x, y in pts:
-            self.add(self.ellipse(x - (width + 8) / 2, y - (width + 8) / 2, width + 8, width + 8,
-                                  edge, stroke=edge, sw=0))
-        for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
-            self.add(self.line(x1, y1, x2, y2, color, width, 1.0))
-        for x, y in pts:
-            self.add(self.ellipse(x - width / 2, y - width / 2, width, width, color, stroke=color, sw=0))
+        samples = self.smooth(pts)
+        normals = self._frame(samples)
+        hw = width / 2
+        self.add(self.polygon(self.band(samples, normals, -hw - 9, hw + 9), "#000000", alpha=0.22))
+        self.add(self.polygon(self.band(samples, normals, -hw - 5, hw + 5), edge, alpha=1.0))
+        self.add(self.polygon(self.band(samples, normals, -hw, hw), color, alpha=1.0))
+        for off in (-hw * 0.42, hw * 0.42):
+            self.add(self.polygon(self.band(samples, normals, off - 1.8, off + 1.8), edge, alpha=0.5))
         if center:
-            for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
-                self.add(self.line(x1, y1, x2, y2, center, max(4, width * 0.16), 0.45))
-            for x, y in pts:
-                r = max(4, width * 0.16) / 2
-                self.add(self.ellipse(x - r, y - r, 2 * r, 2 * r, center, stroke=center, sw=0, alpha=0.45))
+            cw = max(4, width * 0.16) / 2
+            self.add(self.polygon(self.band(samples, normals, -cw, cw), center, alpha=0.45))
+        for i in range(0, len(samples), 6):
+            if self.vis.random() < 0.6:
+                continue
+            x, y = samples[i]
+            nx, ny = normals[i]
+            side = self.vis.uniform(-hw * 0.95, hw * 0.95)
+            sx, sy = x + nx * side, y + ny * side
+            r = self.vis.uniform(3, 7)
+            col = self.vis.choice((STONE, DIRT_LT, "#5d5548"))
+            self.add(self.ellipse(sx - r + 2, sy - r * 0.6 + 2, 2 * r, 1.3 * r, "#000000",
+                                  stroke="#000000", sw=0, alpha=0.3))
+            self.add(self.ellipse(sx - r, sy - r * 0.6, 2 * r, 1.3 * r, col,
+                                  stroke="#23211e", sw=1, alpha=0.9))
+        for x, y in (samples[0], samples[-1]):
+            self.add(self.ellipse(x - hw - 5, y - hw - 5, width + 10, width + 10, color,
+                                  stroke=edge, sw=0))
 
     def stone_wall(self, x1, y1, x2, y2, thick=18, flags=None, door=0, ds=0, hidden=False):
         self.add(self.line(x1, y1, x2, y2, INK, thick + 5, 1.0, hidden=hidden))
@@ -403,6 +481,20 @@ class SceneBuilder:
                 tx = mx + (ex - mx) * 0.45 + math.cos(a + 1.2) * r * 0.16
                 ty = my + (ey - my) * 0.45 + math.sin(a + 1.2) * r * 0.16
                 self.add(self.line(mx + (ex - mx) * 0.45, my + (ey - my) * 0.45, tx, ty, BARK, 2))
+            for _ in range(5):
+                a = math.radians(self.vis.uniform(0, 360))
+                L = r * self.vis.uniform(0.5, 0.8)
+                mx, my = cx + math.cos(a) * L * 0.5, cy + math.sin(a) * L * 0.5
+                ex, ey = cx + math.cos(a + self.vis.uniform(-0.3, 0.3)) * L, cy + math.sin(a) * L * 0.9
+                self.add(self.line(cx, cy, mx, my, BARK_DK, 3.5, 0.9))
+                self.add(self.line(mx, my, ex, ey, BARK_DK, 2.5, 0.9))
+                fx, fy = mx + (ex - mx) * 0.5, my + (ey - my) * 0.5 + self.vis.uniform(-4, 4)
+                self.add(self.line(fx, fy, fx + math.cos(a + 1.0) * r * 0.2,
+                                   fy + math.sin(a + 1.0) * r * 0.2, BARK, 1.5, 0.8))
+            for _ in range(5):
+                a = self.vis.uniform(0, math.tau)
+                self.add(self.ellipse(cx + math.cos(a) * r * 0.5 - 3, cy + math.sin(a) * r * 0.5 - 2,
+                                      6, 4, "#3f3224", stroke="#000000", sw=0, alpha=0.6))
             self.add(self.ellipse(cx - r * 0.25, cy - r * 0.25, r * 0.5, r * 0.5,
                                   BARK, stroke=BARK_DK, sw=2))
             self.add(self.outline(cx - r * 0.13, cy - r * 0.13, r * 0.26, r * 0.26,
@@ -435,6 +527,16 @@ class SceneBuilder:
                 br = r * 0.2
                 self.add(self.ellipse(cx - br * 0.4, cy - br * 0.4, 2 * br, 2 * br,
                                       cols[3], stroke="#000000", sw=0, alpha=0.65))
+            self.add(self.outline(cx - r * 0.98, cy - r * 0.98, 1.96 * r, 1.96 * r,
+                                  cols[0], 2, 0.7, ell=True))
+            for _ in range(4 if simple else 9):
+                a = self.vis.uniform(0, math.tau)
+                d = r * self.vis.uniform(0.2, 0.85)
+                sr = r * self.vis.uniform(0.05, 0.1)
+                lit = cols[3] if math.cos(a + 0.8) > 0 else cols[1]
+                self.add(self.ellipse(cx + math.cos(a) * d - sr, cy + math.sin(a) * d - sr * 0.8,
+                                      2 * sr, 1.6 * sr, lit, stroke="#000000", sw=0,
+                                      alpha=0.55))
             self.add(self.ellipse(cx - r * 0.22, cy - r * 0.22, r * 0.44, r * 0.44,
                                   trunk_col, stroke=BARK_DK, sw=2))
             self.add(self.outline(cx - r * 0.11, cy - r * 0.11, r * 0.22, r * 0.22,
@@ -456,6 +558,13 @@ class SceneBuilder:
                               stroke="#000000", sw=0, alpha=0.8))
         self.add(self.ellipse(cx + r * 0.1, cy - r * 0.3, r * 0.7, r * 0.55, cols[3],
                               stroke="#000000", sw=0, alpha=0.55))
+        self.add(self.outline(cx - r, cy - r * 0.85, 2 * r, 1.7 * r, cols[0], 2, 0.6, ell=True))
+        for _ in range(4):
+            a = self.vis.uniform(0, math.tau)
+            d = r * self.vis.uniform(0.2, 0.7)
+            sr = max(1.5, r * self.vis.uniform(0.08, 0.14))
+            self.add(self.ellipse(cx + math.cos(a) * d - sr, cy - r * 0.1 + math.sin(a) * d * 0.6 - sr * 0.7,
+                                  2 * sr, 1.4 * sr, cols[3], stroke="#000000", sw=0, alpha=0.5))
 
     def rock(self, cx, cy, r=24, tone=0, collide=False):
         cols = [("#5c574e", "#3a3632", "#8a8377"), ("#4a4f48", "#2c302b", "#73796d"),
@@ -471,6 +580,7 @@ class SceneBuilder:
         self.add(self.polygon([(cx - r * 0.35, cy - r * 0.25), (cx + r * 0.1, cy - r * 0.42),
                                (cx + r * 0.35, cy - r * 0.1), (cx - r * 0.05, cy - r * 0.05)],
                               cols[2], alpha=0.35, stroke=cols[2], sw=1))
+        self.add(self.line(cx - r * 0.2, cy + r * 0.1, cx + r * 0.3, cy + r * 0.35, "#000000", 2, 0.35))
         if collide:
             half = r * 0.62
             self.wall(cx - half, cy - half, cx + half, cy - half)
@@ -718,6 +828,8 @@ class SceneBuilder:
             stone["flags"][SCOPE] = dict(flags)
         self.add(self.outline(cx - rx * 0.62, cy - ry * 0.62, rx * 1.24, ry * 1.24,
                               STONE_HI, 2, 0.45, ell=True))
+        self.add(self.ellipse(cx - rx * 0.75, cy + ry * 0.3, rx * 0.7, ry * 0.45, MOSS,
+                              stroke="#000000", sw=0, alpha=0.55))
         if glyph:
             gl = self.add(self.label(glyph, cx - rx * 0.6, cy - ry * 0.5, rx * 1.2, ry,
                                      fs=max(18, int(ry * 0.8)), tc=color))
@@ -1250,6 +1362,14 @@ def build_tangled_hollow():
                 mx = b.deco.uniform(W - 340, W - 60)
             my = b.deco.uniform(80, H - 80)
             b.add(b.line(mx, my, mx + b.deco.uniform(-34, 34), my + b.deco.uniform(22, 58), "#1a1d17", 2, 0.55))
+        for _ in range(34):
+            mx = b.vis.uniform(40, 380) if west else b.vis.uniform(W - 380, W - 40)
+            my = b.vis.uniform(40, H - 40)
+            rr = b.vis.uniform(16, 36)
+            col = b.vis.choice(("#3f453d", "#4a5147", "#353a33"))
+            b.add(b.polygon([(mx - rr, my), (mx - rr * 0.3, my - rr * 0.7), (mx + rr * 0.6, my - rr * 0.5),
+                             (mx + rr, my + rr * 0.2), (mx + rr * 0.2, my + rr * 0.6),
+                             (mx - rr * 0.7, my + rr * 0.4)], col, alpha=0.8, stroke="#10130f", sw=2))
     b.wall(440, 0, 440, H, flags={SCOPE: {"cliff": "west", "part": PART}})
     b.wall(1760, 0, 1760, H, flags={SCOPE: {"cliff": "east", "part": PART}})
 
