@@ -1,4 +1,4 @@
-import json, math, random, string
+import json, math, random, re, string
 from pathlib import Path
 
 random.seed(5)
@@ -36,15 +36,15 @@ SPACES = {
     "w_lib":      (900, 800, 1100, 900),
     "w_vault":    (900, 1400, 1100, 1500),
     "hall":       (1100, 700, 2300, 1600),
-    "e_guard":    (2300, 800, 2500, 900),
+    "e_guard":    (2300, 1000, 2500, 1100),
     "e_armory":   (2300, 1400, 2500, 1500),
     "secret":     (900, 500, 2500, 600),
     "crypt":      (1300, 100, 2100, 500),
     "crypt_e":    (2100, 100, 2500, 200),
-    "antichamber": (2500, 0, 3400, 300),
-    "magic":      (3400, 0, 4600, 300),
-    "guard":      (2500, 300, 3400, 1200),
-    "armory":     (2500, 1200, 3400, 2100),
+    "antichamber": (2500, 0, 3400, 400),
+    "magic":      (3400, 0, 4600, 400),
+    "guard":      (2500, 500, 3400, 1400),
+    "armory":     (2500, 1400, 3400, 2300),
     "s_entrance": (1600, 1600, 1700, 1900),
     "entrance":   (1400, 1900, 2000, 2400),
 }
@@ -56,8 +56,8 @@ ROOM_MAP = [
     ((0, 400, 600, 1000), (0, 300)),          # library
     ((0, 1000, 600, 1600), (0, 1200)),        # vault
     ((800, 600, 1600, 1200), (1100, 700)),    # hall
-    ((1800, 400, 2400, 1000), (2500, 300)),   # guard
-    ((1800, 1000, 2400, 1600), (2500, 1200)), # armory
+    ((1800, 400, 2400, 1000), (2500, 500)),   # guard
+    ((1800, 1000, 2400, 1600), (2500, 1400)), # armory
     ((1000, 1500, 1400, 1800), (1400, 1900)), # entrance
     ((950, 200, 1450, 450), (1300, 100)),     # crypt
 ]
@@ -383,9 +383,9 @@ door(300, 1200, 400, 1200)
 solid(400, 1200, 900, 1200)
 
 # Guard Hall <-> Armory
-solid(2500, 1200, 2900, 1200)
-door(2900, 1200, 3000, 1200)
-solid(3000, 1200, 3400, 1200)
+solid(2500, 1400, 2900, 1400)
+door(2900, 1400, 3000, 1400)
+solid(3000, 1400, 3400, 1400)
 
 # Library east wall: secret passage mouth, regular corridor
 door(900, 500, 900, 600, flags=SECRET_DOOR_FLAGS, kind=2)
@@ -404,20 +404,19 @@ door(2100, 100, 2100, 200)
 door(2500, 100, 2500, 200)
 solid(3400, 0, 3400, 100)
 door(3400, 100, 3400, 200)
-solid(3400, 200, 3400, 300)
-solid(2500, 300, 3400, 300)
+solid(3400, 200, 3400, 400)
 
 # Great Hall west wall: two corridor mouths
 door(1100, 800, 1100, 900)
 door(1100, 1400, 1100, 1500)
 
 # Great Hall east wall: two corridor mouths
-door(2300, 800, 2300, 900)
+door(2300, 1000, 2300, 1100)
 door(2300, 1400, 2300, 1500)
 
 # Guard and Armory west walls: secret passage mouth, regular corridor
 door(2500, 500, 2500, 600, flags=SECRET_DOOR_FLAGS, kind=2)
-door(2500, 800, 2500, 900)
+door(2500, 1000, 2500, 1100)
 door(2500, 1400, 2500, 1500)
 
 # Great Hall -> Entrance Hall corridor
@@ -1268,14 +1267,14 @@ for l in lights[room_light_start:]:
 drawings[FLOOR_FILL_AT:FLOOR_FILL_AT] = [
     rect(1300, 100, 800, 400, "#2b2a31", stroke="#000000", sw=0),
     rect(1400, 1900, 600, 500, "#423a31", stroke="#000000", sw=0),
-    rect(2500, 0, 900, 300, "#2e2e33", stroke="#000000", sw=0),
-    rect(3400, 0, 1200, 300, "#2a1d33", stroke="#000000", sw=0),
+    rect(2500, 0, 900, 400, "#2e2e33", stroke="#000000", sw=0),
+    rect(3400, 0, 1200, 400, "#2a1d33", stroke="#000000", sw=0),
     rect(IV_X1, IV_Y1, IV_X2 - IV_X1, IV_Y2 - IV_Y1, "#1d1a24", stroke="#000000", sw=0),
 ]
 
 # --- Corridors (new coordinates, each one square wide on grid lines) ---
 for x, y, w, h in [(900, 800, 200, 100), (900, 1400, 200, 100),
-                   (2300, 800, 200, 100), (2300, 1400, 200, 100),
+                   (2300, 1000, 200, 100), (2300, 1400, 200, 100),
                    (1600, 1600, 100, 300), (2100, 100, 400, 100)]:
     cx, cy = x + w / 2, y + h / 2
     lights.append(light(cx, cy, 12, 5, "#ffb86b", anim="torch", speed=3, intensity=2))
@@ -1295,7 +1294,7 @@ def lectern(cx, cy):
         add(line(cx + 4, ly, cx + 15, ly, "#6b5a7a", 1, 0.7))
     caption("Spellbook lectern", cx - 70, cy + 16, 140)
 
-mcx, mcy = 4000, 150
+mcx, mcy = 4000, 200
 for r, sw, a in ((120, 3, 0.7), (92, 2, 0.6), (60, 2, 0.5)):
     add(outline(mcx - r, mcy - r, 2 * r, 2 * r, "#b26bff", sw, a, ell=True))
 MAGIC_GLYPHS = ["✦", "☾", "☀", "✧", "✶", "☽", "✹", "☆"]
@@ -1307,9 +1306,9 @@ for gx, gy, glyph in ((3480, 80, "✧"), (3500, 200, "☾"), (4420, 80, "☀"), 
     add(label(glyph, gx, gy, 24, 24, fs=14, tc="#9ad7ff"))
 lights.append(light(mcx, mcy, 120, 40, "#b26bff", anim="pulse", speed=2, intensity=2, alpha=0.35))
 lectern(mcx, mcy)
-plaque("Magic Room", 3940, 236, 150)
+plaque("Magic Room", 3940, 336, 150)
 torch(3430, 40)
-torch(4570, 270)
+torch(4570, 370)
 
 # --- Antichamber (final coordinates) ---
 def wizard_statue(cx, cy):
@@ -1319,11 +1318,11 @@ def wizard_statue(cx, cy):
     add(line(cx + 14, cy - 20, cx + 14, cy + 16, WOOD_DK, 3))
     add(ellipse(cx + 11, cy - 26, 6, 6, "#9ad7ff", stroke="#000000", sw=0))
 
-for cx, cy in ((2545, 45), (3355, 45), (2545, 255), (3355, 255)):
+for cx, cy in ((2545, 45), (3355, 45), (2545, 355), (3355, 355)):
     wizard_statue(cx, cy)
 plaque("Antichamber", 2875, 24, 150)
-torch(2950, 282)
-lights.append(light(2950, 150, 40, 15, "#c8b0ff", anim="pulse", speed=2, intensity=2, alpha=0.3))
+torch(2950, 382)
+lights.append(light(2950, 200, 40, 15, "#c8b0ff", anim="pulse", speed=2, intensity=2, alpha=0.3))
 
 # Structure on top
 for cx, cy, r in pillars:
@@ -1356,7 +1355,7 @@ for x1, y1, x2, y2, flags, kind in door_lines:
 
 drawings += [
     label("West corridor", 910, 810, 180, 20, fs=12, tc="#cbbfa6"),
-    label("East corridor", 2310, 810, 180, 20, fs=12, tc="#cbbfa6"),
+    label("East corridor", 2310, 1010, 180, 20, fs=12, tc="#cbbfa6"),
     label("Crypt passage", 2140, 140, 180, 20, fs=12, tc="#cbbfa6"),
 ]
 
@@ -1478,6 +1477,45 @@ scene = {
         "createdTime": 1766012400000, "modifiedTime": 1766012400000, "lastModifiedBy": "GM00000000000000"
     }
 }
+
+# Centre the rooms in the map: rooms span (0,0)-(4600,2400), the map is
+# 4800x2600, so shift everything by one grid square (keeps edges on grid lines).
+CENTRE_OFFSET = (100, 100)
+COORD_TEXT = re.compile(r"\((\d+),\s?(\d+)\)")
+
+def _shift_coords(node):
+    ox, oy = CENTRE_OFFSET
+    if isinstance(node, dict):
+        for k, v in node.items():
+            if k in ("x", "y") and isinstance(v, (int, float)) and not isinstance(v, bool):
+                node[k] = _num(v + (ox if k == "x" else oy))
+            elif k in ("c", "bounds", "at", "door") and isinstance(v, list) and v and all(isinstance(n, (int, float)) for n in v):
+                node[k] = [_num(n + (ox if i % 2 == 0 else oy)) for i, n in enumerate(v)]
+            else:
+                _shift_coords(v)
+    elif isinstance(node, list):
+        for item in node:
+            _shift_coords(item)
+
+def _shift_text(node):
+    ox, oy = CENTRE_OFFSET
+    if isinstance(node, dict):
+        for k, v in node.items():
+            if isinstance(v, str):
+                node[k] = COORD_TEXT.sub(lambda m: f"({int(m[1]) + ox},{int(m[2]) + oy})", v)
+            else:
+                _shift_text(v)
+    elif isinstance(node, list):
+        for i, item in enumerate(node):
+            if isinstance(item, str):
+                node[i] = COORD_TEXT.sub(lambda m: f"({int(m[1]) + ox},{int(m[2]) + oy})", item)
+            else:
+                _shift_text(item)
+
+_shift_coords(scene)
+_shift_text(scene)
+scene["width"], scene["height"] = 4800, 2600
+scene["flags"][SCOPE]["version"] = 18
 
 out = Path(__file__).resolve().parent.parent / "scenes" / "castle-mournwatch.json"
 out.parent.mkdir(parents=True, exist_ok=True)
