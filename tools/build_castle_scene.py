@@ -40,6 +40,9 @@ SPACES = {
     "e_armory":   (2300, 1400, 2500, 1500),
     "secret":     (900, 500, 2500, 600),
     "crypt":      (1300, 100, 2100, 500),
+    "crypt_e":    (2100, 100, 2500, 200),
+    "magic":      (2500, 0, 3300, 300),
+    "antichamber": (3300, 0, 3900, 300),
     "guard":      (2500, 300, 3400, 1200),
     "armory":     (2500, 1200, 3400, 2100),
     "s_entrance": (1600, 1600, 1700, 1900),
@@ -321,8 +324,25 @@ ROOM_NOTES = [
         "key": "crypt",
         "title": "Crypt",
         "read": "Stone coffins lie in cold alcoves. Bone piles and skull niches line the walls, and pale flames gutter in the dark. A funerary relief marks the north wall.",
-        "gm": "Reached only through the secret Library–Guard Hall passage. Door at (1600,500)-(1700,500). Three coffins hold former lords; the central lid is loose and hides a stamped signet ring. Funerary relief points to that coffin.",
+        "gm": "Reached only through the secret Library–Guard Hall passage. Door at (1600,500)-(1700,500). Three coffins hold former lords; the central lid is loose and hides a stamped signet ring. Funerary relief points to that coffin. East door (2100,100)-(2100,200) leads down a short passage to the Magic Room, then the Antichamber.",
         "x": 980, "y": 230, "w": 420, "h": 130
+    }
+]
+
+NEW_ROOM_NOTES = [
+    {
+        "key": "magic-room",
+        "title": "Magic Room",
+        "read": "Violet sigils are inlaid across the flagstones in a great ring, with smaller marks scattered at its edges. Faint light pulses from the ring. At the centre, an open spellbook rests on a stone lectern, its pages stirring though no air moves.",
+        "gm": "The sigils are active magic and the spellbook is the room's focus. Define the spells and any trigger before play. Entrance from the crypt passage on the west; the antichamber lies east.",
+        "x": 2530, "y": 110, "w": 340, "h": 120
+    },
+    {
+        "key": "antichamber",
+        "title": "Antichamber",
+        "read": "A narrow chamber of bare stone with no decoration beyond four wizard statues, one in each corner. Each holds a staff and wears a pointed hat, and each faces the centre of the room.",
+        "gm": "Dead end. The statues are decoration unless the GM decides otherwise. West door leads back to the Magic Room.",
+        "x": 3420, "y": 90, "w": 300, "h": 120
     }
 ]
 
@@ -379,6 +399,14 @@ solid(1300, 500, 1600, 500)
 door(1600, 500, 1700, 500, flags=CRYPT_DOOR_FLAGS)
 solid(1700, 500, 2100, 500)
 
+# Crypt east door: passage to the Magic Room, then the Antichamber
+door(2100, 100, 2100, 200)
+door(2500, 100, 2500, 200)
+solid(3300, 0, 3300, 100)
+door(3300, 100, 3300, 200)
+solid(3300, 200, 3300, 300)
+solid(2500, 300, 3400, 300)
+
 # Great Hall west wall: two corridor mouths
 door(1100, 800, 1100, 900)
 door(1100, 1400, 1100, 1500)
@@ -423,6 +451,7 @@ CORRIDOR_FLOORS = {
     "e_armory":   SPACES["e_armory"] + ("#2d2a26",),
     "secret":     SPACES["secret"] + ("#241d2a",),
     "s_entrance": SPACES["s_entrance"] + ("#2d2a26",),
+    "crypt_e":    SPACES["crypt_e"] + ("#2d2a26",),
 }
 for x1, y1, x2, y2, c in CORRIDOR_FLOORS.values():
     drawings.append(rect(x1, y1, x2 - x1, y2 - y1, c, stroke="#000000", sw=0))
@@ -1236,18 +1265,62 @@ for l in lights[room_light_start:]:
 drawings[FLOOR_FILL_AT:FLOOR_FILL_AT] = [
     rect(1300, 100, 800, 400, "#2b2a31", stroke="#000000", sw=0),
     rect(1400, 1900, 600, 500, "#423a31", stroke="#000000", sw=0),
+    rect(2500, 0, 800, 300, "#2a1d33", stroke="#000000", sw=0),
+    rect(3300, 0, 600, 300, "#2e2e33", stroke="#000000", sw=0),
     rect(IV_X1, IV_Y1, IV_X2 - IV_X1, IV_Y2 - IV_Y1, "#1d1a24", stroke="#000000", sw=0),
 ]
 
 # --- Corridors (new coordinates, each one square wide on grid lines) ---
 for x, y, w, h in [(900, 800, 200, 100), (900, 1400, 200, 100),
                    (2300, 800, 200, 100), (2300, 1400, 200, 100),
-                   (1600, 1600, 100, 300)]:
+                   (1600, 1600, 100, 300), (2100, 100, 400, 100)]:
     cx, cy = x + w / 2, y + h / 2
     lights.append(light(cx, cy, 12, 5, "#ffb86b", anim="torch", speed=3, intensity=2))
 rug(1615, 1630, 70, 240, fill="#5a2a1a")
 wall_sconce(1000, 505, facing="s", color="#b26bff")
 wall_sconce(2400, 505, facing="s", color="#b26bff")
+
+# --- Magic Room (final coordinates) ---
+def lectern(cx, cy):
+    shadow(cx - 22, cy - 12, 44, 24, alpha=0.4)
+    add(rect(cx - 22, cy - 12, 44, 24, WOOD_DK, stroke=WOOD_LINE, sw=2))
+    add(rect(cx - 19, cy - 9, 18, 18, PAPER, stroke="#9a8f78", sw=1))
+    add(rect(cx + 1, cy - 9, 18, 18, PAPER, stroke="#9a8f78", sw=1))
+    add(line(cx, cy - 9, cx, cy + 9, "#6b5a7a", 2))
+    for ly in range(int(cy - 5), int(cy + 8), 4):
+        add(line(cx - 15, ly, cx - 4, ly, "#6b5a7a", 1, 0.7))
+        add(line(cx + 4, ly, cx + 15, ly, "#6b5a7a", 1, 0.7))
+    caption("Spellbook lectern", cx - 70, cy + 16, 140)
+
+mcx, mcy = 2900, 150
+for r, sw, a in ((120, 3, 0.7), (92, 2, 0.6), (60, 2, 0.5)):
+    add(outline(mcx - r, mcy - r, 2 * r, 2 * r, "#b26bff", sw, a, ell=True))
+MAGIC_GLYPHS = ["✦", "☾", "☀", "✧", "✶", "☽", "✹", "☆"]
+for i, glyph in enumerate(MAGIC_GLYPHS):
+    a = math.tau * i / len(MAGIC_GLYPHS)
+    gx, gy = mcx + 106 * math.cos(a), mcy + 106 * math.sin(a)
+    add(label(glyph, gx - 12, gy - 12, 24, 24, fs=16, tc="#d9b8ff"))
+for gx, gy, glyph in ((2580, 80, "✧"), (2600, 200, "☾"), (3220, 80, "☀"), (3220, 205, "✶")):
+    add(label(glyph, gx, gy, 24, 24, fs=14, tc="#9ad7ff"))
+lights.append(light(mcx, mcy, 120, 40, "#b26bff", anim="pulse", speed=2, intensity=2, alpha=0.35))
+lectern(mcx, mcy)
+plaque("Magic Room", 2560, 236, 150)
+torch(2530, 40)
+torch(3270, 270)
+
+# --- Antichamber (final coordinates) ---
+def wizard_statue(cx, cy):
+    statue(cx, cy)
+    add(polygon([(cx - 13, cy - 12), (cx + 13, cy - 12), (cx + 3, cy - 36)],
+                "#3b2a6b", stroke="#1a1030", sw=1))
+    add(line(cx + 14, cy - 20, cx + 14, cy + 16, WOOD_DK, 3))
+    add(ellipse(cx + 11, cy - 26, 6, 6, "#9ad7ff", stroke="#000000", sw=0))
+
+for cx, cy in ((3345, 45), (3855, 45), (3345, 255), (3855, 255)):
+    wizard_statue(cx, cy)
+plaque("Antichamber", 3525, 24, 150)
+torch(3600, 282)
+lights.append(light(3600, 150, 40, 15, "#c8b0ff", anim="pulse", speed=2, intensity=2, alpha=0.3))
 
 # Structure on top
 for cx, cy, r in pillars:
@@ -1281,6 +1354,7 @@ for x1, y1, x2, y2, flags, kind in door_lines:
 drawings += [
     label("West corridor", 910, 810, 180, 20, fs=12, tc="#cbbfa6"),
     label("East corridor", 2310, 810, 180, 20, fs=12, tc="#cbbfa6"),
+    label("Crypt passage", 2140, 140, 180, 20, fs=12, tc="#cbbfa6"),
 ]
 
 drawings += [
@@ -1293,6 +1367,8 @@ for note in ROOM_NOTES:
     note["x"], note["y"] = MAP(note["x"], note["y"])
     note["w"] = _num(note["w"] * SCALE)
     note["h"] = _num(note["h"] * SCALE)
+    drawings.append(gm_note(note))
+for note in NEW_ROOM_NOTES:
     drawings.append(gm_note(note))
 
 drawings.append(label(
@@ -1312,7 +1388,7 @@ scene = {
     "active": False, "navigation": True, "navOrder": 0, "navName": "",
     "background": {"src": None, "scaleX": 1, "scaleY": 1, "offsetX": 0, "offsetY": 0, "rotation": 0, "tint": None},
     "foregroundElevation": 20, "foreground": None, "thumb": None,
-    "width": 3500, "height": 2500, "padding": 0.1,
+    "width": 4000, "height": 2500, "padding": 0.1,
     "initial": {"x": 1700, "y": 1250, "scale": 0.3},
     "backgroundColor": "#121110",
     "grid": {"type": 1, "size": 100, "color": "#000000", "alpha": 0.3, "distance": 5, "units": "ft"},
@@ -1331,8 +1407,8 @@ scene = {
     "ownership": {"default": 0},
     "flags": {
         SCOPE: {
-            "version": 12,
-            "description": "5 rooms plus entrance hall and crypt, linked by corridors. Library and Vault adjacent; Guard Hall and Armory adjacent. Entrance Hall leads to Great Hall. Vault exit door to Great Hall trapped. Vault has rune-seal puzzle. Hidden secret corridor links Library to Guard Hall and opens into a crypt. Rooms are 50% larger than v10; corridors are 1 square (100 px) wide and sit on grid lines. Wall decorations added and described in the seven GM room notes.",
+            "version": 13,
+            "description": "5 rooms plus entrance hall and crypt, linked by corridors. Library and Vault adjacent; Guard Hall and Armory adjacent. Entrance Hall leads to Great Hall. Vault exit door to Great Hall trapped. Vault has rune-seal puzzle. Hidden secret corridor links Library to Guard Hall and opens into a crypt. Crypt east door leads in series to a Magic Room (spellbook lectern, floor sigils) and an Antichamber (four wizard statues). Rooms are 50% larger than v10; corridors are 1 square (100 px) wide and sit on grid lines. Wall decorations added and described in the GM room notes.",
             "rooms": {
                 "1": "Library " + _rect_text("library"),
                 "2": "Guard Hall " + _rect_text("guard"),
@@ -1341,9 +1417,11 @@ scene = {
                 "5": "Vault " + _rect_text("vault"),
                 "6": "Entrance Hall " + _rect_text("entrance"),
                 "7": "Crypt " + _rect_text("crypt"),
-                "corridors": f"W library {_rect_text('w_lib')}; W vault {_rect_text('w_vault')}; E guard {_rect_text('e_guard')}; E armory {_rect_text('e_armory')}; S entrance {_rect_text('s_entrance')}; secret {_rect_text('secret')}; crypt door (1600,500)-(1700,500)"
+                "8": "Magic Room " + _rect_text("magic"),
+                "9": "Antichamber " + _rect_text("antichamber"),
+                "corridors": f"W library {_rect_text('w_lib')}; W vault {_rect_text('w_vault')}; E guard {_rect_text('e_guard')}; E armory {_rect_text('e_armory')}; S entrance {_rect_text('s_entrance')}; secret {_rect_text('secret')}; crypt door (1600,500)-(1700,500); crypt east passage {_rect_text('crypt_e')}"
             },
-            "roomNotes": ROOM_NOTES,
+            "roomNotes": ROOM_NOTES + NEW_ROOM_NOTES,
             "secretCorridor": {
                 "id": "library-guard-secret",
                 "name": "Hidden passage between Library and Guard Hall",
@@ -1363,7 +1441,7 @@ scene = {
             "wallDecor": {
                 "types": ["tapestry", "relief", "framed panel", "wall sconce"],
                 "rooms": ["Library", "Vault", "Guard Hall", "Armory", "Great Hall",
-                          "Entrance Hall", "Crypt", "secret corridor"],
+                          "Entrance Hall", "Crypt", "secret corridor", "Magic Room", "Antichamber"],
                 "describedIn": "roomNotes"
             },
             "puzzle": {
