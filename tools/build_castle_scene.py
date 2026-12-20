@@ -1478,9 +1478,10 @@ scene = {
     }
 }
 
-# Centre the rooms in the map: rooms span (0,0)-(4600,2400), the map is
-# 4800x2600, so shift everything by one grid square (keeps edges on grid lines).
-CENTRE_OFFSET = (100, 100)
+# Rooms span (0,0)-(4600,2400) before the offset. The offset places them
+# (600,400)-(5200,2800); the map is sized so the margin is equal on every side.
+CENTRE_OFFSET = (600, 400)
+ROOMS_W, ROOMS_H = 4600, 2400
 COORD_TEXT = re.compile(r"\((\d+),\s?(\d+)\)")
 
 def _shift_coords(node):
@@ -1514,8 +1515,11 @@ def _shift_text(node):
 
 _shift_coords(scene)
 _shift_text(scene)
-scene["width"], scene["height"] = 4800, 2600
-scene["flags"][SCOPE]["version"] = 18
+MAP_W = ROOMS_W + 2 * CENTRE_OFFSET[0]
+MAP_H = ROOMS_H + 2 * CENTRE_OFFSET[1]
+scene["width"], scene["height"] = MAP_W, MAP_H
+scene["initial"] = {"x": CENTRE_OFFSET[0] + ROOMS_W // 2, "y": CENTRE_OFFSET[1] + ROOMS_H // 2, "scale": 0.3}
+scene["flags"][SCOPE]["version"] = 19
 
 out = Path(__file__).resolve().parent.parent / "scenes" / "castle-mournwatch.json"
 out.parent.mkdir(parents=True, exist_ok=True)
