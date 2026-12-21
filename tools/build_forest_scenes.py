@@ -910,7 +910,7 @@ class SceneBuilder:
             "background": {"src": None, "scaleX": 1, "scaleY": 1, "offsetX": 0, "offsetY": 0,
                            "rotation": 0, "tint": None},
             "foregroundElevation": 20, "foreground": None, "thumb": None,
-            "width": self.width, "height": self.height, "padding": 0.1,
+            "width": self.width, "height": self.height, "padding": 0,
             "initial": self.initial,
             "backgroundColor": self.backgroundColor,
             "grid": {"type": 1, "size": 100, "color": "#000000", "alpha": 0.3,

@@ -1390,7 +1390,7 @@ scene = {
     "active": False, "navigation": True, "navOrder": 0, "navName": "",
     "background": {"src": None, "scaleX": 1, "scaleY": 1, "offsetX": 0, "offsetY": 0, "rotation": 0, "tint": None},
     "foregroundElevation": 20, "foreground": None, "thumb": None,
-    "width": 4700, "height": 2500, "padding": 0.1,
+    "width": 4700, "height": 2500, "padding": 0,
     "initial": {"x": 1700, "y": 1250, "scale": 0.3},
     "backgroundColor": "#121110",
     "grid": {"type": 1, "size": 100, "color": "#000000", "alpha": 0.3, "distance": 5, "units": "ft"},
