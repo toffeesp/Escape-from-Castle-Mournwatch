@@ -30,7 +30,7 @@ const SCENE_FILES = [
 ];
 const MACRO_FILES = ["vault-seals.js", "lantern-glade.js", "forest-trail.js"];
 
-const moduleJson = JSON.parse(readFileSync(join(root, "module-src/module.json"), "utf8"));
+const moduleJson = JSON.parse(readFileSync(join(root, "module-src/module.json"), "utf8").replace(/^\uFEFF/, ""));
 if (moduleJson.id !== MODULE_ID) {
   throw new Error(`module.json id is "${moduleJson.id}", expected "${MODULE_ID}".`);
 }
