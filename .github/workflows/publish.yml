@@ -51,11 +51,12 @@ jobs:
         run: node tools/build-module.mjs
 
       - name: Publish release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ steps.version.outputs.version }}
-          name: Escape from Castle Mournwatch ${{ steps.version.outputs.version }}
-          files: |
-            dist/release/module.json
-            dist/release/escape-from-castle-mournwatch.zip
-          fail_on_unmatched_files: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          if gh release view "$VERSION" >/dev/null 2>&1; then
+            gh release upload "$VERSION" dist/release/module.json dist/release/escape-from-castle-mournwatch.zip --clobber
+          else
+            gh release create "$VERSION" --title "Escape from Castle Mournwatch $VERSION" dist/release/module.json dist/release/escape-from-castle-mournwatch.zip
+          fi
