@@ -29,6 +29,7 @@ const SCENE_FILES = [
   "forest-wardens-gate.json"
 ];
 const MACRO_FILES = ["vault-seals.js", "lantern-glade.js", "forest-trail.js"];
+const ACTOR_FILES = ["encounters.json"];
 
 const moduleJson = JSON.parse(readFileSync(join(root, "module-src/module.json"), "utf8").replace(/^\uFEFF/, ""));
 if (moduleJson.id !== MODULE_ID) {
@@ -45,6 +46,14 @@ for (const file of SCENE_FILES) {
 for (const file of MACRO_FILES) {
   if (!existsSync(join(root, "macros", file))) {
     throw new Error(`macros/${file} missing.`);
+  }
+}
+for (const file of ACTOR_FILES) {
+  const actorPath = join(root, "actors", file);
+  if (!existsSync(actorPath)) throw new Error(`actors/${file} missing.`);
+  const defs = JSON.parse(readFileSync(actorPath, "utf8"));
+  if (!Array.isArray(defs) || defs.some((d) => !d.key || !d.name || !d.type || !d.system)) {
+    throw new Error(`actors/${file} must be an array of { key, name, type, img, system } entries.`);
   }
 }
 if (!existsSync(join(root, "README.md"))) throw new Error("README.md missing.");
@@ -66,7 +75,7 @@ const moduleJsonText = `${JSON.stringify(moduleJson, null, 2)}\n`;
 
 rmSync(out, { recursive: true, force: true });
 rmSync(release, { recursive: true, force: true });
-for (const dir of ["scripts", "scenes", "macros"]) mkdirSync(join(out, dir), { recursive: true });
+for (const dir of ["scripts", "scenes", "macros", "actors"]) mkdirSync(join(out, dir), { recursive: true });
 mkdirSync(release, { recursive: true });
 
 writeFileSync(join(out, "module.json"), moduleJsonText, "utf8");
@@ -78,10 +87,13 @@ for (const file of SCENE_FILES) {
 for (const file of MACRO_FILES) {
   copyFileSync(join(root, "macros", file), join(out, "macros", file));
 }
+for (const file of ACTOR_FILES) {
+  copyFileSync(join(root, "actors", file), join(out, "actors", file));
+}
 
 // Foundry expects module.json at the root of the zip.
 const zipPath = join(release, `${MODULE_ID}.zip`);
-const zipFiles = ["module.json", "README.md", "scripts", "scenes", "macros"];
+const zipFiles = ["module.json", "README.md", "scripts", "scenes", "macros", "actors"];
 const tries = process.platform === "win32"
   ? [["tar", ["-a", "-c", "-f", zipPath, ...zipFiles]], ["zip", ["-qr", zipPath, ...zipFiles]]]
   : [["zip", ["-qr", zipPath, ...zipFiles]], ["tar", ["-a", "-c", "-f", zipPath, ...zipFiles]]];
@@ -99,7 +111,7 @@ for (const [command, args] of tries) {
 
 writeFileSync(join(release, "module.json"), moduleJsonText, "utf8");
 
-console.log(`module ${moduleJson.version} -> dist/${MODULE_ID} (${SCENE_FILES.length} scenes, ${MACRO_FILES.length} macros)`);
+console.log(`module ${moduleJson.version} -> dist/${MODULE_ID} (${SCENE_FILES.length} scenes, ${MACRO_FILES.length} macros, ${ACTOR_FILES.length} actor file)`);
 console.log(`release assets -> dist/release (${zipTool})`);
 if (repo === "OWNER/REPO") {
   console.warn("MODULE_REPO not set: manifest/download use OWNER/REPO. Set it before publishing.");

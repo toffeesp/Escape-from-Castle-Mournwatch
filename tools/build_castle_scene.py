@@ -334,7 +334,7 @@ NEW_ROOM_NOTES = [
         "key": "magic-room",
         "title": "Magic Room",
         "read": "Violet sigils are inlaid across the flagstones in a great ring, with smaller marks scattered at its edges. Faint light pulses from the ring. At the centre, an open spellbook rests on a stone lectern, its pages stirring though no air moves.",
-        "gm": "The sigils are active magic and the spellbook is the room's focus. Define the spells and any trigger before play. Dead end: the only entrance is the west door from the Antichamber.",
+        "gm": "The sigils are active magic and the spellbook is the room's focus. The spellbook is a Sentient Spellbook (see docs/encounters.md): touching it or stepping into the violet ring wakes it. It hovers over the lectern and fights until destroyed; it cannot leave the room. Dead end: the only entrance is the west door from the Antichamber.",
         "x": 3420, "y": 110, "w": 340, "h": 120
     },
     {

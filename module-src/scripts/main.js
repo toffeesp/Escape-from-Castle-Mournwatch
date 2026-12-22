@@ -12,10 +12,11 @@
      Part 2  Mournwatch Wood — The Hunter's Gate, The Broken Bridge,
              The Tangled Hollow, The Lantern Glade, The Warden's Gate
              (scenes), Lantern Glade and Forest Trail (macros)
+              Actors: encounter NPCs and creatures (actors/encounters.json)
 
    Console API (GM):
      game.castleMournwatch.open()     show the import dialog
-     game.castleMournwatch.import({ scene: true, macro: true, replace: false })
+     game.castleMournwatch.import({ scene: true, macro: true, actors: true, replace: false })
      game.castleMournwatch.import({ scene: ["lantern-glade"], macro: ["lantern-glade"], replace: true })
 
    In the import() options, scene and macro accept a boolean (true = every
@@ -78,6 +79,8 @@ const MACROS = [
     img: "icons/svg/compass.svg"
   }
 ];
+
+const ACTOR_FILE = "actors/encounters.json";
 
 const levels = () => CONST.DOCUMENT_OWNERSHIP_LEVELS ?? { NONE: 0, LIMITED: 1, OBSERVER: 2, OWNER: 3 };
 const normalize = (s) => String(s ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -183,6 +186,45 @@ async function importMacro(item, replace) {
   return "created";
 }
 
+function findActor(def) {
+  return game.actors?.find?.((a) => a.name === def.name && a.type === def.type) ?? null;
+}
+
+async function importActors(replace, errors) {
+  const defs = await fetchAsset(ACTOR_FILE, "json");
+  const folder = await folderFor("Actor");
+  const results = {};
+
+  for (const def of defs) {
+    try {
+      const existing = findActor(def);
+      if (existing) {
+        if (!replace) {
+          results[def.key] = "kept";
+          continue;
+        }
+        await existing.update({ img: def.img, system: def.system });
+        results[def.key] = "replaced";
+        continue;
+      }
+      await Actor.create({
+        name: def.name,
+        type: def.type,
+        img: def.img,
+        system: def.system,
+        folder: folder?.id ?? null,
+        ownership: { default: levels().NONE }
+      });
+      results[def.key] = "created";
+    } catch (err) {
+      console.error(`${MODULE_ID} | actor "${def.name}" import failed:`, err);
+      errors.push(`actor "${def.name}": ${err.message}`);
+      results[def.key] = "failed";
+    }
+  }
+  return results;
+}
+
 function statusOf(doc) {
   return doc ? "already in this world" : "will be created";
 }
@@ -197,6 +239,11 @@ function dialogContent() {
 
   const sceneRows = SCENES.map((s) => row("scene", s, findSceneByName(s.name))).join("");
   const macroRows = MACROS.map((m) => row("macro", m, findMacro(m))).join("");
+  const actorRow = `
+    <label style="display:flex;gap:6px;align-items:center">
+      <input type="checkbox" name="actors" checked />
+      <span>Actors: encounter NPCs and creatures (Castle and Mournwatch Wood stat blocks)</span>
+    </label>`;
 
   return `
     <div style="display:flex;flex-direction:column;gap:6px;max-height:60vh;overflow:auto;padding-right:4px">
@@ -206,6 +253,8 @@ function dialogContent() {
       ${sceneRows}
       ${heading("Macros")}
       ${macroRows}
+      ${heading("Actors")}
+      ${actorRow}
       <label style="display:flex;gap:6px;align-items:center;margin-top:6px">
         <input type="checkbox" name="replace" /> Replace existing copies (deletes your edits)
       </label>
@@ -217,6 +266,7 @@ function readForm(root) {
   return {
     scene: SCENES.filter((s) => checked(`scene:${s.key}`)).map((s) => s.key),
     macro: MACROS.filter((m) => checked(`macro:${m.key}`)).map((m) => m.key),
+    actors: checked("actors"),
     replace: checked("replace")
   };
 }
@@ -257,7 +307,7 @@ async function runImport(choice = null) {
   const sceneItems = selectedItems(SCENES, choice.scene ?? false);
   const macroItems = selectedItems(MACROS, choice.macro ?? false);
   const replace = Boolean(choice.replace);
-  const results = { scenes: {}, macros: {} };
+  const results = { scenes: {}, macros: {}, actors: {} };
   const errors = [];
 
   for (const item of sceneItems) {
@@ -277,11 +327,21 @@ async function runImport(choice = null) {
     }
   }
 
+  if (choice.actors) {
+    try {
+      results.actors = await importActors(replace, errors);
+    } catch (err) {
+      console.error(`${MODULE_ID} | actors import failed:`, err);
+      errors.push(`actors: ${err.message}`);
+    }
+  }
+
   if (!errors.length) await game.settings.set(MODULE_ID, IMPORTED_KEY, moduleVersion());
 
   const parts = [];
   if (Object.keys(results.scenes).length) parts.push(`scenes: ${summarize(results.scenes)}`);
   if (Object.keys(results.macros).length) parts.push(`macros: ${summarize(results.macros)}`);
+  if (Object.keys(results.actors).length) parts.push(`actors: ${summarize(results.actors)}`);
   if (errors.length) {
     console.error(`${MODULE_ID} | import errors:`, errors);
     ui.notifications.error(`Castle Mournwatch import had ${errors.length} problem(s): ${errors[0]}`);
@@ -304,7 +364,7 @@ Hooks.once("init", () => {
 Hooks.once("ready", () => {
   game.castleMournwatch = {
     open: () => runImport(null),
-    import: (choice) => runImport(choice ?? { scene: true, macro: true, replace: false })
+    import: (choice) => runImport(choice ?? { scene: true, macro: true, actors: true, replace: false })
   };
 
   if (!game.user.isGM) return;
