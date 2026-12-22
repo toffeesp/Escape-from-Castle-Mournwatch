@@ -34201,7 +34201,7 @@
       "strokeColor": "#000000",
       "strokeAlpha": 1.0,
       "texture": null,
-      "text": "MOSSBACK THE BRIDGE-TROLL:\nUse PF2e Ogre Warrior (creature 3) reskinned with regeneration 5 shut off 1 round by fire/acid; for a level 1–2 party reduce HP to 40 and damage by half.\nToll: 3 shiny things (10 gp value), a hot meal/2 days' rations, or a good riddle. DC 18 Diplomacy or DC 17 Deception satisfies him; he then grants safe passage.\nIf attacked or cheated, he fights from the bridge and river; at half HP or on fire he dives into the river and flees. Cache under the south span: 18 gp, 2 potions of healing, silvered shortsword (25 gp), DC 16 Perception to spot from the bank.",
+      "text": "MOSSBACK THE BRIDGE-TROLL:\nUse the Ogre stat block (CR 2) with Regeneration 5 suppressed for 1 round by fire or acid damage; see docs/encounters.md.\nToll: 3 shiny things (10 gp value), a hot meal/2 days' rations, or a good riddle. DC 18 Persuasion or DC 17 Deception satisfies him; he then grants safe passage.\nIf attacked or cheated, he fights from the bridge and river; at half HP or on fire he dives into the river and flees. Cache under the south span: 18 gp, 2 potions of healing, silvered shortsword (25 gp), DC 16 Perception to spot from the bank.",
       "fontFamily": "Signika",
       "fontSize": 12,
       "textColor": "#ffbe8a",
@@ -109540,7 +109540,7 @@
       "strokeColor": "#b28cff",
       "strokeAlpha": 1.0,
       "texture": null,
-      "text": "River & Crossing Hazards\n\nLoose stones and broken masonry litter the water below the gap; the river pulls hard at anything that falls.\n\nGM: BROKEN SPAN: 12-ft gap. Running leap DC 15 Athletics; failure falls 20 ft into the river (2d6 bludgeoning, prone in water, swept 20 ft downstream). Anchoring a rope to the north span (DC 14 Athletics to throw/hook) grants +2 circumstance on jumps or allows a DC 13 Athletics climb across. STEPPING STONES: four slick stones, each DC 12 Acrobatics; failure slips into the river (1d6 bludgeoning, prone in water, DC 14 Athletics to climb out). FALLEN LOG: DC 14 Acrobatics or DC 12 Athletics to cross; Mossback can shake it if he is on it. WATER: see overview for current and swimming.",
+      "text": "River & Crossing Hazards\n\nLoose stones and broken masonry litter the water below the gap; the river pulls hard at anything that falls.\n\nGM: BROKEN SPAN: 12-ft gap. Running leap DC 15 Athletics; failure falls 20 ft into the river (2d6 bludgeoning, prone in water, swept 20 ft downstream). Anchoring a rope to the north span (DC 14 Athletics to throw/hook) grants advantage on jumps or allows a DC 13 Athletics climb across. STEPPING STONES: four slick stones, each DC 12 Acrobatics; failure slips into the river (1d6 bludgeoning, prone in water, DC 14 Athletics to climb out). FALLEN LOG: DC 14 Acrobatics or DC 12 Athletics to cross; Mossback can shake it if he is on it. WATER: see overview for current and swimming.",
       "fontFamily": "Signika",
       "fontSize": 11,
       "textColor": "#e8dcc0",
@@ -109564,7 +109564,7 @@
       "shape": {
         "type": "r",
         "width": 620,
-        "height": 346,
+        "height": 314,
         "radius": null,
         "points": []
       },
@@ -109580,7 +109580,7 @@
       "strokeColor": "#b28cff",
       "strokeAlpha": 1.0,
       "texture": null,
-      "text": "Mossback the Bridge-Troll\n\nThe rocks by the south-east bank are strewn with bones, a battered crate and a tarred sack. A moss-covered shape shifts under the bridge.\n\nGM: Mossback (PF2e suggestion: Ogre Warrior, creature 3, reskinned with regeneration 5 shut off for 1 round by fire or acid; for a level 1–2 party reduce HP to 40 and halve damage) lairs beneath the south span. He emerges when anyone sets foot on the bridge or enters the east bank and demands a toll: 'Three shiny things or a hot meal — or a riddle worth my time.' Pay 10 gp in coin/valuables, give 2 days' rations/a hot meal, or succeed at DC 18 Diplomacy (Make an Impression) or DC 17 Deception to satisfy him; he then grants safe passage for the whole party. His riddle: 'What has a crown but no head, watches with round eyes but never sleeps, and runs without feet?' The answer is the three lanterns of the glade. If attacked or cheated, he fights from the bridge and river; at half HP or if set on fire he dives into the river and flees, cursing. CACHE under the south span (DC 16 Perception from the bank): 18 gp, 2 potions of healing, a silvered shortsword worth 25 gp. CLUE: carved at the south bridgehead and on the bridge post: 'Quick-foot leads, round-eye follows, crown-antler closes.' This is the Lantern Glade order: Fox → Owl → Stag.",
+      "text": "Mossback the Bridge-Troll\n\nThe rocks by the south-east bank are strewn with bones, a battered crate and a tarred sack. A moss-covered shape shifts under the bridge.\n\nGM: Mossback (Ogre, CR 2, with Regeneration 5 suppressed for 1 round by fire or acid) lairs beneath the south span. He emerges when anyone sets foot on the bridge or enters the east bank and demands a toll: 'Three shiny things or a hot meal — or a riddle worth my time.' Pay 10 gp in coin/valuables, give 2 days' rations/a hot meal, or succeed at DC 18 Persuasion or DC 17 Deception to satisfy him; he then grants safe passage for the whole party. His riddle: 'What has a crown but no head, watches with round eyes but never sleeps, and runs without feet?' The answer is the three lanterns of the glade. If attacked or cheated, he fights from the bridge and river; at half HP or if set on fire he dives into the river and flees, cursing. CACHE under the south span (DC 16 Perception from the bank): 18 gp, 2 potions of healing, a silvered shortsword worth 25 gp. CLUE: carved at the south bridgehead and on the bridge post: 'Quick-foot leads, round-eye follows, crown-antler closes.' This is the Lantern Glade order: Fox → Owl → Stag.",
       "fontFamily": "Signika",
       "fontSize": 11,
       "textColor": "#e8dcc0",
@@ -111427,7 +111427,7 @@
           "key": "broken-bridge-hazards",
           "title": "River & Crossing Hazards",
           "read": "Loose stones and broken masonry litter the water below the gap; the river pulls hard at anything that falls.",
-          "gm": "BROKEN SPAN: 12-ft gap. Running leap DC 15 Athletics; failure falls 20 ft into the river (2d6 bludgeoning, prone in water, swept 20 ft downstream). Anchoring a rope to the north span (DC 14 Athletics to throw/hook) grants +2 circumstance on jumps or allows a DC 13 Athletics climb across. STEPPING STONES: four slick stones, each DC 12 Acrobatics; failure slips into the river (1d6 bludgeoning, prone in water, DC 14 Athletics to climb out). FALLEN LOG: DC 14 Acrobatics or DC 12 Athletics to cross; Mossback can shake it if he is on it. WATER: see overview for current and swimming.",
+          "gm": "BROKEN SPAN: 12-ft gap. Running leap DC 15 Athletics; failure falls 20 ft into the river (2d6 bludgeoning, prone in water, swept 20 ft downstream). Anchoring a rope to the north span (DC 14 Athletics to throw/hook) grants advantage on jumps or allows a DC 13 Athletics climb across. STEPPING STONES: four slick stones, each DC 12 Acrobatics; failure slips into the river (1d6 bludgeoning, prone in water, DC 14 Athletics to climb out). FALLEN LOG: DC 14 Acrobatics or DC 12 Athletics to cross; Mossback can shake it if he is on it. WATER: see overview for current and swimming.",
           "x": 56,
           "y": 1170,
           "w": 620,
@@ -111437,11 +111437,11 @@
           "key": "broken-bridge-troll",
           "title": "Mossback the Bridge-Troll",
           "read": "The rocks by the south-east bank are strewn with bones, a battered crate and a tarred sack. A moss-covered shape shifts under the bridge.",
-          "gm": "Mossback (PF2e suggestion: Ogre Warrior, creature 3, reskinned with regeneration 5 shut off for 1 round by fire or acid; for a level 1–2 party reduce HP to 40 and halve damage) lairs beneath the south span. He emerges when anyone sets foot on the bridge or enters the east bank and demands a toll: 'Three shiny things or a hot meal — or a riddle worth my time.' Pay 10 gp in coin/valuables, give 2 days' rations/a hot meal, or succeed at DC 18 Diplomacy (Make an Impression) or DC 17 Deception to satisfy him; he then grants safe passage for the whole party. His riddle: 'What has a crown but no head, watches with round eyes but never sleeps, and runs without feet?' The answer is the three lanterns of the glade. If attacked or cheated, he fights from the bridge and river; at half HP or if set on fire he dives into the river and flees, cursing. CACHE under the south span (DC 16 Perception from the bank): 18 gp, 2 potions of healing, a silvered shortsword worth 25 gp. CLUE: carved at the south bridgehead and on the bridge post: 'Quick-foot leads, round-eye follows, crown-antler closes.' This is the Lantern Glade order: Fox → Owl → Stag.",
+          "gm": "Mossback (Ogre, CR 2, with Regeneration 5 suppressed for 1 round by fire or acid) lairs beneath the south span. He emerges when anyone sets foot on the bridge or enters the east bank and demands a toll: 'Three shiny things or a hot meal — or a riddle worth my time.' Pay 10 gp in coin/valuables, give 2 days' rations/a hot meal, or succeed at DC 18 Persuasion or DC 17 Deception to satisfy him; he then grants safe passage for the whole party. His riddle: 'What has a crown but no head, watches with round eyes but never sleeps, and runs without feet?' The answer is the three lanterns of the glade. If attacked or cheated, he fights from the bridge and river; at half HP or if set on fire he dives into the river and flees, cursing. CACHE under the south span (DC 16 Perception from the bank): 18 gp, 2 potions of healing, a silvered shortsword worth 25 gp. CLUE: carved at the south bridgehead and on the bridge post: 'Quick-foot leads, round-eye follows, crown-antler closes.' This is the Lantern Glade order: Fox → Owl → Stag.",
           "x": 1510,
           "y": 1130,
           "w": 620,
-          "h": 346
+          "h": 314
         }
       ],
       "forestTrail": {
@@ -111454,7 +111454,7 @@
         "subtitle": "Mournwatch Wood — Stage 2 of 5",
         "goal": "Cross the river and keep north along the Warden's Walk.",
         "read": "The trees open onto a narrow gorge where a chill river churns east to west. A moss-eaten stone bridge once carried the Warden's Walk across, but its middle has fallen into the water. Three ways cross: stepping stones to the west, the broken bridge in the center, and a fallen oak to the east. Beneath the southern span, something big shifts in the shadows.",
-        "gm": "Three crossings: stepping stones west (4× DC 12 Acrobatics, fall 1d6), broken bridge center (12-ft gap, DC 15 Athletics leap, fall 20 ft / 2d6 + swept), fallen log east (DC 14 Acrobatics / DC 12 Athletics). River current: swept 20 ft unless DC 15 Athletics. Mossback the bridge-troll (Ogre Warrior reskinned, regeneration shut off by fire/acid; scale down for low levels) demands a toll of 10 gp, a hot meal, or a good riddle; DC 18 Diplomacy / DC 17 Deception or fight. Cache under south span (DC 16 Perception): 18 gp, 2 potions of healing, silvered shortsword (25 gp). Carved clue: 'Quick-foot leads, round-eye follows, crown-antler closes.' North trail → The Tangled Hollow.",
+        "gm": "Three crossings: stepping stones west (4× DC 12 Acrobatics, fall 1d6), broken bridge center (12-ft gap, DC 15 Athletics leap, fall 20 ft / 2d6 + swept), fallen log east (DC 14 Acrobatics / DC 12 Athletics). River current: swept 20 ft unless DC 15 Athletics. Mossback the bridge-troll (Ogre, CR 2, with Regeneration 5 suppressed for 1 round by fire or acid) demands a toll of 10 gp, a hot meal, or a good riddle; DC 18 Persuasion / DC 17 Deception or fight. Cache under south span (DC 16 Perception): 18 gp, 2 potions of healing, silvered shortsword (25 gp). Carved clue: 'Quick-foot leads, round-eye follows, crown-antler closes.' North trail → The Tangled Hollow.",
         "prev": "Mournwatch Wood — The Hunter's Gate",
         "next": "Mournwatch Wood — The Tangled Hollow",
         "prevLabel": "The Hunter's Gate",
@@ -111488,7 +111488,7 @@
       "encounter": {
         "id": "mossback",
         "name": "Mossback the Bridge-Troll",
-        "summary": "Toll-taker beneath the south span; pay 10 gp/a meal, trick him, or fight (Ogre Warrior reskinned)"
+        "summary": "Toll-taker beneath the south span; pay 10 gp/a meal, trick him, or fight (Ogre, CR 2)"
       },
       "clue": "Quick-foot leads, round-eye follows, crown-antler closes. (Fox → Owl → Stag)",
       "loot": [

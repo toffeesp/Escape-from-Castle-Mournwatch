@@ -10,8 +10,8 @@ A two-part adventure for Foundry VTT (v14+), packaged as a module.
   Entrance Hall and a hidden Crypt, linked by corridors and a secret passage.
   Walls, doors, lights, furniture and GM room notes are included.
   - Library: central pedestal holding a spellbook.
-  - Trapped exit door: poison needle (DC 15 Perception to spot, DC 15 Thievery
-    to disable, 2d6 poison, basic Fortitude DC 15).
+  - Trapped exit door: poison needle (DC 15 Perception to spot, DC 15 Thieves' Tools
+    to disable, 2d6 poison, DC 15 Constitution save).
   - Secret doors between the Library and Guard Hall (DC 20 Perception).
   - Vault: locked inner door opened by the Seals of the Three Lights puzzle.
 - **Vault Seals** macro: the rune-sequence puzzle that unlocks the inner vault

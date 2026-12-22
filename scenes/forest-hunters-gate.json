@@ -62782,7 +62782,7 @@
       "strokeColor": "#000000",
       "strokeAlpha": 1.0,
       "texture": null,
-      "text": "SNARE (hidden, DC 15 Perception): 1d6 piercing + grabbed (Escape DC 14; Thievery DC 13 to disable).",
+      "text": "SNARE (hidden, DC 15 Perception): 1d6 piercing + grabbed (Escape DC 14; Thieves' Tools DC 13 to disable).",
       "fontFamily": "Signika",
       "fontSize": 12,
       "textColor": "#ff9a9a",
@@ -65246,7 +65246,7 @@
       "strokeColor": "#000000",
       "strokeAlpha": 1.0,
       "texture": null,
-      "text": "WOLF PACK: 2 wolves (PF2e Wolf, creature 1) shadow the party from the eastern thicket.\nDC 16 Perception spots eyes; DC 14 Survival reads tracks. Fire/Intimidation DC 15 drives them off.",
+      "text": "WOLF PACK: 2 wolves (Wolf, CR 1/4) shadow the party from the eastern thicket.\nDC 16 Perception spots eyes; DC 14 Survival reads tracks. Fire/Intimidation DC 15 drives them off.",
       "fontFamily": "Signika",
       "fontSize": 12,
       "textColor": "#ff9a9a",
@@ -65883,7 +65883,7 @@
       "strokeColor": "#000000",
       "strokeAlpha": 1.0,
       "texture": null,
-      "text": "WOLF LOOT (if driven off): torn satchel near den — 2 potions of healing, 12 sp, silver locket (2 gp).\nCART LOOT: 2 days' rations, 50 ft rope, strongbox (Thievery DC 15, 12 gp).",
+      "text": "WOLF LOOT (if driven off): torn satchel near den — 2 potions of healing, 12 sp, silver locket (2 gp).\nCART LOOT: 2 days' rations, 50 ft rope, strongbox (Thieves' Tools DC 15, 12 gp).",
       "fontFamily": "Signika",
       "fontSize": 12,
       "textColor": "#ffd27f",
@@ -97368,7 +97368,7 @@
       "strokeColor": "#b28cff",
       "strokeAlpha": 1.0,
       "texture": null,
-      "text": "Encounter — Wolves of the Thicket\n\nA cold wind stirs the brush; paw prints and old bones litter the eastern thicket.\n\nGM: 2 wolves (PF2e: Wolf, creature 1; add a third or make one elite for 5–6 PCs) den in the eastern thicket and shadow the party from the trees. They strike when the party passes the wrecked cart, or at nightfall if the party camps. Stealth for initiative. DC 16 Perception spots eyes in the brush; DC 14 Survival reads the tracks first and prevents the pack from flanking. A held torch or fire forces DC 15 Will saves to hold them off; a successful DC 15 Intimidation check drives them off for 1 minute. If driven off, they abandon a torn satchel by the den: 2 potions of healing, 12 sp, and a silver locket worth 2 gp.",
+      "text": "Encounter — Wolves of the Thicket\n\nA cold wind stirs the brush; paw prints and old bones litter the eastern thicket.\n\nGM: 2 wolves (Wolf, CR 1/4; add a third for 5 PCs) den in the eastern thicket and shadow the party from the trees. They strike when the party passes the wrecked cart, or at nightfall if the party camps. Stealth for initiative. DC 16 Perception spots eyes in the brush; DC 14 Survival reads the tracks first and prevents the pack from flanking. A held torch or fire forces DC 15 Wisdom saves to hold them off; a successful DC 15 Intimidation check drives them off for 1 minute. If driven off, they abandon a torn satchel by the den: 2 potions of healing, 12 sp, and a silver locket worth 2 gp.",
       "fontFamily": "Signika",
       "fontSize": 11,
       "textColor": "#e8dcc0",
@@ -97408,7 +97408,7 @@
       "strokeColor": "#b28cff",
       "strokeAlpha": 1.0,
       "texture": null,
-      "text": "Hazard, Loot & Clues\n\nThe wrecked cart spilled its cargo across the side path; a rough signpost points north.\n\nGM: SNARE: hidden in the grass beside the cart path (DC 15 Perception to spot). A creature that steps on it takes 1d6 piercing damage and is grabbed (Escape DC 14; Thievery DC 13 to disable). CART: two days' rations, a 50-ft coil of rope, and a strongbox (Thievery DC 15 to pick; 12 gp). SIGNPOST: 'Warden's Walk — North' and 'Greymark — 9 miles'. NORTH TRAIL: exits to The Broken Bridge.",
+      "text": "Hazard, Loot & Clues\n\nThe wrecked cart spilled its cargo across the side path; a rough signpost points north.\n\nGM: SNARE: hidden in the grass beside the cart path (DC 15 Perception to spot). A creature that steps on it takes 1d6 piercing damage and is grabbed (Escape DC 14; Thieves' Tools DC 13 to disable). CART: two days' rations, a 50-ft coil of rope, and a strongbox (Thieves' Tools DC 15 to pick; 12 gp). SIGNPOST: 'Warden's Walk — North' and 'Greymark — 9 miles'. NORTH TRAIL: exits to The Broken Bridge.",
       "fontFamily": "Signika",
       "fontSize": 11,
       "textColor": "#e8dcc0",
@@ -99369,7 +99369,7 @@
           "key": "hunters-gate-wolves",
           "title": "Encounter — Wolves of the Thicket",
           "read": "A cold wind stirs the brush; paw prints and old bones litter the eastern thicket.",
-          "gm": "2 wolves (PF2e: Wolf, creature 1; add a third or make one elite for 5–6 PCs) den in the eastern thicket and shadow the party from the trees. They strike when the party passes the wrecked cart, or at nightfall if the party camps. Stealth for initiative. DC 16 Perception spots eyes in the brush; DC 14 Survival reads the tracks first and prevents the pack from flanking. A held torch or fire forces DC 15 Will saves to hold them off; a successful DC 15 Intimidation check drives them off for 1 minute. If driven off, they abandon a torn satchel by the den: 2 potions of healing, 12 sp, and a silver locket worth 2 gp.",
+          "gm": "2 wolves (Wolf, CR 1/4; add a third for 5 PCs) den in the eastern thicket and shadow the party from the trees. They strike when the party passes the wrecked cart, or at nightfall if the party camps. Stealth for initiative. DC 16 Perception spots eyes in the brush; DC 14 Survival reads the tracks first and prevents the pack from flanking. A held torch or fire forces DC 15 Wisdom saves to hold them off; a successful DC 15 Intimidation check drives them off for 1 minute. If driven off, they abandon a torn satchel by the den: 2 potions of healing, 12 sp, and a silver locket worth 2 gp.",
           "x": 1500,
           "y": 1180,
           "w": 620,
@@ -99379,7 +99379,7 @@
           "key": "hunters-gate-hazard",
           "title": "Hazard, Loot & Clues",
           "read": "The wrecked cart spilled its cargo across the side path; a rough signpost points north.",
-          "gm": "SNARE: hidden in the grass beside the cart path (DC 15 Perception to spot). A creature that steps on it takes 1d6 piercing damage and is grabbed (Escape DC 14; Thievery DC 13 to disable). CART: two days' rations, a 50-ft coil of rope, and a strongbox (Thievery DC 15 to pick; 12 gp). SIGNPOST: 'Warden's Walk — North' and 'Greymark — 9 miles'. NORTH TRAIL: exits to The Broken Bridge.",
+          "gm": "SNARE: hidden in the grass beside the cart path (DC 15 Perception to spot). A creature that steps on it takes 1d6 piercing damage and is grabbed (Escape DC 14; Thieves' Tools DC 13 to disable). CART: two days' rations, a 50-ft coil of rope, and a strongbox (Thieves' Tools DC 15 to pick; 12 gp). SIGNPOST: 'Warden's Walk — North' and 'Greymark — 9 miles'. NORTH TRAIL: exits to The Broken Bridge.",
           "x": 56,
           "y": 1180,
           "w": 620,
@@ -99396,7 +99396,7 @@
         "subtitle": "Mournwatch Wood — Stage 1 of 5",
         "goal": "Follow the old Warden's Walk north and get clear of the castle's hunting ground.",
         "read": "The trees close in behind you. A ruined stone gateway marks the edge of the Mournwatch estate; beyond it an overgrown hunter's path winds north beneath ancient oaks. Dusk is falling, and something moves in the thicket east of the wrecked cart.",
-        "gm": "2 wolves (PF2e Wolf, creature 1) shadow the party from the eastern thicket; fire or Intimidation DC 15 drives them off. Hidden snare beside the cart path (DC 15 Perception; 1d6 piercing + grabbed, Escape DC 14 / Thievery DC 13). Cart holds rations, 50 ft rope, strongbox (Thievery DC 15, 12 gp). North trail → The Broken Bridge.",
+        "gm": "2 wolves (Wolf, CR 1/4) shadow the party from the eastern thicket; fire or Intimidation DC 15 drives them off. Hidden snare beside the cart path (DC 15 Perception; 1d6 piercing + grabbed, Escape DC 14 / Thieves' Tools DC 13). Cart holds rations, 50 ft rope, strongbox (Thieves' Tools DC 15, 12 gp). North trail → The Broken Bridge.",
         "prev": "Castle Mournwatch",
         "next": "Mournwatch Wood — The Broken Bridge",
         "prevLabel": "Castle Mournwatch",
@@ -99414,11 +99414,11 @@
       "encounter": {
         "id": "wolves",
         "name": "Wolves of the Thicket",
-        "summary": "2 wolves (PF2e Wolf, creature 1) ambush from the eastern thicket"
+        "summary": "2 wolves (Wolf, CR 1/4) ambush from the eastern thicket"
       },
       "loot": [
         "Torn satchel: 2 potions of healing, 12 sp, silver locket (2 gp)",
-        "Cart: 2 days' rations, 50 ft rope, strongbox (Thievery DC 15, 12 gp)"
+        "Cart: 2 days' rations, 50 ft rope, strongbox (Thieves' Tools DC 15, 12 gp)"
       ]
     }
   },

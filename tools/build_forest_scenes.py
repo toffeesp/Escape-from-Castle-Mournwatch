@@ -997,7 +997,7 @@ def build_hunters_gate():
     b.campfire(640, 1060, lit=True)
     b.bush(300, 1040, 20, 1)
     b.bush(330, 1250, 18, 2)
-    b.hidden_note("SNARE (hidden, DC 15 Perception): 1d6 piercing + grabbed (Escape DC 14; Thievery DC 13 to disable).",
+    b.hidden_note("SNARE (hidden, DC 15 Perception): 1d6 piercing + grabbed (Escape DC 14; Thieves' Tools DC 13 to disable).",
                   470, 1262, 330, 42, flags={"hazard": "hunters-snare", "part": PART})
 
     # Wolf den signs (east thicket)
@@ -1007,7 +1007,7 @@ def build_hunters_gate():
     for x, y in ((1330, 980), (1430, 900), (1520, 840), (1620, 800)):
         b.bush(x, y, 18, (x + y) % 4)
     b.pawprints([(1400, 1030), (1480, 970), (1560, 920), (1630, 860)], alpha=0.45)
-    b.hidden_note("WOLF PACK: 2 wolves (PF2e Wolf, creature 1) shadow the party from the eastern thicket.\n"
+    b.hidden_note("WOLF PACK: 2 wolves (Wolf, CR 1/4) shadow the party from the eastern thicket.\n"
                   "DC 16 Perception spots eyes; DC 14 Survival reads tracks. Fire/Intimidation DC 15 drives them off.",
                   1420, 1020, 360, 58, color="#ff9a9a",
                   flags={"encounter": "wolves", "part": PART})
@@ -1017,7 +1017,7 @@ def build_hunters_gate():
     b.standing_stone(1305, 1230, rx=20, ry=28, glyph="❖", color="#e8dcc0",
                      caption_text="Boundary stone", collide=True)
     b.hidden_note("WOLF LOOT (if driven off): torn satchel near den — 2 potions of healing, 12 sp, silver locket (2 gp).\n"
-                  "CART LOOT: 2 days' rations, 50 ft rope, strongbox (Thievery DC 15, 12 gp).",
+                  "CART LOOT: 2 days' rations, 50 ft rope, strongbox (Thieves' Tools DC 15, 12 gp).",
                   1320, 1120, 360, 52, color="#ffd27f",
                   flags={"loot": True, "part": PART})
 
@@ -1059,13 +1059,13 @@ def build_hunters_gate():
     b.gm_note({
         "key": "hunters-gate-wolves", "title": "Encounter — Wolves of the Thicket",
         "read": "A cold wind stirs the brush; paw prints and old bones litter the eastern thicket.",
-        "gm": "2 wolves (PF2e: Wolf, creature 1; add a third or make one elite for 5–6 PCs) den in the eastern thicket and shadow the party from the trees. They strike when the party passes the wrecked cart, or at nightfall if the party camps. Stealth for initiative. DC 16 Perception spots eyes in the brush; DC 14 Survival reads the tracks first and prevents the pack from flanking. A held torch or fire forces DC 15 Will saves to hold them off; a successful DC 15 Intimidation check drives them off for 1 minute. If driven off, they abandon a torn satchel by the den: 2 potions of healing, 12 sp, and a silver locket worth 2 gp.",
+        "gm": "2 wolves (Wolf, CR 1/4; add a third for 5 PCs) den in the eastern thicket and shadow the party from the trees. They strike when the party passes the wrecked cart, or at nightfall if the party camps. Stealth for initiative. DC 16 Perception spots eyes in the brush; DC 14 Survival reads the tracks first and prevents the pack from flanking. A held torch or fire forces DC 15 Wisdom saves to hold them off; a successful DC 15 Intimidation check drives them off for 1 minute. If driven off, they abandon a torn satchel by the den: 2 potions of healing, 12 sp, and a silver locket worth 2 gp.",
         "x": 1500, "y": 1180, "w": 620
     })
     b.gm_note({
         "key": "hunters-gate-hazard", "title": "Hazard, Loot & Clues",
         "read": "The wrecked cart spilled its cargo across the side path; a rough signpost points north.",
-        "gm": "SNARE: hidden in the grass beside the cart path (DC 15 Perception to spot). A creature that steps on it takes 1d6 piercing damage and is grabbed (Escape DC 14; Thievery DC 13 to disable). CART: two days' rations, a 50-ft coil of rope, and a strongbox (Thievery DC 15 to pick; 12 gp). SIGNPOST: 'Warden's Walk — North' and 'Greymark — 9 miles'. NORTH TRAIL: exits to The Broken Bridge.",
+        "gm": "SNARE: hidden in the grass beside the cart path (DC 15 Perception to spot). A creature that steps on it takes 1d6 piercing damage and is grabbed (Escape DC 14; Thieves' Tools DC 13 to disable). CART: two days' rations, a 50-ft coil of rope, and a strongbox (Thieves' Tools DC 15 to pick; 12 gp). SIGNPOST: 'Warden's Walk — North' and 'Greymark — 9 miles'. NORTH TRAIL: exits to The Broken Bridge.",
         "x": 56, "y": 1180, "w": 620
     })
 
@@ -1073,7 +1073,7 @@ def build_hunters_gate():
         "hunters-gate", 1,
         "Follow the old Warden's Walk north and get clear of the castle's hunting ground.",
         "The trees close in behind you. A ruined stone gateway marks the edge of the Mournwatch estate; beyond it an overgrown hunter's path winds north beneath ancient oaks. Dusk is falling, and something moves in the thicket east of the wrecked cart.",
-        "2 wolves (PF2e Wolf, creature 1) shadow the party from the eastern thicket; fire or Intimidation DC 15 drives them off. Hidden snare beside the cart path (DC 15 Perception; 1d6 piercing + grabbed, Escape DC 14 / Thievery DC 13). Cart holds rations, 50 ft rope, strongbox (Thievery DC 15, 12 gp). North trail → The Broken Bridge.",
+        "2 wolves (Wolf, CR 1/4) shadow the party from the eastern thicket; fire or Intimidation DC 15 drives them off. Hidden snare beside the cart path (DC 15 Perception; 1d6 piercing + grabbed, Escape DC 14 / Thieves' Tools DC 13). Cart holds rations, 50 ft rope, strongbox (Thieves' Tools DC 15, 12 gp). North trail → The Broken Bridge.",
         prev="Castle Mournwatch", nxt=SCENE_NAMES["broken-bridge"],
         prev_label="Castle Mournwatch", next_label="The Broken Bridge"
     )
@@ -1082,9 +1082,9 @@ def build_hunters_gate():
             {"id": "hunters-snare", "name": "Hunter's snare", "spotDC": 15, "disableDC": 13,
              "effect": "1d6 piercing and grabbed; Escape DC 14"}
         ],
-        "encounter": {"id": "wolves", "name": "Wolves of the Thicket", "summary": "2 wolves (PF2e Wolf, creature 1) ambush from the eastern thicket"},
+        "encounter": {"id": "wolves", "name": "Wolves of the Thicket", "summary": "2 wolves (Wolf, CR 1/4) ambush from the eastern thicket"},
         "loot": ["Torn satchel: 2 potions of healing, 12 sp, silver locket (2 gp)",
-                 "Cart: 2 days' rations, 50 ft rope, strongbox (Thievery DC 15, 12 gp)"]
+                 "Cart: 2 days' rations, 50 ft rope, strongbox (Thieves' Tools DC 15, 12 gp)"]
     }
     return b, b.finish(
         "Part 2, scene 1 of 5. Forest edge with ruined Hunter's Gate, wrecked cart, wolf-den thicket and north trail to The Broken Bridge.",
@@ -1225,8 +1225,8 @@ def build_broken_bridge():
     b.sack(1760, 1350, 16)
     b.add(b.tablet("Mossback's cache", 1795, 1382, 130, 26, fs=12, fill="#17140f", tc="#ffd27f", stroke=GOLD))
     b.hidden_note("MOSSBACK THE BRIDGE-TROLL:\n"
-                  "Use PF2e Ogre Warrior (creature 3) reskinned with regeneration 5 shut off 1 round by fire/acid; for a level 1–2 party reduce HP to 40 and damage by half.\n"
-                  "Toll: 3 shiny things (10 gp value), a hot meal/2 days' rations, or a good riddle. DC 18 Diplomacy or DC 17 Deception satisfies him; he then grants safe passage.\n"
+                  "Use the Ogre stat block (CR 2) with Regeneration 5 suppressed for 1 round by fire or acid damage; see docs/encounters.md.\n"
+                  "Toll: 3 shiny things (10 gp value), a hot meal/2 days' rations, or a good riddle. DC 18 Persuasion or DC 17 Deception satisfies him; he then grants safe passage.\n"
                   "If attacked or cheated, he fights from the bridge and river; at half HP or on fire he dives into the river and flees. Cache under the south span: 18 gp, 2 potions of healing, silvered shortsword (25 gp), DC 16 Perception to spot from the bank.",
                   1490, 1370, 480, 100, color="#ffbe8a",
                   flags={"encounter": "mossback", "part": PART})
@@ -1267,13 +1267,13 @@ def build_broken_bridge():
     b.gm_note({
         "key": "broken-bridge-hazards", "title": "River & Crossing Hazards",
         "read": "Loose stones and broken masonry litter the water below the gap; the river pulls hard at anything that falls.",
-        "gm": "BROKEN SPAN: 12-ft gap. Running leap DC 15 Athletics; failure falls 20 ft into the river (2d6 bludgeoning, prone in water, swept 20 ft downstream). Anchoring a rope to the north span (DC 14 Athletics to throw/hook) grants +2 circumstance on jumps or allows a DC 13 Athletics climb across. STEPPING STONES: four slick stones, each DC 12 Acrobatics; failure slips into the river (1d6 bludgeoning, prone in water, DC 14 Athletics to climb out). FALLEN LOG: DC 14 Acrobatics or DC 12 Athletics to cross; Mossback can shake it if he is on it. WATER: see overview for current and swimming.",
+        "gm": "BROKEN SPAN: 12-ft gap. Running leap DC 15 Athletics; failure falls 20 ft into the river (2d6 bludgeoning, prone in water, swept 20 ft downstream). Anchoring a rope to the north span (DC 14 Athletics to throw/hook) grants advantage on jumps or allows a DC 13 Athletics climb across. STEPPING STONES: four slick stones, each DC 12 Acrobatics; failure slips into the river (1d6 bludgeoning, prone in water, DC 14 Athletics to climb out). FALLEN LOG: DC 14 Acrobatics or DC 12 Athletics to cross; Mossback can shake it if he is on it. WATER: see overview for current and swimming.",
         "x": 56, "y": 1170, "w": 620
     })
     b.gm_note({
         "key": "broken-bridge-troll", "title": "Mossback the Bridge-Troll",
         "read": "The rocks by the south-east bank are strewn with bones, a battered crate and a tarred sack. A moss-covered shape shifts under the bridge.",
-        "gm": "Mossback (PF2e suggestion: Ogre Warrior, creature 3, reskinned with regeneration 5 shut off for 1 round by fire or acid; for a level 1–2 party reduce HP to 40 and halve damage) lairs beneath the south span. He emerges when anyone sets foot on the bridge or enters the east bank and demands a toll: 'Three shiny things or a hot meal — or a riddle worth my time.' Pay 10 gp in coin/valuables, give 2 days' rations/a hot meal, or succeed at DC 18 Diplomacy (Make an Impression) or DC 17 Deception to satisfy him; he then grants safe passage for the whole party. His riddle: 'What has a crown but no head, watches with round eyes but never sleeps, and runs without feet?' The answer is the three lanterns of the glade. If attacked or cheated, he fights from the bridge and river; at half HP or if set on fire he dives into the river and flees, cursing. CACHE under the south span (DC 16 Perception from the bank): 18 gp, 2 potions of healing, a silvered shortsword worth 25 gp. CLUE: carved at the south bridgehead and on the bridge post: 'Quick-foot leads, round-eye follows, crown-antler closes.' This is the Lantern Glade order: Fox → Owl → Stag.",
+        "gm": "Mossback (Ogre, CR 2, with Regeneration 5 suppressed for 1 round by fire or acid) lairs beneath the south span. He emerges when anyone sets foot on the bridge or enters the east bank and demands a toll: 'Three shiny things or a hot meal — or a riddle worth my time.' Pay 10 gp in coin/valuables, give 2 days' rations/a hot meal, or succeed at DC 18 Persuasion or DC 17 Deception to satisfy him; he then grants safe passage for the whole party. His riddle: 'What has a crown but no head, watches with round eyes but never sleeps, and runs without feet?' The answer is the three lanterns of the glade. If attacked or cheated, he fights from the bridge and river; at half HP or if set on fire he dives into the river and flees, cursing. CACHE under the south span (DC 16 Perception from the bank): 18 gp, 2 potions of healing, a silvered shortsword worth 25 gp. CLUE: carved at the south bridgehead and on the bridge post: 'Quick-foot leads, round-eye follows, crown-antler closes.' This is the Lantern Glade order: Fox → Owl → Stag.",
         "x": 1510, "y": 1130, "w": 620
     })
 
@@ -1281,7 +1281,7 @@ def build_broken_bridge():
         "broken-bridge", 2,
         "Cross the river and keep north along the Warden's Walk.",
         "The trees open onto a narrow gorge where a chill river churns east to west. A moss-eaten stone bridge once carried the Warden's Walk across, but its middle has fallen into the water. Three ways cross: stepping stones to the west, the broken bridge in the center, and a fallen oak to the east. Beneath the southern span, something big shifts in the shadows.",
-        "Three crossings: stepping stones west (4× DC 12 Acrobatics, fall 1d6), broken bridge center (12-ft gap, DC 15 Athletics leap, fall 20 ft / 2d6 + swept), fallen log east (DC 14 Acrobatics / DC 12 Athletics). River current: swept 20 ft unless DC 15 Athletics. Mossback the bridge-troll (Ogre Warrior reskinned, regeneration shut off by fire/acid; scale down for low levels) demands a toll of 10 gp, a hot meal, or a good riddle; DC 18 Diplomacy / DC 17 Deception or fight. Cache under south span (DC 16 Perception): 18 gp, 2 potions of healing, silvered shortsword (25 gp). Carved clue: 'Quick-foot leads, round-eye follows, crown-antler closes.' North trail → The Tangled Hollow.",
+        "Three crossings: stepping stones west (4× DC 12 Acrobatics, fall 1d6), broken bridge center (12-ft gap, DC 15 Athletics leap, fall 20 ft / 2d6 + swept), fallen log east (DC 14 Acrobatics / DC 12 Athletics). River current: swept 20 ft unless DC 15 Athletics. Mossback the bridge-troll (Ogre, CR 2, with Regeneration 5 suppressed for 1 round by fire or acid) demands a toll of 10 gp, a hot meal, or a good riddle; DC 18 Persuasion / DC 17 Deception or fight. Cache under south span (DC 16 Perception): 18 gp, 2 potions of healing, silvered shortsword (25 gp). Carved clue: 'Quick-foot leads, round-eye follows, crown-antler closes.' North trail → The Tangled Hollow.",
         prev=SCENE_NAMES["hunters-gate"], nxt=SCENE_NAMES["tangled-hollow"],
         prev_label="The Hunter's Gate", next_label="The Tangled Hollow"
     )
@@ -1293,7 +1293,7 @@ def build_broken_bridge():
             {"id": "river", "name": "River current", "swimDC": 15}
         ],
         "encounter": {"id": "mossback", "name": "Mossback the Bridge-Troll",
-                      "summary": "Toll-taker beneath the south span; pay 10 gp/a meal, trick him, or fight (Ogre Warrior reskinned)"},
+                      "summary": "Toll-taker beneath the south span; pay 10 gp/a meal, trick him, or fight (Ogre, CR 2)"},
         "clue": "Quick-foot leads, round-eye follows, crown-antler closes. (Fox → Owl → Stag)",
         "loot": ["Mossback's cache: 18 gp, 2 potions of healing, silvered shortsword (25 gp)"]
     }
@@ -1402,7 +1402,7 @@ def build_tangled_hollow():
     # Brina's cocoon (west side, early) + dead scout cocoon (east) + empty ones
     b.cocoon(700, 1070, 46, 78, alive=True)
     b.caption("A cocoon twitches", 636, 1208, 140, tc="#ffe6a3")
-    b.hidden_note("BRINA OF GREYMARK (alive, cocooned): freeing her takes 1 minute or DC 13 Athletics/Thievery. She warns of the glade and the Warden, and gives the party a carved fox token (+1 circumstance bonus to one check in the Lantern Glade if used).",
+    b.hidden_note("BRINA OF GREYMARK (alive, cocooned): freeing her takes 1 minute or DC 13 Athletics/Thieves' Tools. She warns of the glade and the Warden, and gives the party a carved fox token (advantage on one check in the Lantern Glade if used).",
                   560, 1270, 330, 78, color="#ffe6a3",
                   flags={"npc": "brina", "part": PART})
     b.cocoon(1420, 660, 44, 74, alive=False)
@@ -1426,7 +1426,7 @@ def build_tangled_hollow():
                   "Squeeze through DC 15 Acrobatics or rip through DC 16 Athletics; failure = restrained/immobilized (Escape DC 15 or Athletics DC 16).\n"
                   "Fire destroys a 5-ft section in 1 round. Spiders have tremorsense 30 ft and know when a web is disturbed.",
                   760, 1058, 440, 74, color="#ff9a9a", flags={"hazard": "webbing", "part": PART})
-    b.hidden_note("SPIDERS OF THE HOLLOW: 2 giant hunting spiders (PF2e Hunting Spider, creature 1; use Giant Spider, creature 2, or add a third for higher-level parties).\n"
+    b.hidden_note("SPIDERS OF THE HOLLOW: 2 giant spiders (Giant Spider, CR 1; add a third for 5 PCs).\n"
                   "They cling to the canopy above the central web (DC 18 Perception to spot; Stealth for initiative) and drop on isolated or restrained PCs. If one dies or the web-shrine is burned, the other flees.",
                   1180, 500, 440, 70, color="#ff9a9a", flags={"encounter": "spiders", "part": PART})
     b.hidden_note("EXIT: north-east switchback → The Lantern Glade. South trail → The Broken Bridge.\n"
@@ -1441,7 +1441,7 @@ def build_tangled_hollow():
     b.gm_note({
         "key": "tangled-hollow", "title": "The Tangled Hollow — Overview",
         "read": "The path drops into a close, humid hollow where grey webs hang between dead trees like funeral shrouds. High rocky cliffs wall the ravine on both sides. Shapes wrapped in silk hang among the branches — and one of them is moving.",
-        "gm": "GOAL: Push through the hollow and climb out at the far north-east trail. LAYOUT: the ravine floor runs between cliff walls at x=440 (west) and x=1760 (east); the trail enters south at x≈560 and exits north-east at x≈1670. Web bands cross the path near y≈1000 and y≈680. The spiders hide in the canopy around the central web clusters (DC 18 Perception to spot; Stealth for initiative). BRINA: the living cocoon at (700,1070) holds Brina of Greymark, a merchant bound for Greymark; cutting her free takes 1 minute or DC 13 Athletics/Thievery. She gives a carved fox token (+1 circumstance to one check in the Lantern Glade if used) and shares the rhyme 'Quick-foot leads, round-eye follows, crown-antler closes.' NORTH-EAST EXIT → The Lantern Glade; SOUTH TRAIL → The Broken Bridge.",
+        "gm": "GOAL: Push through the hollow and climb out at the far north-east trail. LAYOUT: the ravine floor runs between cliff walls at x=440 (west) and x=1760 (east); the trail enters south at x≈560 and exits north-east at x≈1670. Web bands cross the path near y≈1000 and y≈680. The spiders hide in the canopy around the central web clusters (DC 18 Perception to spot; Stealth for initiative). BRINA: the living cocoon at (700,1070) holds Brina of Greymark, a merchant bound for Greymark; cutting her free takes 1 minute or DC 13 Athletics/Thieves' Tools. She gives a carved fox token (advantage on one check in the Lantern Glade if used) and shares the rhyme 'Quick-foot leads, round-eye follows, crown-antler closes.' NORTH-EAST EXIT → The Lantern Glade; SOUTH TRAIL → The Broken Bridge.",
         "x": 480, "y": 130, "w": 620
     })
     b.gm_note({
@@ -1453,7 +1453,7 @@ def build_tangled_hollow():
     b.gm_note({
         "key": "tangled-hollow-spiders", "title": "Encounter — Spiders of the Hollow & Loot",
         "read": "Many-legged shadows cling to the canopy above the web-choked clearing; a satchel hangs beside a dry cocoon.",
-        "gm": "2 giant hunting spiders (PF2e suggestion: Hunting Spider, creature 1; for a level 2+ party use Giant Spider, creature 2, or add a third) cling to the canopy above the central web clusters (DC 18 Perception to spot; Stealth for initiative). They drop onto isolated or restrained PCs and retreat if one dies or the central web cluster is burned. Dead scout's cocoon and satchel at (1420,660)/(1468,690): 22 gp, a potion of healing, and a masterwork shortsword worth 25 gp. Empty cocoons at (940,820) hold only bones. If Brina is rescued, she warns that the Warden's Gate only opens for those who carry the lantern sigil or pass its trial.",
+        "gm": "2 giant spiders (Giant Spider, CR 1; add a third for 5 PCs) cling to the canopy above the central web clusters (DC 18 Perception to spot; Stealth for initiative). They drop onto isolated or restrained PCs and retreat if one dies or the central web cluster is burned. Dead scout's cocoon and satchel at (1420,660)/(1468,690): 22 gp, a potion of healing, and a masterwork shortsword worth 25 gp. Empty cocoons at (940,820) hold only bones. If Brina is rescued, she warns that the Warden's Gate only opens for those who carry the lantern sigil or pass its trial.",
         "x": 1150, "y": 1090, "w": 620
     })
 
@@ -1461,7 +1461,7 @@ def build_tangled_hollow():
         "tangled-hollow", 3,
         "Get through the web-choked hollow and climb out at the north-east trail.",
         "The path drops into a close, humid hollow where grey webs hang between dead trees like funeral shrouds. High rocky cliffs wall the ravine on both sides. Shapes wrapped in silk hang among the branches — and one of them is moving.",
-        "Web bands cross the path (DC 17 Perception to spot; DC 15 Acrobatics or DC 16 Athletics to pass; failure restrained, Escape DC 15 / Athletics DC 16; fire burns a 5-ft section in 1 round). 2 giant hunting spiders ambush from the canopy (DC 18 Perception; PF2e Hunting Spider, creature 1, or Giant Spider, creature 2, for level 2+). Brina of Greymark is cocooned at (700,1070): free her in 1 minute or DC 13 Athletics/Thievery; she gives a carved fox token (+1 circumstance to one Lantern Glade check) and the rhyme 'Quick-foot leads, round-eye follows, crown-antler closes.' Dead scout's cocoon: 22 gp, potion of healing, masterwork shortsword (25 gp). North-east exit → The Lantern Glade.",
+        "Web bands cross the path (DC 17 Perception to spot; DC 15 Acrobatics or DC 16 Athletics to pass; failure restrained, Escape DC 15 / Athletics DC 16; fire burns a 5-ft section in 1 round). 2 giant spiders ambush from the canopy (DC 18 Perception; Giant Spider, CR 1). Brina of Greymark is cocooned at (700,1070): free her in 1 minute or DC 13 Athletics/Thieves' Tools; she gives a carved fox token (advantage on one Lantern Glade check) and the rhyme 'Quick-foot leads, round-eye follows, crown-antler closes.' Dead scout's cocoon: 22 gp, potion of healing, masterwork shortsword (25 gp). North-east exit → The Lantern Glade.",
         prev=SCENE_NAMES["broken-bridge"], nxt=SCENE_NAMES["lantern-glade"],
         prev_label="The Broken Bridge", next_label="The Lantern Glade"
     )
@@ -1472,9 +1472,9 @@ def build_tangled_hollow():
             {"id": "loose-ledge", "name": "Loose ledge (optional)", "acrobaticsDC": 14, "effect": "slide 15 ft, 2d6 bludgeoning"}
         ],
         "encounter": {"id": "spiders", "name": "Spiders of the Hollow",
-                      "summary": "2 giant hunting spiders (PF2e Hunting Spider, creature 1; Giant Spider, creature 2, for level 2+) ambush from the canopy"},
+                      "summary": "2 giant spiders (Giant Spider, CR 1) ambush from the canopy"},
         "npc": {"id": "brina", "name": "Brina of Greymark", "x": 700, "y": 1070,
-                "reward": "Carved fox token: +1 circumstance bonus to one check in the Lantern Glade if used"},
+                "reward": "Carved fox token: advantage on one check in the Lantern Glade if used"},
         "loot": ["Dead scout's cocoon: 22 gp, potion of healing, masterwork shortsword (25 gp)"]
     }
     return b, b.finish(
@@ -1590,7 +1590,7 @@ def build_lantern_glade():
     b.add(b.label("Thorn gate", 1046, 236, 120, 20, fs=12, tc="#d9f0c0"))
     b.hidden_note("THORN GATE: locked door wall with flag puzzle=\"lantern-glade\".\n"
                   "Lantern Glade macro opens it on a correct sequence (Fox → Owl → Stag). GM reset relocks it.\n"
-                  "Forcing: brambles hardness 10, 40 HP per 5-ft section, vulnerability to fire; DC 20 Athletics to tear through or DC 18 Thievery to unpick (1 minute per attempt, attracts the glade's keeper).",
+                  "Forcing: brambles AC 15, 40 HP per 5-ft section, vulnerability to fire; DC 20 Athletics to tear through or DC 18 Thieves' Tools to unpick (1 minute per attempt, attracts the glade's keeper).",
                   880, 312, 510, 70, color="#9ad7ff",
                   flags={"puzzle": PUZZLE_ID, "gate": True, "part": PART})
     b.add(b.label("↑ The Warden's Gate", 1020, 38, 200, 22, fs=13, tc="#e8dcc0"))
@@ -1600,7 +1600,7 @@ def build_lantern_glade():
     # Keeper's great oak east + scatter outside clearing
     b.tree(1940, 620, 62, collide=True, kind="oak", tone=2)
     b.caption("The Keeper's oak", 1878, 700, 150)
-    b.hidden_note("KEEPER ELOWEN: a dryad watches unseen from the great oak (DC 22 Perception or DC 20 Nature to sense her).\n"
+    b.hidden_note("KEEPER ELOWEN watches unseen from the great oak (DC 22 Perception or DC 20 Nature to sense her).\n"
                   "She does not attack a respectful party. On solving the riddle she appears, praises them, heals each PC 1d8 HP and grants a +1 status bonus to saves vs. fear for 24 hours. If the party attacks the grove or burns the brambles, she defends it (dryad/plant guardian scaled to the party), preferring to drive them off.",
                   1700, 470, 460, 76, color="#ffe6a3",
                   flags={"npc": "elowen", "part": PART})
@@ -1624,19 +1624,19 @@ def build_lantern_glade():
     b.gm_note({
         "key": "lantern-glade", "title": "The Lantern Glade — Overview & Puzzle",
         "read": "The ravine opens into a round glade washed in silver moonlight. Eight ancient stones ring a mossy clearing, and three unlit lanterns stand on posts — one carved with a fox, one with an owl, one with a stag. At the glade's north edge, a wall of thorned brambles bars the way. A moss-covered monolith at the south entrance bears a weathered rhyme.",
-        "gm": "GOAL: Solve the riddle of the lanterns to part the thorn gate and earn the Warden's Favor. RIDDLE: 'Quick-foot leads. Round-eye follows. Crown-antler closes.' ORDER: Fox → Owl → Stag. Run the Lantern Glade macro: click the lanterns in order and confirm. The macro opens the locked thorn gate at y=280 (wall flag puzzle=\"lantern-glade\"); GM Reset relocks it. Wrong order: the lanterns gutter out, the brambles tighten, sequence resets. After repeated wrong attempts the glade may lash out (GM option: nearest creature makes DC 16 Reflex or takes 2d6 piercing from thorns). SUCCESS: the lanterns blaze in sequence, the gate opens and the party gains the Warden's Favor — the Forest Trail macro shows the sigil lit, and the Hollow Warden at the final gate recognizes it. North gate → The Warden's Gate; south path → The Tangled Hollow.",
+        "gm": "GOAL: Solve the riddle of the lanterns to part the thorn gate and earn the Warden's Favor. RIDDLE: 'Quick-foot leads. Round-eye follows. Crown-antler closes.' ORDER: Fox → Owl → Stag. Run the Lantern Glade macro: click the lanterns in order and confirm. The macro opens the locked thorn gate at y=280 (wall flag puzzle=\"lantern-glade\"); GM Reset relocks it. Wrong order: the lanterns gutter out, the brambles tighten, sequence resets. After repeated wrong attempts the glade may lash out (GM option: nearest creature makes DC 16 Dexterity save or takes 2d6 piercing from thorns). SUCCESS: the lanterns blaze in sequence, the gate opens and the party gains the Warden's Favor — the Forest Trail macro shows the sigil lit, and the Hollow Warden at the final gate recognizes it. North gate → The Warden's Gate; south path → The Tangled Hollow.",
         "x": 56, "y": 52, "w": 620
     })
     b.gm_note({
         "key": "lantern-glade-keeper", "title": "Keeper Elowen & Forcing the Gate",
         "read": "The great oak at the glade's edge rustles though there is no wind; a pair of bright eyes regards you from its boughs.",
-        "gm": "KEEPER ELOWEN: a dryad watches unseen from her great oak at (1940,620) (DC 22 Perception or DC 20 Nature to sense her). She does not attack a party that treats the glade with respect. When the riddle is solved she appears, praises them, and offers a boon: each PC regains 1d8 HP and gains a +1 status bonus to saves against fear for 24 hours. If the party attacks the trees or tries to burn the brambles, she defends the glade (use a dryad or plant guardian stat block scaled to the party); she prefers to frighten and drive off rather than kill. FORCING THE THORN GATE: brambles hardness 10, 40 HP per 5-ft section, vulnerability to fire; DC 20 Athletics to tear through a section or DC 18 Thievery to unpick the vines (1 minute per attempt, attracts the keeper). Opening the gate by force earns no Warden's Favor.",
+        "gm": "KEEPER ELOWEN watches unseen from her great oak at (1940,620) (DC 22 Perception or DC 20 Nature to sense her). She does not attack a party that treats the glade with respect. When the riddle is solved she appears, praises them, and offers a boon: each PC regains 1d8 HP and gains a advantage on saves against fear for 24 hours. If the party attacks the trees or tries to burn the brambles, she defends the glade (use the Elowen stat block in docs/encounters.md); she prefers to frighten and drive off rather than kill. FORCING THE THORN GATE: brambles AC 15, 40 HP per 5-ft section, vulnerability to fire; DC 20 Athletics to tear through a section or DC 18 Thieves' Tools to unpick the vines (1 minute per attempt, attracts the keeper). Opening the gate by force earns no Warden's Favor.",
         "x": 56, "y": 1120, "w": 620
     })
     b.gm_note({
         "key": "lantern-glade-exits", "title": "Clues, Boons & Links",
         "read": "The rhyme is carved deep into the riddle stone: Quick-foot leads. Round-eye follows. Crown-antler closes.",
-        "gm": "CLUE: Fox lantern at west (800,965) = quick-foot; Owl lantern at north-west (985,640) = round-eye; Stag lantern at east (1380,965) = crown-antler. The Mossback clue and Brina's rhyme in earlier scenes say the same. STANDING STONES: eight menhirs surround the moon dais; the carved Fox, Owl and Stag stones echo the lantern order. BRINA'S FOX TOKEN (if rescued in the Tangled Hollow): grants a +1 circumstance bonus to one check made to solve or force the glade. NORTH: opened thorn gate leads to The Warden's Gate. SOUTH: returns to The Tangled Hollow.",
+        "gm": "CLUE: Fox lantern at west (800,965) = quick-foot; Owl lantern at north-west (985,640) = round-eye; Stag lantern at east (1380,965) = crown-antler. The Mossback clue and Brina's rhyme in earlier scenes say the same. STANDING STONES: eight menhirs surround the moon dais; the carved Fox, Owl and Stag stones echo the lantern order. BRINA'S FOX TOKEN (if rescued in the Tangled Hollow): grants a advantage on one check made to solve or force the glade. NORTH: opened thorn gate leads to The Warden's Gate. SOUTH: returns to The Tangled Hollow.",
         "x": 1490, "y": 1120, "w": 620
     })
 
@@ -1644,7 +1644,7 @@ def build_lantern_glade():
         "lantern-glade", 4,
         "Solve the riddle of the lanterns to part the thorn gate and earn the Warden's Favor.",
         "The ravine opens into a round glade washed in silver moonlight. Eight ancient stones ring a mossy clearing, and three unlit lanterns stand on posts — one carved with a fox, one with an owl, one with a stag. At the glade's north edge, a wall of thorned brambles bars the way. A moss-covered monolith at the south entrance bears a weathered rhyme.",
-        "Puzzle: light Fox → Owl → Stag (riddle: 'Quick-foot leads. Round-eye follows. Crown-antler closes.'). Run the Lantern Glade macro to play it; it opens the locked thorn gate at y=280. Wrong order resets the lanterns; after repeated failures the glade may lash out (DC 16 Reflex or 2d6 piercing). Success earns the Warden's Favor (recognized at the Warden's Gate). Keeper Elowen the dryad watches from the great oak at (1940,620): on success she offers a boon (1d8 HP and +1 status vs. fear for 24 hours); if attacked or the brambles are burned she defends the glade. Forcing the gate: hardness 10, 40 HP per 5-ft section, vulnerability to fire, DC 20 Athletics or DC 18 Thievery (1 minute). North gate → The Warden's Gate.",
+        "Puzzle: light Fox → Owl → Stag (riddle: 'Quick-foot leads. Round-eye follows. Crown-antler closes.'). Run the Lantern Glade macro to play it; it opens the locked thorn gate at y=280. Wrong order resets the lanterns; after repeated failures the glade may lash out (DC 16 Dexterity save or 2d6 piercing). Success earns the Warden's Favor (recognized at the Warden's Gate). Keeper Elowen watches from the great oak at (1940,620): on success she offers a boon (1d8 HP and +1 status vs. fear for 24 hours); if attacked or the brambles are burned she defends the glade. Forcing the gate: AC 15, 40 HP per 5-ft section, vulnerability to fire, DC 20 Athletics or DC 18 Thieves' Tools (1 minute). North gate → The Warden's Gate.",
         prev=SCENE_NAMES["tangled-hollow"], nxt=SCENE_NAMES["wardens-gate"],
         prev_label="The Tangled Hollow", next_label="The Warden's Gate"
     )
@@ -1836,7 +1836,7 @@ def build_wardens_gate():
     b.gm_note({
         "key": "wardens-gate-trial", "title": "The Hollow Warden — Trial & Combat",
         "read": "The antlered branches creak as the tree leans forward; roots coil like waiting serpents, and the emerald lights fix on each of you in turn.",
-        "gm": "TRIAL OF THE WOOD (skill challenge): the party must earn 3 successes before 3 failures; each PC attempts one check per round. Suggested checks: Athletics DC 15 (wrestle the roots), Acrobatics DC 15 (slip through lashing branches), Survival or Nature DC 15 (read the old paths and calm the grove), Diplomacy or Religion DC 16 (invoke the old oaths of the Warden's Walk). Each round any PC fails, roots lash the whole party: 1d6 bludgeoning damage, basic Reflex DC 15. Three successes: the crown recedes, the Warden opens the gate and grants the Boon. CLEVER PLAY: presenting something from the forest (Brina's fox token, Mossback's peace, or the lantern rhyme) or a successful DC 18 Diplomacy/Religion check at the parley earns one automatic success toward the trial. COMBAT: use a plant or wood guardian stat block scaled to the party (PF2e suggestion: Awakened Tree, creature 3, for a level 2–3 party, or a Treant, creature 8, for a level 6–7 party; adjust HP and damage to the party's level). Weakness fire 5; roots have reach 15 ft; it yields when reduced to 25% HP or after burning for 2 rounds — the bramble crown burns away and it collapses into a peaceful ancient tree. It never fights to the death. If the party has the Warden's Favor, no fight or trial is needed unless they attack it first.",
+        "gm": "TRIAL OF THE WOOD (skill challenge): the party must earn 3 successes before 3 failures; each PC attempts one check per round. Suggested checks: Athletics DC 15 (wrestle the roots), Acrobatics DC 15 (slip through lashing branches), Survival or Nature DC 15 (read the old paths and calm the grove), Persuasion or Religion DC 16 (invoke the old oaths of the Warden's Walk). Each round any PC fails, roots lash the whole party: 1d6 bludgeoning damage, DC 15 Dexterity save. Three successes: the crown recedes, the Warden opens the gate and grants the Boon. CLEVER PLAY: presenting something from the forest (Brina's fox token, Mossback's peace, or the lantern rhyme) or a successful DC 18 Persuasion/Religion check at the parley earns one automatic success toward the trial. COMBAT: use the Awakened Tree stat block (Awakened Tree, CR 2; see docs/encounters.md). Vulnerable to fire; roots have reach 15 ft; it yields when reduced to 25% HP or after burning for 2 rounds — the bramble crown burns away and it collapses into a peaceful ancient tree. It never fights to the death. If the party has the Warden's Favor, no fight or trial is needed unless they attack it first.",
         "x": 56, "y": 1150, "w": 620
     })
     b.gm_note({
@@ -1850,7 +1850,7 @@ def build_wardens_gate():
         "wardens-gate", 5,
         "Pass the Warden's Gate and reach the Wayfarer's Road — by earning the Warden's blessing, passing its trial, or defeating the corruption that grips it.",
         "Beyond the brambles, the forest climbs to a hilltop ringed by standing stones. At its heart stands an ancient tree with a hollow like a dark doorway; antlered branches twist above it. At the crest, a massive stone wall and gate bar the road north — the Warden's Gate. On the stones are carved a fox, an owl, and a stag. As you approach, roots grind across the earth and two emerald lights open in the hollow of the tree.",
-        "The Hollow Warden (ancient tree guardian at 1100,650) is gripped by a bramble crown and asks 'Who walks my Walk?' If the party has the Warden's Favor (Lantern Glade solved), the fox-owl-stag sigil cleanses it: it opens the gate and grants the Boon. Otherwise: Trial of the Wood (party gains 3 successes before 3 failures; Athletics/Acrobatics/Nature/Survival DC 15, Diplomacy/Religion DC 16; each failed round roots lash for 1d6 bludgeoning, basic Reflex DC 15; clever play or DC 18 Diplomacy/Religion earns 1 automatic success), or combat vs a scaled plant/wood guardian (PF2e Awakened Tree creature 3 for level 2–3, or Treant creature 8 for level 6–7; fire weakness; yields at 25% HP). The Warden's Gate is the locked wardenGate door at (1020,300)-(1180,300): unlock/open via the Forest Trail GM button or manually. Reward: Warden's Boon — each PC gains a single-use silver-green wood charm that restores 1d8 HP. North road leads to the Wayfarer's Road and Greymark, ending Part 2.",
+        "The Hollow Warden (ancient tree guardian at 1100,650) is gripped by a bramble crown and asks 'Who walks my Walk?' If the party has the Warden's Favor (Lantern Glade solved), the fox-owl-stag sigil cleanses it: it opens the gate and grants the Boon. Otherwise: Trial of the Wood (party gains 3 successes before 3 failures; Athletics/Acrobatics/Nature/Survival DC 15, Persuasion/Religion DC 16; each failed round roots lash for 1d6 bludgeoning, DC 15 Dexterity save; clever play or DC 18 Persuasion/Religion earns 1 automatic success), or combat vs a scaled plant/wood guardian (Awakened Tree, CR 2; vulnerable to fire; yields at 25% HP). The Warden's Gate is the locked wardenGate door at (1020,300)-(1180,300): unlock/open via the Forest Trail GM button or manually. Reward: Warden's Boon — each PC gains a single-use silver-green wood charm that restores 1d8 HP. North road leads to the Wayfarer's Road and Greymark, ending Part 2.",
         prev=SCENE_NAMES["lantern-glade"], nxt="",
         prev_label="The Lantern Glade", next_label="Wayfarer's Road — Part 2 complete"
     )

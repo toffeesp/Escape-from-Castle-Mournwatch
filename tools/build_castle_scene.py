@@ -245,7 +245,7 @@ def exterior_segments(rects):
 TRAP_FLAGS = {
     SCOPE: {
         "trap": "Poison needle trap on vault exit door to Great Hall",
-        "trapDetail": "DC 15 Perception to spot; DC 15 Thievery to disable; Trigger: open door; Effect: 2d6 poison damage (basic Fortitude DC 15).",
+        "trapDetail": "DC 15 Perception to spot; DC 15 Thieves' Tools to disable; Trigger: open door; Effect: 2d6 poison damage (DC 15 Constitution save).",
         "trapped": True
     }
 }
@@ -296,7 +296,7 @@ ROOM_NOTES = [
         "key": "library",
         "title": "Library",
         "read": "Shelves climb to the ceiling. A reading table and desk sit under candlelight; an open spellbook rests on a tiered stone pedestal. A faded tapestry and a catalog plaque hang on the walls.",
-        "gm": "The spellbook holds three first-level spells. Lifting it from the pedestal triggers a poison needle (DC 15 Perception to spot, DC 15 Thievery to disable, 2d6 poison, basic Fortitude DC 15). South door leads to the Vault. East exit to the Great Hall has a poison-needle trap. A hidden east door opens to the secret Guard Hall passage (DC 20 Perception). Catalog plaque marks the restricted shelf.",
+        "gm": "The spellbook holds three first-level spells. Lifting it from the pedestal triggers a poison needle (DC 15 Perception to spot, DC 15 Thieves' Tools to disable, 2d6 poison, DC 15 Constitution save). South door leads to the Vault. East exit to the Great Hall has a poison-needle trap. A hidden east door opens to the secret Guard Hall passage (DC 20 Perception). Catalog plaque marks the restricted shelf.",
         "x": 40, "y": 880, "w": 520, "h": 110
     },
     {
@@ -310,21 +310,21 @@ ROOM_NOTES = [
         "key": "guard-hall",
         "title": "Guard Hall",
         "read": "A notched banner hangs over racks of spears and round shields. A table holds mugs and scattered cards; an iron-banded chest rests by the bench. A blue tapestry and duty roster hang near the shield rack.",
-        "gm": "Off-duty guards may be here. The chest holds 20 gp and a duty roster. South door leads to the Armory. A hidden west door opens to the secret Library passage (DC 20 Perception). Roster lists the watches.",
+        "gm": "Off-duty guards: a Watch Sergeant and 2 Guards (see docs/encounters.md) are resting here. They wake and fight if the Vault alarm sounds or the Armory suit activates. The chest holds 20 gp and a duty roster. South door leads to the Armory. A hidden west door opens to the secret Library passage (DC 20 Perception). Roster lists the watches.",
         "x": 1830, "y": 860, "w": 420, "h": 120
     },
     {
         "key": "armory",
         "title": "Armory",
         "read": "Weapons, armor stands, a forge and an anvil fill the room. Crates and barrels crowd the west wall; a straw dummy bears a target ring. A forge crest and tool board hang on the walls.",
-        "gm": "Forge is cold. The workbench holds tools and a masterwork blade. West door leads to the Guard Hall. Tool board lists the masterwork blade.",
+        "gm": "Forge is cold. Lifting the masterwork blade from the workbench animates an Animated Armor suit (see docs/encounters.md), which fights until destroyed. The workbench holds tools and a masterwork blade. West door leads to the Guard Hall. Tool board lists the masterwork blade.",
         "x": 1880, "y": 1440, "w": 460, "h": 120
     },
     {
         "key": "crypt",
         "title": "Crypt",
         "read": "Stone coffins lie in cold alcoves. Bone piles and skull niches line the walls, and pale flames gutter in the dark. A funerary relief marks the north wall.",
-        "gm": "Reached only through the secret Library–Guard Hall passage. Door at (1600,500)-(1700,500). Three coffins hold former lords; the central lid is loose and hides a stamped signet ring. Funerary relief points to that coffin. East door (2100,100)-(2100,200) leads down a short passage to the Antichamber, then the Magic Room.",
+        "gm": "Reached only through the secret Library–Guard Hall passage. Door at (1600,500)-(1700,500). Three coffins hold former lords; the central lid is loose and hides a stamped signet ring. Funerary relief points to that coffin. Lifting the signet ring wakes the Crypt Revenant from the central coffin (see docs/encounters.md); it fights until destroyed, or retreats into its coffin if the ring is put back. East door (2100,100)-(2100,200) leads down a short passage to the Antichamber, then the Magic Room.",
         "x": 980, "y": 230, "w": 420, "h": 130
     }
 ]
@@ -341,7 +341,7 @@ NEW_ROOM_NOTES = [
         "key": "antichamber",
         "title": "Antichamber",
         "read": "A narrow chamber of bare stone with no decoration beyond four wizard statues, one in each corner. Each holds a staff and wears a pointed hat, and each faces the centre of the room.",
-        "gm": "Entrance from the crypt passage on the west. The statues are decoration unless the GM decides otherwise. East door leads to the Magic Room.",
+        "gm": "Entrance from the crypt passage on the west. Each statue's staff is a trigger: touching one animates a Statue Sentinel (see docs/encounters.md), and only one moves at a time. East door leads to the Magic Room.",
         "x": 2530, "y": 90, "w": 300, "h": 120
     }
 ]
@@ -1094,7 +1094,7 @@ ladder(65, 760, 100)
 pedestal(360, 650)
 caption("Spellbook pedestal", 275, 764, 170)
 add(outline(325, 615, 70, 70, "#ff4040", 3, hidden=True))
-add(label("⚠ TRAP: spellbook\n(DC15 Perc/Thievery, 2d6 poison)", 270, 590, 220, 40,
+add(label("⚠ TRAP: spellbook\n(DC15 Perc/Disarm, 2d6 poison)", 270, 590, 220, 40,
           fs=13, tc="#ff8080", hidden=True))
 lights.append(light(160, 535, 10, 5, "#ffcf7a", anim="flame", speed=2, intensity=2))
 lights.append(light(520, 515, 10, 5, "#ffcf7a", anim="flame", speed=2, intensity=2))
@@ -1360,7 +1360,7 @@ drawings += [
 ]
 
 drawings += [
-    label("⚠ TRAP: poison needle\n(DC15 Perc/Thievery, 2d6 poison)", 912, 1340, 260, 40,
+    label("⚠ TRAP: poison needle\n(DC15 Perc/Disarm, 2d6 poison)", 912, 1340, 260, 40,
           fs=14, tc="#ff8080", hidden=True),
     label("Trapped vault exit door", 912, 1510, 180, 22, fs=13, tc="#ffaaaa", hidden=True),
 ]
@@ -1431,7 +1431,7 @@ scene = {
                     "room": "Library",
                     "at": [360, 650],
                     "trap": "Poison needle trap on the spellbook pedestal",
-                    "trapDetail": "DC 15 Perception to spot; DC 15 Thievery to disable; Trigger: lift the spellbook; Effect: 2d6 poison damage (basic Fortitude DC 15)."
+                    "trapDetail": "DC 15 Perception to spot; DC 15 Thieves' Tools to disable; Trigger: lift the spellbook; Effect: 2d6 poison damage (DC 15 Constitution save)."
                 }
             ],
             "secretCorridor": {

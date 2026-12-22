@@ -124077,7 +124077,7 @@
       "strokeColor": "#000000",
       "strokeAlpha": 1.0,
       "texture": null,
-      "text": "BRINA OF GREYMARK (alive, cocooned): freeing her takes 1 minute or DC 13 Athletics/Thievery. She warns of the glade and the Warden, and gives the party a carved fox token (+1 circumstance bonus to one check in the Lantern Glade if used).",
+      "text": "BRINA OF GREYMARK (alive, cocooned): freeing her takes 1 minute or DC 13 Athletics/Thieves' Tools. She warns of the glade and the Warden, and gives the party a carved fox token (advantage on one check in the Lantern Glade if used).",
       "fontFamily": "Signika",
       "fontSize": 12,
       "textColor": "#ffe6a3",
@@ -135639,7 +135639,7 @@
       "strokeColor": "#000000",
       "strokeAlpha": 1.0,
       "texture": null,
-      "text": "SPIDERS OF THE HOLLOW: 2 giant hunting spiders (PF2e Hunting Spider, creature 1; use Giant Spider, creature 2, or add a third for higher-level parties).\nThey cling to the canopy above the central web (DC 18 Perception to spot; Stealth for initiative) and drop on isolated or restrained PCs. If one dies or the web-shrine is burned, the other flees.",
+      "text": "SPIDERS OF THE HOLLOW: 2 giant spiders (Giant Spider, CR 1; add a third for 5 PCs).\nThey cling to the canopy above the central web (DC 18 Perception to spot; Stealth for initiative) and drop on isolated or restrained PCs. If one dies or the web-shrine is burned, the other flees.",
       "fontFamily": "Signika",
       "fontSize": 12,
       "textColor": "#ff9a9a",
@@ -135819,7 +135819,7 @@
       "strokeColor": "#b28cff",
       "strokeAlpha": 1.0,
       "texture": null,
-      "text": "The Tangled Hollow — Overview\n\nThe path drops into a close, humid hollow where grey webs hang between dead trees like funeral shrouds. High rocky cliffs wall the ravine on both sides. Shapes wrapped in silk hang among the branches — and one of them is moving.\n\nGM: GOAL: Push through the hollow and climb out at the far north-east trail. LAYOUT: the ravine floor runs between cliff walls at x=440 (west) and x=1760 (east); the trail enters south at x≈560 and exits north-east at x≈1670. Web bands cross the path near y≈1000 and y≈680. The spiders hide in the canopy around the central web clusters (DC 18 Perception to spot; Stealth for initiative). BRINA: the living cocoon at (700,1070) holds Brina of Greymark, a merchant bound for Greymark; cutting her free takes 1 minute or DC 13 Athletics/Thievery. She gives a carved fox token (+1 circumstance to one check in the Lantern Glade if used) and shares the rhyme 'Quick-foot leads, round-eye follows, crown-antler closes.' NORTH-EAST EXIT → The Lantern Glade; SOUTH TRAIL → The Broken Bridge.",
+      "text": "The Tangled Hollow — Overview\n\nThe path drops into a close, humid hollow where grey webs hang between dead trees like funeral shrouds. High rocky cliffs wall the ravine on both sides. Shapes wrapped in silk hang among the branches — and one of them is moving.\n\nGM: GOAL: Push through the hollow and climb out at the far north-east trail. LAYOUT: the ravine floor runs between cliff walls at x=440 (west) and x=1760 (east); the trail enters south at x≈560 and exits north-east at x≈1670. Web bands cross the path near y≈1000 and y≈680. The spiders hide in the canopy around the central web clusters (DC 18 Perception to spot; Stealth for initiative). BRINA: the living cocoon at (700,1070) holds Brina of Greymark, a merchant bound for Greymark; cutting her free takes 1 minute or DC 13 Athletics/Thieves' Tools. She gives a carved fox token (advantage on one check in the Lantern Glade if used) and shares the rhyme 'Quick-foot leads, round-eye follows, crown-antler closes.' NORTH-EAST EXIT → The Lantern Glade; SOUTH TRAIL → The Broken Bridge.",
       "fontFamily": "Signika",
       "fontSize": 11,
       "textColor": "#e8dcc0",
@@ -135883,7 +135883,7 @@
       "shape": {
         "type": "r",
         "width": 620,
-        "height": 234,
+        "height": 218,
         "radius": null,
         "points": []
       },
@@ -135899,7 +135899,7 @@
       "strokeColor": "#b28cff",
       "strokeAlpha": 1.0,
       "texture": null,
-      "text": "Encounter — Spiders of the Hollow & Loot\n\nMany-legged shadows cling to the canopy above the web-choked clearing; a satchel hangs beside a dry cocoon.\n\nGM: 2 giant hunting spiders (PF2e suggestion: Hunting Spider, creature 1; for a level 2+ party use Giant Spider, creature 2, or add a third) cling to the canopy above the central web clusters (DC 18 Perception to spot; Stealth for initiative). They drop onto isolated or restrained PCs and retreat if one dies or the central web cluster is burned. Dead scout's cocoon and satchel at (1420,660)/(1468,690): 22 gp, a potion of healing, and a masterwork shortsword worth 25 gp. Empty cocoons at (940,820) hold only bones. If Brina is rescued, she warns that the Warden's Gate only opens for those who carry the lantern sigil or pass its trial.",
+      "text": "Encounter — Spiders of the Hollow & Loot\n\nMany-legged shadows cling to the canopy above the web-choked clearing; a satchel hangs beside a dry cocoon.\n\nGM: 2 giant spiders (Giant Spider, CR 1; add a third for 5 PCs) cling to the canopy above the central web clusters (DC 18 Perception to spot; Stealth for initiative). They drop onto isolated or restrained PCs and retreat if one dies or the central web cluster is burned. Dead scout's cocoon and satchel at (1420,660)/(1468,690): 22 gp, a potion of healing, and a masterwork shortsword worth 25 gp. Empty cocoons at (940,820) hold only bones. If Brina is rescued, she warns that the Warden's Gate only opens for those who carry the lantern sigil or pass its trial.",
       "fontFamily": "Signika",
       "fontSize": 11,
       "textColor": "#e8dcc0",
@@ -136672,7 +136672,7 @@
           "key": "tangled-hollow",
           "title": "The Tangled Hollow — Overview",
           "read": "The path drops into a close, humid hollow where grey webs hang between dead trees like funeral shrouds. High rocky cliffs wall the ravine on both sides. Shapes wrapped in silk hang among the branches — and one of them is moving.",
-          "gm": "GOAL: Push through the hollow and climb out at the far north-east trail. LAYOUT: the ravine floor runs between cliff walls at x=440 (west) and x=1760 (east); the trail enters south at x≈560 and exits north-east at x≈1670. Web bands cross the path near y≈1000 and y≈680. The spiders hide in the canopy around the central web clusters (DC 18 Perception to spot; Stealth for initiative). BRINA: the living cocoon at (700,1070) holds Brina of Greymark, a merchant bound for Greymark; cutting her free takes 1 minute or DC 13 Athletics/Thievery. She gives a carved fox token (+1 circumstance to one check in the Lantern Glade if used) and shares the rhyme 'Quick-foot leads, round-eye follows, crown-antler closes.' NORTH-EAST EXIT → The Lantern Glade; SOUTH TRAIL → The Broken Bridge.",
+          "gm": "GOAL: Push through the hollow and climb out at the far north-east trail. LAYOUT: the ravine floor runs between cliff walls at x=440 (west) and x=1760 (east); the trail enters south at x≈560 and exits north-east at x≈1670. Web bands cross the path near y≈1000 and y≈680. The spiders hide in the canopy around the central web clusters (DC 18 Perception to spot; Stealth for initiative). BRINA: the living cocoon at (700,1070) holds Brina of Greymark, a merchant bound for Greymark; cutting her free takes 1 minute or DC 13 Athletics/Thieves' Tools. She gives a carved fox token (advantage on one check in the Lantern Glade if used) and shares the rhyme 'Quick-foot leads, round-eye follows, crown-antler closes.' NORTH-EAST EXIT → The Lantern Glade; SOUTH TRAIL → The Broken Bridge.",
           "x": 480,
           "y": 130,
           "w": 620,
@@ -136692,11 +136692,11 @@
           "key": "tangled-hollow-spiders",
           "title": "Encounter — Spiders of the Hollow & Loot",
           "read": "Many-legged shadows cling to the canopy above the web-choked clearing; a satchel hangs beside a dry cocoon.",
-          "gm": "2 giant hunting spiders (PF2e suggestion: Hunting Spider, creature 1; for a level 2+ party use Giant Spider, creature 2, or add a third) cling to the canopy above the central web clusters (DC 18 Perception to spot; Stealth for initiative). They drop onto isolated or restrained PCs and retreat if one dies or the central web cluster is burned. Dead scout's cocoon and satchel at (1420,660)/(1468,690): 22 gp, a potion of healing, and a masterwork shortsword worth 25 gp. Empty cocoons at (940,820) hold only bones. If Brina is rescued, she warns that the Warden's Gate only opens for those who carry the lantern sigil or pass its trial.",
+          "gm": "2 giant spiders (Giant Spider, CR 1; add a third for 5 PCs) cling to the canopy above the central web clusters (DC 18 Perception to spot; Stealth for initiative). They drop onto isolated or restrained PCs and retreat if one dies or the central web cluster is burned. Dead scout's cocoon and satchel at (1420,660)/(1468,690): 22 gp, a potion of healing, and a masterwork shortsword worth 25 gp. Empty cocoons at (940,820) hold only bones. If Brina is rescued, she warns that the Warden's Gate only opens for those who carry the lantern sigil or pass its trial.",
           "x": 1150,
           "y": 1090,
           "w": 620,
-          "h": 234
+          "h": 218
         }
       ],
       "forestTrail": {
@@ -136709,7 +136709,7 @@
         "subtitle": "Mournwatch Wood — Stage 3 of 5",
         "goal": "Get through the web-choked hollow and climb out at the north-east trail.",
         "read": "The path drops into a close, humid hollow where grey webs hang between dead trees like funeral shrouds. High rocky cliffs wall the ravine on both sides. Shapes wrapped in silk hang among the branches — and one of them is moving.",
-        "gm": "Web bands cross the path (DC 17 Perception to spot; DC 15 Acrobatics or DC 16 Athletics to pass; failure restrained, Escape DC 15 / Athletics DC 16; fire burns a 5-ft section in 1 round). 2 giant hunting spiders ambush from the canopy (DC 18 Perception; PF2e Hunting Spider, creature 1, or Giant Spider, creature 2, for level 2+). Brina of Greymark is cocooned at (700,1070): free her in 1 minute or DC 13 Athletics/Thievery; she gives a carved fox token (+1 circumstance to one Lantern Glade check) and the rhyme 'Quick-foot leads, round-eye follows, crown-antler closes.' Dead scout's cocoon: 22 gp, potion of healing, masterwork shortsword (25 gp). North-east exit → The Lantern Glade.",
+        "gm": "Web bands cross the path (DC 17 Perception to spot; DC 15 Acrobatics or DC 16 Athletics to pass; failure restrained, Escape DC 15 / Athletics DC 16; fire burns a 5-ft section in 1 round). 2 giant spiders ambush from the canopy (DC 18 Perception; Giant Spider, CR 1). Brina of Greymark is cocooned at (700,1070): free her in 1 minute or DC 13 Athletics/Thieves' Tools; she gives a carved fox token (advantage on one Lantern Glade check) and the rhyme 'Quick-foot leads, round-eye follows, crown-antler closes.' Dead scout's cocoon: 22 gp, potion of healing, masterwork shortsword (25 gp). North-east exit → The Lantern Glade.",
         "prev": "Mournwatch Wood — The Broken Bridge",
         "next": "Mournwatch Wood — The Lantern Glade",
         "prevLabel": "The Broken Bridge",
@@ -136735,14 +136735,14 @@
       "encounter": {
         "id": "spiders",
         "name": "Spiders of the Hollow",
-        "summary": "2 giant hunting spiders (PF2e Hunting Spider, creature 1; Giant Spider, creature 2, for level 2+) ambush from the canopy"
+        "summary": "2 giant spiders (Giant Spider, CR 1) ambush from the canopy"
       },
       "npc": {
         "id": "brina",
         "name": "Brina of Greymark",
         "x": 700,
         "y": 1070,
-        "reward": "Carved fox token: +1 circumstance bonus to one check in the Lantern Glade if used"
+        "reward": "Carved fox token: advantage on one check in the Lantern Glade if used"
       },
       "loot": [
         "Dead scout's cocoon: 22 gp, potion of healing, masterwork shortsword (25 gp)"
