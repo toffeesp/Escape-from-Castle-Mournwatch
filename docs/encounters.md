@@ -157,5 +157,6 @@ Monster XP: CR 1/8 = 25, CR 1/4 = 50, CR 1 = 200, CR 2 = 450, CR 3 = 700.
 ## Reference Notes
 
 - Any monster with a "custom" trait (like Mossback's Regeneration) should be noted in its Actor description in Foundry.
+- Weapon attacks are imported as `weapon` items and spells as `spell` items (`actors/encounters.json`, `items`), so the foundry-macros Weapon Attack and Cast Spell macros can use them. Spider Web and the Crypt Revenant's max-HP reduction are not automated and stay manual.
 - Advantage replaces the old "circumstance bonus" wording used in the scene notes.
 - Forest and castle GM notes reference this file by section name.

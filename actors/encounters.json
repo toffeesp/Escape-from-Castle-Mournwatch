@@ -13,7 +13,65 @@
         "biography": { "value": "<p><strong>Longsword.</strong> +4 to hit, reach 5 ft. Hit: 1d8+2 slashing.</p><p><strong>Sergeant's Call</strong> (Bonus Action). One ally within 30 ft gains 1d6 temporary hit points.</p><p>Skills Intimidation +2, Perception +3. Passive Perception 13. Languages Common.</p><p>AC 16 (chain shirt, shield). Source: Escape from Castle Mournwatch, Guard Hall.</p>" }
       },
       "traits": { "size": "med", "languages": { "value": ["common"] } }
-    }
+    },
+    "items": [
+      {
+        "_id": "OHhKgE41S73SlEEy",
+        "name": "Longsword",
+        "type": "weapon",
+        "img": "icons/svg/sword.svg",
+        "system": {
+          "description": {
+            "value": "<p>Melee attack, reach 5 ft. Hit: 1d8+2 slashing.</p>"
+          },
+          "type": {
+            "value": "martialM",
+            "baseItem": ""
+          },
+          "properties": [],
+          "equipped": true,
+          "proficient": 1,
+          "range": {
+            "value": null,
+            "long": null,
+            "reach": 5,
+            "units": "ft"
+          },
+          "activities": {
+            "4x1NpWC9En9dMKBh": {
+              "_id": "4x1NpWC9En9dMKBh",
+              "type": "attack",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "attack": {
+                "flat": true,
+                "bonus": "4",
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                }
+              },
+              "damage": {
+                "includeBaseDamage": false,
+                "parts": [
+                  {
+                    "number": 1,
+                    "denomination": 8,
+                    "bonus": "2",
+                    "types": [
+                      "slashing"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    ]
   },
   {
     "key": "guard",
@@ -29,7 +87,67 @@
         "biography": { "value": "<p><strong>Spear.</strong> +3 to hit, reach 5 ft or range 20/60 ft. Hit: 1d6+1 piercing (1d8+1 two-handed in melee).</p><p>Skills Perception +2. Passive Perception 12. Languages Common.</p><p>AC 16 (chain shirt, shield). Source: Escape from Castle Mournwatch, Guard Hall.</p>" }
       },
       "traits": { "size": "med", "languages": { "value": ["common"] } }
-    }
+    },
+    "items": [
+      {
+        "_id": "nSybbjQA7R2WzyCK",
+        "name": "Spear",
+        "type": "weapon",
+        "img": "icons/svg/sword.svg",
+        "system": {
+          "description": {
+            "value": "<p>Melee (reach 5 ft) or thrown (range 20/60 ft). Hit: 1d6+1 piercing (1d8+1 two-handed in melee).</p>"
+          },
+          "type": {
+            "value": "simpleM",
+            "baseItem": ""
+          },
+          "properties": [
+            "thr"
+          ],
+          "equipped": true,
+          "proficient": 1,
+          "range": {
+            "value": 20,
+            "long": 60,
+            "reach": 5,
+            "units": "ft"
+          },
+          "activities": {
+            "UZcsSmMkVShhmOsI": {
+              "_id": "UZcsSmMkVShhmOsI",
+              "type": "attack",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "attack": {
+                "flat": true,
+                "bonus": "3",
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                }
+              },
+              "damage": {
+                "includeBaseDamage": false,
+                "parts": [
+                  {
+                    "number": 1,
+                    "denomination": 6,
+                    "bonus": "1",
+                    "types": [
+                      "piercing"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    ]
   },
   {
     "key": "animated-armor",
@@ -49,7 +167,65 @@
         "di": { "value": ["poison", "psychic"] },
         "ci": { "value": ["blinded", "charmed", "deafened", "exhaustion", "frightened", "paralyzed", "petrified", "poisoned"] }
       }
-    }
+    },
+    "items": [
+      {
+        "_id": "knU8fd0IZebTMMac",
+        "name": "Slam",
+        "type": "weapon",
+        "img": "icons/svg/sword.svg",
+        "system": {
+          "description": {
+            "value": "<p>Melee attack, reach 5 ft. Hit: 1d6+2 bludgeoning.</p>"
+          },
+          "type": {
+            "value": "natural",
+            "baseItem": ""
+          },
+          "properties": [],
+          "equipped": true,
+          "proficient": 1,
+          "range": {
+            "value": null,
+            "long": null,
+            "reach": 5,
+            "units": "ft"
+          },
+          "activities": {
+            "m6rfPxGDEr9r70hA": {
+              "_id": "m6rfPxGDEr9r70hA",
+              "type": "attack",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "attack": {
+                "flat": true,
+                "bonus": "4",
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                }
+              },
+              "damage": {
+                "includeBaseDamage": false,
+                "parts": [
+                  {
+                    "number": 1,
+                    "denomination": 6,
+                    "bonus": "2",
+                    "types": [
+                      "bludgeoning"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    ]
   },
   {
     "key": "crypt-revenant",
@@ -70,7 +246,120 @@
         "di": { "value": ["poison"] },
         "ci": { "value": ["exhaustion", "poisoned"] }
       }
-    }
+    },
+    "items": [
+      {
+        "_id": "GaMtq7yasgzWGgMy",
+        "name": "Claw",
+        "type": "weapon",
+        "img": "icons/svg/sword.svg",
+        "system": {
+          "description": {
+            "value": "<p>Melee attack, reach 5 ft. Hit: 1d8+3 slashing. The target is grappled (escape DC 13); the revenant grapples one creature at a time.</p>"
+          },
+          "type": {
+            "value": "natural",
+            "baseItem": ""
+          },
+          "properties": [],
+          "equipped": true,
+          "proficient": 1,
+          "range": {
+            "value": null,
+            "long": null,
+            "reach": 5,
+            "units": "ft"
+          },
+          "activities": {
+            "6t9KozEgBvx0bROh": {
+              "_id": "6t9KozEgBvx0bROh",
+              "type": "attack",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "attack": {
+                "flat": true,
+                "bonus": "5",
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                }
+              },
+              "damage": {
+                "includeBaseDamage": false,
+                "parts": [
+                  {
+                    "number": 1,
+                    "denomination": 8,
+                    "bonus": "3",
+                    "types": [
+                      "slashing"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "mpzstMvwP5u81YB9",
+        "name": "Grave Touch",
+        "type": "spell",
+        "img": "icons/svg/daze.svg",
+        "system": {
+          "description": {
+            "value": "<p>Melee spell attack, reach 5 ft, one grappled creature. Hit: 2d6 necrotic. The target's hit point maximum is reduced until it finishes a long rest (manual effect).</p>"
+          },
+          "level": 0,
+          "school": "nec",
+          "method": "atwill",
+          "prepared": 2,
+          "properties": [
+            "vocal",
+            "somatic"
+          ],
+          "range": {
+            "value": 5,
+            "units": "ft"
+          },
+          "activities": {
+            "gSMSPLB6ihsjZoVY": {
+              "_id": "gSMSPLB6ihsjZoVY",
+              "type": "attack",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "attack": {
+                "flat": true,
+                "bonus": "5",
+                "type": {
+                  "value": "melee",
+                  "classification": "spell"
+                }
+              },
+              "damage": {
+                "includeBaseDamage": false,
+                "parts": [
+                  {
+                    "number": 2,
+                    "denomination": 6,
+                    "bonus": "0",
+                    "types": [
+                      "necrotic"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    ]
   },
   {
     "key": "statue-sentinel",
@@ -91,7 +380,120 @@
         "di": { "value": ["poison", "psychic"] },
         "ci": { "value": ["charmed", "exhaustion", "frightened", "paralyzed", "petrified", "poisoned"] }
       }
-    }
+    },
+    "items": [
+      {
+        "_id": "fluVnLj9orpBnfZG",
+        "name": "Slam",
+        "type": "weapon",
+        "img": "icons/svg/sword.svg",
+        "system": {
+          "description": {
+            "value": "<p>Melee attack, reach 5 ft. Hit: 2d8+4 bludgeoning.</p>"
+          },
+          "type": {
+            "value": "natural",
+            "baseItem": ""
+          },
+          "properties": [],
+          "equipped": true,
+          "proficient": 1,
+          "range": {
+            "value": null,
+            "long": null,
+            "reach": 5,
+            "units": "ft"
+          },
+          "activities": {
+            "phGSlfCSmypkpAXG": {
+              "_id": "phGSlfCSmypkpAXG",
+              "type": "attack",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "attack": {
+                "flat": true,
+                "bonus": "6",
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                }
+              },
+              "damage": {
+                "includeBaseDamage": false,
+                "parts": [
+                  {
+                    "number": 2,
+                    "denomination": 8,
+                    "bonus": "4",
+                    "types": [
+                      "bludgeoning"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "GAqxmAUNXcNDdCOP",
+        "name": "Force Bolt",
+        "type": "spell",
+        "img": "icons/svg/daze.svg",
+        "system": {
+          "description": {
+            "value": "<p>Ranged spell attack, range 60 ft. Hit: 2d6+3 force.</p>"
+          },
+          "level": 1,
+          "school": "evo",
+          "method": "innate",
+          "prepared": 2,
+          "properties": [
+            "vocal",
+            "somatic"
+          ],
+          "range": {
+            "value": 60,
+            "units": "ft"
+          },
+          "activities": {
+            "oK163g6xWQqNjPP2": {
+              "_id": "oK163g6xWQqNjPP2",
+              "type": "attack",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "attack": {
+                "flat": true,
+                "bonus": "5",
+                "type": {
+                  "value": "ranged",
+                  "classification": "spell"
+                }
+              },
+              "damage": {
+                "includeBaseDamage": false,
+                "parts": [
+                  {
+                    "number": 2,
+                    "denomination": 6,
+                    "bonus": "3",
+                    "types": [
+                      "force"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    ]
   },
   {
     "key": "sentient-spellbook",
@@ -100,7 +502,8 @@
     "img": "icons/svg/book.svg",
     "system": {
       "abilities": { "str": { "value": 6 }, "dex": { "value": 14 }, "con": { "value": 14 }, "int": { "value": 17 }, "wis": { "value": 12 }, "cha": { "value": 8 } },
-      "attributes": { "hp": { "value": 58, "max": 58, "formula": "9d8 + 18" }, "ac": { "flat": 15, "calc": "flat" }, "movement": { "walk": 0, "fly": 30, "hover": true } },
+      "attributes": { "hp": { "value": 58, "max": 58, "formula": "9d8 + 18" }, "ac": { "flat": 15, "calc": "flat" }, "movement": { "walk": 0, "fly": 30, "hover": true }, "spellcasting": "int" },
+      "spells": { "spell1": { "value": 4, "max": 4 }, "spell2": { "value": 2, "max": 2 } },
       "details": {
         "cr": 3, "alignment": "neutral",
         "type": { "value": "construct" },
@@ -112,7 +515,363 @@
         "di": { "value": ["poison", "psychic"] },
         "ci": { "value": ["charmed", "frightened", "paralyzed", "petrified", "poisoned"] }
       }
-    }
+    },
+    "items": [
+      {
+        "_id": "PmgDYzXFk3L4kVuA",
+        "name": "Page Slash",
+        "type": "weapon",
+        "img": "icons/svg/sword.svg",
+        "system": {
+          "description": {
+            "value": "<p>Melee attack, reach 5 ft. Hit: 1d8+2 slashing.</p>"
+          },
+          "type": {
+            "value": "natural",
+            "baseItem": ""
+          },
+          "properties": [],
+          "equipped": true,
+          "proficient": 1,
+          "range": {
+            "value": null,
+            "long": null,
+            "reach": 5,
+            "units": "ft"
+          },
+          "activities": {
+            "n5I5Kannx7bghpYy": {
+              "_id": "n5I5Kannx7bghpYy",
+              "type": "attack",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "attack": {
+                "flat": true,
+                "bonus": "5",
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                }
+              },
+              "damage": {
+                "includeBaseDamage": false,
+                "parts": [
+                  {
+                    "number": 1,
+                    "denomination": 8,
+                    "bonus": "2",
+                    "types": [
+                      "slashing"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "IqzZx6J0DADK97ty",
+        "name": "Mage Hand",
+        "type": "spell",
+        "img": "icons/svg/daze.svg",
+        "system": {
+          "description": {
+            "value": "<p>Cantrip. A spectral hand that can manipulate small objects.</p>"
+          },
+          "level": 0,
+          "school": "con",
+          "method": "spell",
+          "prepared": 2,
+          "properties": [
+            "vocal",
+            "somatic"
+          ],
+          "range": {
+            "value": 30,
+            "units": "ft"
+          },
+          "activities": {
+            "qZIZlxSECtcgBM6x": {
+              "_id": "qZIZlxSECtcgBM6x",
+              "type": "utility",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "FxWz3RZzEwaUThzE",
+        "name": "Ray of Frost",
+        "type": "spell",
+        "img": "icons/svg/daze.svg",
+        "system": {
+          "description": {
+            "value": "<p>Cantrip. Ranged spell attack, range 60 ft. Hit: 1d8 cold, and the target's speed is reduced by 10 ft until the start of the spellbook's next turn.</p>"
+          },
+          "level": 0,
+          "school": "evo",
+          "method": "spell",
+          "prepared": 2,
+          "properties": [
+            "vocal",
+            "somatic"
+          ],
+          "range": {
+            "value": 60,
+            "units": "ft"
+          },
+          "activities": {
+            "DmwbQbmoBGUtO936": {
+              "_id": "DmwbQbmoBGUtO936",
+              "type": "attack",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "attack": {
+                "flat": true,
+                "bonus": "5",
+                "type": {
+                  "value": "ranged",
+                  "classification": "spell"
+                }
+              },
+              "damage": {
+                "includeBaseDamage": false,
+                "parts": [
+                  {
+                    "number": 1,
+                    "denomination": 8,
+                    "bonus": "0",
+                    "types": [
+                      "cold"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "0kZ2JItxwqtWJhYr",
+        "name": "Magic Missile",
+        "type": "spell",
+        "img": "icons/svg/daze.svg",
+        "system": {
+          "description": {
+            "value": "<p>Three darts, each 1d4+1 force, that never miss.</p>"
+          },
+          "level": 1,
+          "school": "evo",
+          "method": "spell",
+          "prepared": 2,
+          "properties": [
+            "vocal",
+            "somatic"
+          ],
+          "range": {
+            "value": 120,
+            "units": "ft"
+          },
+          "activities": {
+            "XlzTp67AXwbj0Y7t": {
+              "_id": "XlzTp67AXwbj0Y7t",
+              "type": "damage",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "damage": {
+                "includeBaseDamage": false,
+                "parts": [
+                  {
+                    "number": 3,
+                    "denomination": 4,
+                    "bonus": "3",
+                    "types": [
+                      "force"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "pf7PWRtaGLWZIfCA",
+        "name": "Shield",
+        "type": "spell",
+        "img": "icons/svg/daze.svg",
+        "system": {
+          "description": {
+            "value": "<p>Reaction. +5 AC until the start of the spellbook's next turn (use with Turned Page).</p>"
+          },
+          "level": 1,
+          "school": "abj",
+          "method": "spell",
+          "prepared": 2,
+          "properties": [
+            "vocal",
+            "somatic"
+          ],
+          "range": {
+            "units": "self"
+          },
+          "activities": {
+            "zt27rZZSun1IeFWf": {
+              "_id": "zt27rZZSun1IeFWf",
+              "type": "utility",
+              "activation": {
+                "type": "reaction",
+                "value": null,
+                "condition": ""
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "PDbLp2ssbjb27qze",
+        "name": "Sleep",
+        "type": "spell",
+        "img": "icons/svg/daze.svg",
+        "system": {
+          "description": {
+            "value": "<p>Wisdom save or fall unconscious (effect applied manually).</p>"
+          },
+          "level": 1,
+          "school": "enc",
+          "method": "spell",
+          "prepared": 2,
+          "properties": [
+            "vocal",
+            "somatic"
+          ],
+          "range": {
+            "value": 90,
+            "units": "ft"
+          },
+          "activities": {
+            "tu0KdR8nGn135M86": {
+              "_id": "tu0KdR8nGn135M86",
+              "type": "save",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "save": {
+                "ability": [
+                  "wis"
+                ],
+                "dc": {
+                  "calculation": "spellcasting",
+                  "formula": ""
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "yMWLMoRrYLWHyQiA",
+        "name": "Hold Person",
+        "type": "spell",
+        "img": "icons/svg/daze.svg",
+        "system": {
+          "description": {
+            "value": "<p>Wisdom save or be paralyzed (effect applied manually).</p>"
+          },
+          "level": 2,
+          "school": "enc",
+          "method": "spell",
+          "prepared": 2,
+          "properties": [
+            "vocal",
+            "somatic"
+          ],
+          "range": {
+            "value": 60,
+            "units": "ft"
+          },
+          "activities": {
+            "guuMecImPGAiCzBQ": {
+              "_id": "guuMecImPGAiCzBQ",
+              "type": "save",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "save": {
+                "ability": [
+                  "wis"
+                ],
+                "dc": {
+                  "calculation": "spellcasting",
+                  "formula": ""
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "CNICEcPDPxXVYQd7",
+        "name": "Web",
+        "type": "spell",
+        "img": "icons/svg/daze.svg",
+        "system": {
+          "description": {
+            "value": "<p>Dexterity save or be restrained (effect applied manually).</p>"
+          },
+          "level": 2,
+          "school": "con",
+          "method": "spell",
+          "prepared": 2,
+          "properties": [
+            "vocal",
+            "somatic"
+          ],
+          "range": {
+            "value": 60,
+            "units": "ft"
+          },
+          "activities": {
+            "Sdvn90eaUa3VLelU": {
+              "_id": "Sdvn90eaUa3VLelU",
+              "type": "save",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "save": {
+                "ability": [
+                  "dex"
+                ],
+                "dc": {
+                  "calculation": "spellcasting",
+                  "formula": ""
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
   },
   {
     "key": "elowen",
@@ -121,14 +880,345 @@
     "img": "icons/svg/mystery-man.svg",
     "system": {
       "abilities": { "str": { "value": 10 }, "dex": { "value": 14 }, "con": { "value": 12 }, "int": { "value": 11 }, "wis": { "value": 16 }, "cha": { "value": 14 } },
-      "attributes": { "hp": { "value": 27, "max": 27, "formula": "5d8 + 5" }, "ac": { "flat": 13, "calc": "flat" }, "movement": { "walk": 30 } },
+      "attributes": { "hp": { "value": 27, "max": 27, "formula": "5d8 + 5" }, "ac": { "flat": 13, "calc": "flat" }, "movement": { "walk": 30 }, "spellcasting": "wis" },
+      "spells": { "spell1": { "value": 4, "max": 4 }, "spell2": { "value": 2, "max": 2 } },
       "details": {
         "cr": 2, "alignment": "neutral good",
         "type": { "value": "humanoid" },
         "biography": { "value": "<p><strong>Spellcasting.</strong> Wisdom (spell save DC 13, +5 to hit). Cantrips: <em>druidcraft, produce flame</em>. 1st level (4 slots): <em>cure wounds, entangle, faerie fire</em>. 2nd level (2 slots): <em>moonbeam</em>.</p><p><strong>Quarterstaff.</strong> +2 to hit, reach 5 ft. Hit: 1d6 bludgeoning.</p><p>Skills Nature +2, Perception +5, Survival +5. Passive Perception 15. Languages Common, Elvish, Sylvan.</p><p>Source: Escape from Castle Mournwatch, Lantern Glade. Non-combat unless attacked first. Gives the lantern rhyme and the Warden's Favor.</p>" }
       },
       "traits": { "size": "med", "languages": { "value": ["common", "elvish", "sylvan"] } }
-    }
+    },
+    "items": [
+      {
+        "_id": "8NxJyRvqpKxHm5sF",
+        "name": "Quarterstaff",
+        "type": "weapon",
+        "img": "icons/svg/sword.svg",
+        "system": {
+          "description": {
+            "value": "<p>Melee attack, reach 5 ft. Hit: 1d6 bludgeoning.</p>"
+          },
+          "type": {
+            "value": "simpleM",
+            "baseItem": ""
+          },
+          "properties": [],
+          "equipped": true,
+          "proficient": 1,
+          "range": {
+            "value": null,
+            "long": null,
+            "reach": 5,
+            "units": "ft"
+          },
+          "activities": {
+            "VL2PEDyFtCdW4WoG": {
+              "_id": "VL2PEDyFtCdW4WoG",
+              "type": "attack",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "attack": {
+                "flat": true,
+                "bonus": "2",
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                }
+              },
+              "damage": {
+                "includeBaseDamage": false,
+                "parts": [
+                  {
+                    "number": 1,
+                    "denomination": 6,
+                    "bonus": "0",
+                    "types": [
+                      "bludgeoning"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "3MtbeCmaHloPZ661",
+        "name": "Druidcraft",
+        "type": "spell",
+        "img": "icons/svg/daze.svg",
+        "system": {
+          "description": {
+            "value": "<p>Cantrip. Minor nature effect (utility).</p>"
+          },
+          "level": 0,
+          "school": "trs",
+          "method": "spell",
+          "prepared": 2,
+          "properties": [
+            "vocal",
+            "somatic"
+          ],
+          "range": {
+            "value": 30,
+            "units": "ft"
+          },
+          "activities": {
+            "uOa8dIvnlfabHhPY": {
+              "_id": "uOa8dIvnlfabHhPY",
+              "type": "utility",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "smnYGkJNGutbol1v",
+        "name": "Produce Flame",
+        "type": "spell",
+        "img": "icons/svg/daze.svg",
+        "system": {
+          "description": {
+            "value": "<p>Cantrip. Ranged spell attack, range 30 ft. Hit: 1d8 fire.</p>"
+          },
+          "level": 0,
+          "school": "con",
+          "method": "spell",
+          "prepared": 2,
+          "properties": [
+            "vocal",
+            "somatic"
+          ],
+          "range": {
+            "value": 30,
+            "units": "ft"
+          },
+          "activities": {
+            "lgcoW9voy5lho9ku": {
+              "_id": "lgcoW9voy5lho9ku",
+              "type": "attack",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "attack": {
+                "flat": true,
+                "bonus": "5",
+                "type": {
+                  "value": "ranged",
+                  "classification": "spell"
+                }
+              },
+              "damage": {
+                "includeBaseDamage": false,
+                "parts": [
+                  {
+                    "number": 1,
+                    "denomination": 8,
+                    "bonus": "0",
+                    "types": [
+                      "fire"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "PVQWPMZDw9D5tHZh",
+        "name": "Cure Wounds",
+        "type": "spell",
+        "img": "icons/svg/daze.svg",
+        "system": {
+          "description": {
+            "value": "<p>Heals 1d8 + WIS modifier.</p>"
+          },
+          "level": 1,
+          "school": "evo",
+          "method": "spell",
+          "prepared": 2,
+          "properties": [
+            "vocal",
+            "somatic"
+          ],
+          "range": {
+            "units": "touch"
+          },
+          "activities": {
+            "OT7DBOtAYfKaLhcC": {
+              "_id": "OT7DBOtAYfKaLhcC",
+              "type": "heal",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "healing": {
+                "number": 1,
+                "denomination": 8,
+                "bonus": "3",
+                "types": [
+                  "healing"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "knaujnm6YhiYwt8V",
+        "name": "Entangle",
+        "type": "spell",
+        "img": "icons/svg/daze.svg",
+        "system": {
+          "description": {
+            "value": "<p>Strength save or be restrained (effect applied manually).</p>"
+          },
+          "level": 1,
+          "school": "con",
+          "method": "spell",
+          "prepared": 2,
+          "properties": [
+            "vocal",
+            "somatic"
+          ],
+          "range": {
+            "value": 90,
+            "units": "ft"
+          },
+          "activities": {
+            "Q8v7Y14zDkgyzWP7": {
+              "_id": "Q8v7Y14zDkgyzWP7",
+              "type": "save",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "save": {
+                "ability": [
+                  "str"
+                ],
+                "dc": {
+                  "calculation": "spellcasting",
+                  "formula": ""
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "lzdHVNlPPOxGfByn",
+        "name": "Faerie Fire",
+        "type": "spell",
+        "img": "icons/svg/daze.svg",
+        "system": {
+          "description": {
+            "value": "<p>Dexterity save or be outlined in light (effect applied manually).</p>"
+          },
+          "level": 1,
+          "school": "evo",
+          "method": "spell",
+          "prepared": 2,
+          "properties": [
+            "vocal",
+            "somatic"
+          ],
+          "range": {
+            "value": 60,
+            "units": "ft"
+          },
+          "activities": {
+            "1TOadibo6ZcklKma": {
+              "_id": "1TOadibo6ZcklKma",
+              "type": "save",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "save": {
+                "ability": [
+                  "dex"
+                ],
+                "dc": {
+                  "calculation": "spellcasting",
+                  "formula": ""
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "bR04zhFpRz4mhAqw",
+        "name": "Moonbeam",
+        "type": "spell",
+        "img": "icons/svg/daze.svg",
+        "system": {
+          "description": {
+            "value": "<p>Constitution save; 2d10 radiant on a failure, half on a success.</p>"
+          },
+          "level": 2,
+          "school": "evo",
+          "method": "spell",
+          "prepared": 2,
+          "properties": [
+            "vocal",
+            "somatic"
+          ],
+          "range": {
+            "value": 120,
+            "units": "ft"
+          },
+          "activities": {
+            "J5ARc9VtEOhIxx3a": {
+              "_id": "J5ARc9VtEOhIxx3a",
+              "type": "save",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "save": {
+                "ability": [
+                  "con"
+                ],
+                "dc": {
+                  "calculation": "spellcasting",
+                  "formula": ""
+                }
+              },
+              "damage": {
+                "onSave": "half",
+                "parts": [
+                  {
+                    "number": 2,
+                    "denomination": 10,
+                    "bonus": "0",
+                    "types": [
+                      "radiant"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    ]
   },
   {
     "key": "wolf",
@@ -144,7 +1234,65 @@
         "biography": { "value": "<p><strong>Bite.</strong> +4 to hit, reach 5 ft. Hit: 2d4+2 piercing. On a hit against a creature, it must succeed on a DC 11 Strength save or be knocked prone.</p><p><strong>Keen Hearing and Smell.</strong> Advantage on Wisdom (Perception) checks that rely on hearing or smell.</p><p><strong>Pack Tactics.</strong> Advantage on attacks against a creature if at least one of the wolf's allies is within 5 ft of it and not incapacitated.</p><p>Skills Perception +3, Stealth +4. Passive Perception 13.</p><p>Source: Mournwatch Wood, The Hunter's Gate.</p>" }
       },
       "traits": { "size": "med" }
-    }
+    },
+    "items": [
+      {
+        "_id": "w2qP2EIJklUYqB53",
+        "name": "Bite",
+        "type": "weapon",
+        "img": "icons/svg/sword.svg",
+        "system": {
+          "description": {
+            "value": "<p>Melee attack, reach 5 ft. Hit: 2d4+2 piercing. Target must succeed on a DC 11 Strength save or be knocked prone.</p>"
+          },
+          "type": {
+            "value": "natural",
+            "baseItem": ""
+          },
+          "properties": [],
+          "equipped": true,
+          "proficient": 1,
+          "range": {
+            "value": null,
+            "long": null,
+            "reach": 5,
+            "units": "ft"
+          },
+          "activities": {
+            "GnmmLlkwKAYLQeMt": {
+              "_id": "GnmmLlkwKAYLQeMt",
+              "type": "attack",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "attack": {
+                "flat": true,
+                "bonus": "4",
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                }
+              },
+              "damage": {
+                "includeBaseDamage": false,
+                "parts": [
+                  {
+                    "number": 2,
+                    "denomination": 4,
+                    "bonus": "2",
+                    "types": [
+                      "piercing"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    ]
   },
   {
     "key": "poacher",
@@ -160,7 +1308,125 @@
         "biography": { "value": "<p><strong>Dagger.</strong> +4 to hit, reach 5 ft or range 20/60 ft. Hit: 1d4+2 piercing.</p><p><strong>Shortbow.</strong> Ranged attack +4 to hit, range 80/320 ft. Hit: 1d6+2 piercing.</p><p><strong>Cunning Action</strong> (Bonus Action). Dash, Disengage, or Hide.</p><p>Skills Stealth +4, Perception +2. Passive Perception 12. Languages Common.</p><p>Optional. Flees at half hit points. Can be persuaded (DC 15 Persuasion) to point out the wolf den.</p>" }
       },
       "traits": { "size": "med", "languages": { "value": ["common"] } }
-    }
+    },
+    "items": [
+      {
+        "_id": "si0T8MG7Oq52tphe",
+        "name": "Dagger",
+        "type": "weapon",
+        "img": "icons/svg/sword.svg",
+        "system": {
+          "description": {
+            "value": "<p>Melee (reach 5 ft) or thrown (range 20/60 ft). Hit: 1d4+2 piercing.</p>"
+          },
+          "type": {
+            "value": "simpleM",
+            "baseItem": ""
+          },
+          "properties": [
+            "fin",
+            "lgt",
+            "thr"
+          ],
+          "equipped": true,
+          "proficient": 1,
+          "range": {
+            "value": 20,
+            "long": 60,
+            "reach": 5,
+            "units": "ft"
+          },
+          "activities": {
+            "J7JnsB8pUebsBEgk": {
+              "_id": "J7JnsB8pUebsBEgk",
+              "type": "attack",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "attack": {
+                "flat": true,
+                "bonus": "4",
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                }
+              },
+              "damage": {
+                "includeBaseDamage": false,
+                "parts": [
+                  {
+                    "number": 1,
+                    "denomination": 4,
+                    "bonus": "2",
+                    "types": [
+                      "piercing"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "R7Kia7GuwVkrzXkd",
+        "name": "Shortbow",
+        "type": "weapon",
+        "img": "icons/svg/sword.svg",
+        "system": {
+          "description": {
+            "value": "<p>Ranged attack, range 80/320 ft. Hit: 1d6+2 piercing.</p>"
+          },
+          "type": {
+            "value": "simpleR",
+            "baseItem": ""
+          },
+          "properties": [],
+          "equipped": true,
+          "proficient": 1,
+          "range": {
+            "value": 80,
+            "long": 320,
+            "reach": null,
+            "units": "ft"
+          },
+          "activities": {
+            "72ve6qRMREAAmx4d": {
+              "_id": "72ve6qRMREAAmx4d",
+              "type": "attack",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "attack": {
+                "flat": true,
+                "bonus": "4",
+                "type": {
+                  "value": "ranged",
+                  "classification": "weapon"
+                }
+              },
+              "damage": {
+                "includeBaseDamage": false,
+                "parts": [
+                  {
+                    "number": 1,
+                    "denomination": 6,
+                    "bonus": "2",
+                    "types": [
+                      "piercing"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    ]
   },
   {
     "key": "mossback",
@@ -176,7 +1442,125 @@
         "biography": { "value": "<p><strong>Greatclub.</strong> +6 to hit, reach 5 ft. Hit: 2d8+4 bludgeoning.</p><p><strong>Javelin.</strong> Melee or ranged attack +6 to hit, reach 5 ft or range 30/120 ft. Hit: 2d6+4 piercing.</p><p><strong>Regeneration 5</strong> (custom). Regains 5 hit points at the start of its turn. Fire or acid damage suppresses this for 1 round.</p><p>Darkvision 60 ft. Passive Perception 8. Languages Common, Giant.</p><p>Source: Mournwatch Wood, The Broken Bridge. Demands a toll: 10 gp, a hot meal, or a riddle. At half hit points or when set on fire, he dives into the river and flees.</p>" }
       },
       "traits": { "size": "lg", "languages": { "value": ["common", "giant"] } }
-    }
+    },
+    "items": [
+      {
+        "_id": "AwbhdupyNYh9dDKw",
+        "name": "Greatclub",
+        "type": "weapon",
+        "img": "icons/svg/sword.svg",
+        "system": {
+          "description": {
+            "value": "<p>Melee attack, reach 5 ft. Hit: 2d8+4 bludgeoning.</p>"
+          },
+          "type": {
+            "value": "simpleM",
+            "baseItem": ""
+          },
+          "properties": [
+            "two"
+          ],
+          "equipped": true,
+          "proficient": 1,
+          "range": {
+            "value": null,
+            "long": null,
+            "reach": 5,
+            "units": "ft"
+          },
+          "activities": {
+            "44AKgl0pUetj4XA4": {
+              "_id": "44AKgl0pUetj4XA4",
+              "type": "attack",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "attack": {
+                "flat": true,
+                "bonus": "6",
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                }
+              },
+              "damage": {
+                "includeBaseDamage": false,
+                "parts": [
+                  {
+                    "number": 2,
+                    "denomination": 8,
+                    "bonus": "4",
+                    "types": [
+                      "bludgeoning"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "5sOxCGiWKeTN88ZW",
+        "name": "Javelin",
+        "type": "weapon",
+        "img": "icons/svg/sword.svg",
+        "system": {
+          "description": {
+            "value": "<p>Melee (reach 5 ft) or thrown (range 30/120 ft). Hit: 2d6+4 piercing.</p>"
+          },
+          "type": {
+            "value": "simpleM",
+            "baseItem": ""
+          },
+          "properties": [
+            "thr"
+          ],
+          "equipped": true,
+          "proficient": 1,
+          "range": {
+            "value": 30,
+            "long": 120,
+            "reach": 5,
+            "units": "ft"
+          },
+          "activities": {
+            "Uo0cXsZjryypneJx": {
+              "_id": "Uo0cXsZjryypneJx",
+              "type": "attack",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "attack": {
+                "flat": true,
+                "bonus": "6",
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                }
+              },
+              "damage": {
+                "includeBaseDamage": false,
+                "parts": [
+                  {
+                    "number": 2,
+                    "denomination": 6,
+                    "bonus": "4",
+                    "types": [
+                      "piercing"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    ]
   },
   {
     "key": "giant-spider",
@@ -192,7 +1576,65 @@
         "biography": { "value": "<p><strong>Bite.</strong> +5 to hit, reach 5 ft. Hit: 1d8+3 piercing, and the target must make a DC 11 Constitution save, taking 2d8 poison on a failure (half on a success). Poisoned for 1 hour on a failure.</p><p><strong>Web</strong> (Recharge 5-6). Ranged attack +5 to hit, range 30 ft. Hit: the target is restrained. Escape with a DC 12 Strength check. The webbing has AC 10 and 5 hit points; fire destroys it.</p><p><strong>Spider Climb.</strong> Climbs difficult surfaces, including upside down on ceilings.</p><p><strong>Web Sense and Web Walker.</strong> Knows where creatures in contact with its web are. Ignores movement restrictions from webbing.</p><p>Skills Stealth +7, Perception +2. Blindsight 10 ft, darkvision 60 ft. Passive Perception 12.</p><p>Source: Mournwatch Wood, The Tangled Hollow.</p>" }
       },
       "traits": { "size": "lg" }
-    }
+    },
+    "items": [
+      {
+        "_id": "7j7tXeFsZPdSmJFt",
+        "name": "Bite",
+        "type": "weapon",
+        "img": "icons/svg/sword.svg",
+        "system": {
+          "description": {
+            "value": "<p>Melee attack, reach 5 ft. Hit: 1d8+3 piercing and 2d8 poison on a failed DC 11 Constitution save (half on a success).</p>"
+          },
+          "type": {
+            "value": "natural",
+            "baseItem": ""
+          },
+          "properties": [],
+          "equipped": true,
+          "proficient": 1,
+          "range": {
+            "value": null,
+            "long": null,
+            "reach": 5,
+            "units": "ft"
+          },
+          "activities": {
+            "jKNlTusgTFOHSu4S": {
+              "_id": "jKNlTusgTFOHSu4S",
+              "type": "attack",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "attack": {
+                "flat": true,
+                "bonus": "5",
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                }
+              },
+              "damage": {
+                "includeBaseDamage": false,
+                "parts": [
+                  {
+                    "number": 1,
+                    "denomination": 8,
+                    "bonus": "3",
+                    "types": [
+                      "piercing"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    ]
   },
   {
     "key": "hollow-warden",
@@ -212,6 +1654,64 @@
         "dr": { "value": ["bludgeoning", "piercing"] },
         "dv": { "value": ["fire"] }
       }
-    }
+    },
+    "items": [
+      {
+        "_id": "sidSRbTZiubEgqp4",
+        "name": "Slam",
+        "type": "weapon",
+        "img": "icons/svg/sword.svg",
+        "system": {
+          "description": {
+            "value": "<p>Melee attack, reach 10 ft. Hit: 3d6+4 bludgeoning.</p>"
+          },
+          "type": {
+            "value": "natural",
+            "baseItem": ""
+          },
+          "properties": [],
+          "equipped": true,
+          "proficient": 1,
+          "range": {
+            "value": null,
+            "long": null,
+            "reach": 10,
+            "units": "ft"
+          },
+          "activities": {
+            "QpMxSPW5DdnewyrZ": {
+              "_id": "QpMxSPW5DdnewyrZ",
+              "type": "attack",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "attack": {
+                "flat": true,
+                "bonus": "6",
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                }
+              },
+              "damage": {
+                "includeBaseDamage": false,
+                "parts": [
+                  {
+                    "number": 3,
+                    "denomination": 6,
+                    "bonus": "4",
+                    "types": [
+                      "bludgeoning"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    ]
   }
 ]

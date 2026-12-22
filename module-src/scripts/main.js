@@ -204,6 +204,8 @@ async function importActors(replace, errors) {
           continue;
         }
         await existing.update({ img: def.img, system: def.system });
+        await existing.deleteEmbeddedDocuments("Item", existing.items.map((i) => i.id));
+        if (def.items?.length) await existing.createEmbeddedDocuments("Item", def.items);
         results[def.key] = "replaced";
         continue;
       }
@@ -212,6 +214,7 @@ async function importActors(replace, errors) {
         type: def.type,
         img: def.img,
         system: def.system,
+        items: def.items ?? [],
         folder: folder?.id ?? null,
         ownership: { default: levels().NONE }
       });
