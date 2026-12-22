@@ -26,7 +26,7 @@ Monster XP: CR 1/8 = 25, CR 1/4 = 50, CR 1 = 200, CR 2 = 450, CR 3 = 700.
 | Castle: Armory | Animated Armor (1 suit) | 200 | Easy (add a Guard for Medium) |
 | Castle: Crypt | Crypt Revenant | 700 | Hard (3 PCs) / Medium (5 PCs) |
 | Castle: Antichamber | Statue Sentinel (optional) | 450 | Medium (3 PCs) |
-| Castle: Magic Room | Sentient Spellbook | 700 | Hard (3 PCs) / Medium (4–5 PCs) |
+| Castle: Magic Room (party start) | Sentient Spellbook (awake at start) | 700 | Hard (3 PCs) / Medium (4–5 PCs) |
 | Forest: Hunter's Gate | 2 Wolves | 50 × 2 × 1.5 = 150 | Easy (add a third wolf for 5 PCs) |
 | Forest: Broken Bridge | Mossback (Ogre) | 450 | Medium (3 PCs) |
 | Forest: Tangled Hollow | 2 Giant Spiders | 200 × 2 × 1.5 = 600 | Medium (4 PCs) |
@@ -90,8 +90,8 @@ Monster XP: CR 1/8 = 25, CR 1/4 = 50, CR 1 = 200, CR 2 = 450, CR 3 = 700.
 - **Page Slash.** *Melee Attack:* +5 to hit, reach 5 ft. *Hit:* 1d8+2 slashing.
 - **Spellcasting.** Intelligence (spell save DC 13, +5 to hit). Cantrips at will: *mage hand, ray of frost*. 1st level (4 slots): *magic missile, shield, sleep*. 2nd level (2 slots): *hold person, web*.
 - **Turned Page** (Reaction). When hit by an attack, it gains +2 AC until the start of its next turn.
-- **Bound to the Room.** Cannot leave the Magic Room. Hovers over the lectern and attacks anything that enters the violet ring.
-- Wakes when touched or when a creature steps into the violet ring. Fights until destroyed.
+- **Bound to the Room.** Cannot leave the Magic Room. Hovers over the lectern and attacks anything in the violet ring.
+- Starts awake. It is the opening encounter: the party begins in the Magic Room, having woken the spellbook, with no memory of the castle. Fights until destroyed, or until the party leaves the room (it does not follow).
 
 ### Poacher (CR 1/8, 25 XP, optional)
 *Medium humanoid, any non-good alignment*
