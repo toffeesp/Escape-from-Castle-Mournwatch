@@ -2,7 +2,7 @@
   "id": "escape-from-castle-mournwatch",
   "title": "Escape from Castle Mournwatch",
   "description": "A two-part adventure for Foundry VTT. Part 1: Castle Mournwatch ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â a Library with a trapped exit and spellbook pedestal, Vault with the Seals of the Three Lights rune puzzle, Guard Hall, Armory, Great Hall, Entrance Hall and hidden crypt, plus the Vault Seals macro. Part 2: Mournwatch Wood ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â five linked forest scenes with encounters, hazards and puzzles (The Hunter's Gate, The Broken Bridge, The Tangled Hollow, The Lantern Glade, The Warden's Gate), plus the Lantern Glade and Forest Trail macros. Walls, doors, lights, furniture, terrain and GM notes included.",
-  "version": "2.2.12",
+  "version": "2.2.13",
   "authors": [
     {
       "name": "toffeesp"
@@ -15,5 +15,5 @@
   "esmodules": [
     "scripts/main.js"
   ],
-  "socket": false
+  "socket": true
 }

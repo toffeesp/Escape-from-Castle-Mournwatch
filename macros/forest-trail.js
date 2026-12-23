@@ -87,13 +87,20 @@
     return { completed };
   }
 
-  function writeAll(st) {
+  async function writeAll(st) {
+    // Foundry v14 deep-merges flag updates, so writing {completed:{}} over
+    // {completed:{stage:true}} leaves the old key behind. Use the ForcedReplacement
+    // constructor (v14+) to replace the whole flag value; older Foundry keeps the
+    // plain update.
+    const replace = foundry.data?.operators?.ForcedReplacement?.create;
+    const update = replace
+      ? { flags: { [FLAG_SCOPE]: { [FLAG_KEY]: replace(st) } } }
+      : { [FLAG_PATH]: st };
     try {
-      return journal.update({ [FLAG_PATH]: st });
+      await journal.update(update);
     } catch (err) {
       console.warn("forest-trail | could not save trail progress:", err);
       ui.notifications.warn("The Forest Trail progress could not be saved.");
-      return Promise.resolve();
     }
   }
 

@@ -160,5 +160,6 @@ Monster XP: CR 1/8 = 25, CR 1/4 = 50, CR 1 = 200, CR 2 = 450, CR 3 = 700.
 
 - Any monster with a "custom" trait (like Mossback's Regeneration) should be noted in its Actor description in Foundry.
 - Weapon attacks are imported as `weapon` items and spells as `spell` items (`actors/encounters.json`, `items`), so the foundry-macros Weapon Attack and Cast Spell macros can use them. Spider Web and the Crypt Revenant's max-HP reduction are not automated and stay manual.
+- The Sentient Spellbook and Elowen set spell slots with `override` (4 first-level, 2 second-level) in `system.spells.spell1/2`. dnd5e drops `max` for NPC spell slots and derives the maximum from class levels, so without `override` the slots import as 0 and Cast Spell treats leveled spells as "No slots". Existing imported actors need the actors import with Replace ticked (or set the slot override on the actor sheet's Spellcasting tab).
 - Advantage replaces the old "circumstance bonus" wording used in the scene notes.
 - Forest and castle GM notes reference this file by section name.

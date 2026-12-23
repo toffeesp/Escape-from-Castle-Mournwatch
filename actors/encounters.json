@@ -503,7 +503,7 @@
     "system": {
       "abilities": { "str": { "value": 6 }, "dex": { "value": 14 }, "con": { "value": 14 }, "int": { "value": 17 }, "wis": { "value": 12 }, "cha": { "value": 8 } },
       "attributes": { "hp": { "value": 58, "max": 58, "formula": "9d8 + 18" }, "ac": { "flat": 15, "calc": "flat" }, "movement": { "walk": 0, "fly": 30, "hover": true }, "spellcasting": "int" },
-      "spells": { "spell1": { "value": 4, "max": 4 }, "spell2": { "value": 2, "max": 2 } },
+      "spells": { "spell1": { "value": 4, "override": 4 }, "spell2": { "value": 2, "override": 2 } },
       "details": {
         "cr": 3, "alignment": "neutral",
         "type": { "value": "construct" },
@@ -881,7 +881,7 @@
     "system": {
       "abilities": { "str": { "value": 10 }, "dex": { "value": 14 }, "con": { "value": 12 }, "int": { "value": 11 }, "wis": { "value": 16 }, "cha": { "value": 14 } },
       "attributes": { "hp": { "value": 27, "max": 27, "formula": "5d8 + 5" }, "ac": { "flat": 13, "calc": "flat" }, "movement": { "walk": 30 }, "spellcasting": "wis" },
-      "spells": { "spell1": { "value": 4, "max": 4 }, "spell2": { "value": 2, "max": 2 } },
+      "spells": { "spell1": { "value": 4, "override": 4 }, "spell2": { "value": 2, "override": 2 } },
       "details": {
         "cr": 2, "alignment": "neutral good",
         "type": { "value": "humanoid" },

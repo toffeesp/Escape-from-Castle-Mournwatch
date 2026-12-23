@@ -19,6 +19,13 @@
      game.castleMournwatch.import({ scene: true, macro: true, actors: true, replace: false })
      game.castleMournwatch.import({ scene: ["lantern-glade"], macro: ["lantern-glade"], replace: true })
 
+   Imported scenes default to Observer ownership so players can see an active
+   adventure scene. The Vault Seals and Lantern Glade macros call
+   game.castleMournwatch.setPuzzleDoor({ sceneId, puzzleId, open }), which lets
+   a player's puzzle solve ask a connected GM client over the module socket to
+   open or relock the flagged door wall (player-owned scenes cannot update
+   walls directly).
+
    In the import() options, scene and macro accept a boolean (true = every
    item in that group) or an array of content keys, names or file paths.
    Dependencies are not resolved automatically: importing the Lantern Glade
@@ -31,6 +38,13 @@
 const MODULE_ID = "escape-from-castle-mournwatch";
 const IMPORTED_KEY = "importedVersion";
 const FOLDER_NAME = "Castle Mournwatch";
+const SOCKET_EVENT = `module.${MODULE_ID}`;
+const DOOR_REQUEST = "puzzle-door-request";
+const DOOR_RESULT = "puzzle-door-result";
+const DOOR_TIMEOUT_MS = 6000;
+
+// Pending player door requests keyed by requestId, resolved when a GM replies.
+const pendingDoorRequests = new Map();
 
 const SCENES = [
   {
@@ -135,7 +149,10 @@ function prepareScene(data, folder) {
   delete scene._id;
   delete scene._stats;
   scene.folder = folder?.id ?? null;
-  scene.ownership = { default: levels().NONE };
+  // Scenes import visible to players (Observer) so an active adventure scene
+  // is not a black canvas. The GM can raise or lower this per scene in the
+  // scene's configuration afterwards.
+  scene.ownership = { default: levels().OBSERVER };
   for (const d of scene.drawings ?? []) {
     delete d._id;
     d.author = game.user.id;
@@ -251,7 +268,7 @@ function dialogContent() {
   return `
     <div style="display:flex;flex-direction:column;gap:6px;max-height:60vh;overflow:auto;padding-right:4px">
       <p style="margin:0">Escape from Castle Mournwatch ${escapeText(moduleVersion())}</p>
-      <p style="margin:0;font-size:.9em;opacity:.8">Part 1 is the castle and Vault Seals. Part 2 adds the five Mournwatch Wood scenes, Lantern Glade and Forest Trail.</p>
+      <p style="margin:0;font-size:.9em;opacity:.8">Part 1 is the castle and Vault Seals. Part 2 adds the five Mournwatch Wood scenes, Lantern Glade and Forest Trail. Scenes import with Observer ownership for players; change it per scene if you want a scene hidden.</p>
       ${heading("Scenes")}
       ${sceneRows}
       ${heading("Macros")}
@@ -354,6 +371,90 @@ async function runImport(choice = null) {
   return results;
 }
 
+/* ----------------------------- puzzle doors ------------------------------ */
+
+// Players cannot update Wall documents even when they own the scene. The
+// Vault Seals and Lantern Glade macros therefore call setPuzzleDoor(); a GM
+// client performs the wall update (directly, or from a socket request sent by
+// a player) and reports whether the door or gate actually opened.
+
+function findScene(sceneId) {
+  return game.scenes?.get?.(sceneId) ?? game.scenes?.find?.((s) => s.id === sceneId) ?? null;
+}
+
+async function updatePuzzleDoor({ sceneId, puzzleId, open }) {
+  const scene = findScene(sceneId);
+  if (!scene) throw new Error(`Scene ${sceneId} was not found.`);
+  const walls = scene.walls?.contents ?? Array.from(scene.walls ?? []);
+  const wall = walls.find((w) =>
+    foundry.utils.getProperty(w ?? {}, `flags.${MODULE_ID}.puzzle`) === puzzleId
+  );
+  if (!wall) throw new Error(`The "${puzzleId}" door is not in scene "${scene.name}".`);
+  await wall.update({
+    door: 1,
+    ds: open ? 1 : 2,
+    [`flags.${MODULE_ID}.locked`]: !open,
+    [`flags.${MODULE_ID}.unlocked`]: Boolean(open)
+  });
+  return { ok: true };
+}
+
+async function onDoorRequest(msg) {
+  if (!game.user?.isGM) return;
+  const { requestId, sceneId, puzzleId, open } = msg ?? {};
+  if (!requestId || !sceneId || !puzzleId) return;
+  let response = { ok: false, error: "The GM could not change the door." };
+  try {
+    await updatePuzzleDoor({ sceneId, puzzleId, open: Boolean(open) });
+    response = { ok: true };
+  } catch (err) {
+    console.error(`${MODULE_ID} | puzzle door request failed:`, err);
+    response.error = err?.message ?? String(err);
+  }
+  game.socket?.emit(SOCKET_EVENT, { type: DOOR_RESULT, requestId, ...response });
+}
+
+function requestDoor({ sceneId, puzzleId, open }) {
+  const socket = game.socket;
+  if (!socket) return Promise.resolve({ ok: false, error: "No socket connection." });
+  const requestId = foundry.utils.randomID(16);
+  return new Promise((resolve) => {
+    const timer = setTimeout(() => {
+      if (!pendingDoorRequests.delete(requestId)) return;
+      resolve({ ok: false, error: "No GM client answered." });
+    }, DOOR_TIMEOUT_MS);
+    pendingDoorRequests.set(requestId, {
+      resolve: (result) => {
+        clearTimeout(timer);
+        resolve(result);
+      }
+    });
+    socket.emit(SOCKET_EVENT, {
+      type: DOOR_REQUEST, requestId, sceneId, puzzleId, open: Boolean(open)
+    });
+  });
+}
+
+function onDoorResult(msg) {
+  const pending = pendingDoorRequests.get(msg?.requestId);
+  if (!pending) return;
+  pendingDoorRequests.delete(msg.requestId);
+  pending.resolve({ ok: Boolean(msg.ok), error: msg.error });
+}
+
+async function setPuzzleDoor({ sceneId, puzzleId, open }) {
+  const state = Boolean(open);
+  if (game.user?.isGM) {
+    try {
+      return await updatePuzzleDoor({ sceneId, puzzleId, open: state });
+    } catch (err) {
+      console.error(`${MODULE_ID} | could not change puzzle door:`, err);
+      return { ok: false, error: err?.message ?? String(err) };
+    }
+  }
+  return requestDoor({ sceneId, puzzleId, open: state });
+}
+
 Hooks.once("init", () => {
   game.settings.register(MODULE_ID, IMPORTED_KEY, {
     name: "Imported version",
@@ -365,9 +466,15 @@ Hooks.once("init", () => {
 });
 
 Hooks.once("ready", () => {
+  game.socket?.on(SOCKET_EVENT, (msg) => {
+    if (msg?.type === DOOR_REQUEST) void onDoorRequest(msg);
+    else if (msg?.type === DOOR_RESULT) onDoorResult(msg);
+  });
+
   game.castleMournwatch = {
     open: () => runImport(null),
-    import: (choice) => runImport(choice ?? { scene: true, macro: true, actors: true, replace: false })
+    import: (choice) => runImport(choice ?? { scene: true, macro: true, actors: true, replace: false }),
+    setPuzzleDoor
   };
 
   if (!game.user.isGM) return;

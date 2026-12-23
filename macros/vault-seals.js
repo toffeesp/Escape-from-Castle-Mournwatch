@@ -21,7 +21,11 @@
 
    Behaviour
      • Wrong order: alarm, sequence resets, attempt whispered to the GM.
-     • Correct order: wall door set open, rings lock, chat card posted.
+     • Correct order: the flagged inner door wall is opened, rings lock, chat
+       card posted. Players cannot update Wall documents, so a player's solve is
+       relayed over the module socket to a connected GM client, which updates
+       the wall and reports back; if no GM answers, the state is still solved
+       and the card tells the party to ask the GM to open the door.
      • GM gets a Reset button; players do not. Reset relocks the door.
 
    State lives in flags.world.vaultSeals on the state journal and is shared
@@ -187,6 +191,23 @@
   }
 
   async function setDoor(open) {
+    // The module relays the wall update through a GM client (players lack
+    // permission to update Wall documents). Fall back to a direct update when
+    // the module API is unavailable, which still works for a GM.
+    const relay = game.castleMournwatch?.setPuzzleDoor;
+    const sceneId = canvas.scene?.id ?? null;
+    if (typeof relay === "function" && sceneId) {
+      try {
+        const result = await relay({ sceneId, puzzleId: CFG.puzzleId, open });
+        if (result?.ok) return true;
+        console.warn("vault-seals | the GM relay did not open the inner door:", result?.error ?? "unknown error");
+        return false;
+      } catch (err) {
+        console.warn("vault-seals | could not change the inner door:", err);
+        return false;
+      }
+    }
+
     const wall = puzzleWall();
     if (!wall) return false;
 
@@ -422,13 +443,18 @@
 
     if (ok) {
       const opened = await setDoor(true);
+      const title = opened ? `${esc(CFG.title)} opens` : `${esc(CFG.title)} is solved`;
+      const prose = opened
+        ? "The three runes blaze gold. Stone grinds aside and the inner vault door swings open."
+        : "The three runes blaze gold, but the inner vault door stays shut. " +
+          "Ask the GM to open the inner door (a GM client must be connected for it to open automatically).";
       await post(`
         <div class="wpn-vs wpn-vs-card">
-          <h3>${esc(CFG.title)} opens</h3>
-          <p>The three runes blaze gold. Stone grinds aside and the inner vault
-          door swings open.${opened ? "" : " Ask the GM to open the inner door."}</p>
+          <h3>${title}</h3>
+          <p>${prose}</p>
         </div>`);
-      ui.notifications.info("The inner vault door is open.");
+      if (opened) ui.notifications.info("The inner vault door is open.");
+      else ui.notifications.warn("The seals are solved, but the inner vault door did not open. Ask the GM to open it.");
     } else {
       await post(`<p>A shrill alarm rings through the Vault. The rune seals go dark.</p>`);
       ui.notifications.warn("Alarm! The seals reset.");

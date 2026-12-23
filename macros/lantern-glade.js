@@ -24,7 +24,12 @@
    Behaviour
      • Wrong order: lanterns gutter out, sequence resets, attempt whispered
        to the GM; the glade stirs after repeated failures (GM adjudicates).
-     • Correct order: thorn gate door set open, lanterns lock, chat card posted.
+     • Correct order: the flagged thorn gate wall is opened, lanterns lock,
+       chat card posted. Players cannot update Wall documents, so a player's
+       solve is relayed over the module socket to a connected GM client,
+       which updates the wall and reports back; if no GM answers, the state is
+       still solved (Favor earned) and the card tells the party to ask the GM
+       to open the gate.
      • GM gets a Reset button; players do not. Reset relocks the gate.
 
    State lives in flags.world.lanternGlade on the state journal and is shared
@@ -200,6 +205,23 @@
   }
 
   async function setGate(open) {
+    // The module relays the wall update through a GM client (players lack
+    // permission to update Wall documents). Fall back to a direct update when
+    // the module API is unavailable, which still works for a GM.
+    const relay = game.castleMournwatch?.setPuzzleDoor;
+    const sceneId = canvas.scene?.id ?? null;
+    if (typeof relay === "function" && sceneId) {
+      try {
+        const result = await relay({ sceneId, puzzleId: CFG.puzzleId, open });
+        if (result?.ok) return true;
+        console.warn("lantern-glade | the GM relay did not open the thorn gate:", result?.error ?? "unknown error");
+        return false;
+      } catch (err) {
+        console.warn("lantern-glade | could not change the thorn gate:", err);
+        return false;
+      }
+    }
+
     const wall = puzzleWall();
     if (!wall) return false;
 
@@ -443,13 +465,18 @@
 
     if (ok) {
       const opened = await setGate(true);
+      const title = opened ? `${esc(CFG.title)} answers` : `${esc(CFG.title)} is answered`;
+      const prose = opened
+        ? "The three lanterns blaze in order — Fox, Owl, Stag — and the thorn gate parts."
+        : "The three lanterns blaze in order — Fox, Owl, Stag — but the thorn gate stays shut. " +
+          "Ask the GM to open the gate (a GM client must be connected for it to open automatically).";
       await post(`
         <div class="wpn-lg wpn-lg-card">
-          <h3>${esc(CFG.title)} answers</h3>
-          <p>The three lanterns blaze in order — Fox, Owl, Stag — and the thorn gate
-          parts. The party gains the <strong>Warden's Favor</strong>.${opened ? "" : " Ask the GM to open the thorn gate."}</p>
+          <h3>${title}</h3>
+          <p>${prose} The party gains the <strong>Warden's Favor</strong>.</p>
         </div>`);
-      ui.notifications.info("The thorn gate is open. The Warden's Favor is earned.");
+      if (opened) ui.notifications.info("The thorn gate is open. The Warden's Favor is earned.");
+      else ui.notifications.warn("The lantern puzzle is solved and the Warden's Favor is earned, but the thorn gate did not open. Ask the GM to open it.");
     } else {
       await post(`<p>The lanterns gutter out and the briars creak tighter. The sequence resets.</p>`);
       ui.notifications.warn("Wrong order. The lanterns reset.");

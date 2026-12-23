@@ -22,7 +22,8 @@ A two-part adventure for Foundry VTT (v14+), packaged as a module.
   - Secret doors between the Library and Guard Hall (DC 15 Perception).
   - Vault: locked inner door opened by the Seals of the Three Lights puzzle.
 - **Vault Seals** macro: the rune-sequence puzzle that unlocks the inner vault
-  door.
+  door. A player's solve asks a connected GM client to open the door; if no GM
+  answers, the solved state is kept and the card asks the GM to open it.
 
 ### Part 2 — Mournwatch Wood
 
@@ -50,7 +51,9 @@ Supporting Part 2 macros:
 - **Lantern Glade**: the three-lantern sequence puzzle (Fox → Owl → Stag) for
   The Lantern Glade. Opens the thorn gate on success and records the Warden's
   Favor; the GM can reset it. Players need Observer on the macro; the GM runs
-  it once first to create the "Lantern Glade — State" journal.
+  it once first to create the "Lantern Glade — State" journal. A player's solve
+  asks a connected GM client to open the gate; the Favor is recorded even if
+  no GM answers.
 - **Forest Trail**: trail tracker and GM tool. On any forest scene it shows the
   stage, read-aloud text, goal, progress pips and whether the Warden's Favor
   has been earned. GMs can mark/reopen stages, jump to the next or previous
@@ -69,6 +72,14 @@ unless you tick "Replace existing copies". Re-open the dialog at any time with:
 
     game.castleMournwatch.open()
 
+Imported scenes default to **Observer** ownership for players, so an activated
+scene is visible to the whole party instead of a black canvas. Lower a scene's
+default ownership in its configuration if you want to hide it until play.
+Scenes already imported keep their existing permissions unless you import them
+with "Replace existing copies" (which recreates them) or adjust the scene.
+Encounter actors imported before 2.2.13 should also be imported with "Replace"
+to pick up working NPC spell slots.
+
 Console API (GM):
 
     game.castleMournwatch.import({ scene: true, macro: true, replace: false })
@@ -81,6 +92,12 @@ Players need the **Use Script Macros** permission to run Vault Seals, Lantern
 Glade and Forest Trail. The GM runs each macro once first to create its state
 journal; the Lantern Glade and Forest Trail journals are created with Owner
 permission for players by default.
+
+Vault Seals and Lantern Glade open their door or gate through a connected GM
+client (the module relays the update over its socket, because Foundry does not
+let players update walls). If no GM client is connected when a player solves a
+puzzle, the solve, attempt and Warden's Favor are still saved; the GM opens the
+door or gate manually, and a GM Reset relocks it as usual.
 
 ## Build
 
