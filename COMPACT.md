@@ -5,13 +5,15 @@
 - Ruleset: D&D 2024 (5.5e), dnd5e system, party of 3-5 at level 3.
 
 ## Status (as of 23 Dec 2026)
-- Released: **2.2.16** (tag `2.2.16`, the commit that bumps `module-src/module.json` to 2.2.16). Adds E4/E8 hazard automation, untested in Foundry (see Task E4/E8).
+- Released: **2.2.17** (tag `2.2.17`, commit `2e5b489`, Publish run 51453431926 succeeded; release assets verified). Story update: the Sentient Spellbook wiped the party's memory of Castle Mournwatch, so they do not remember how they got there. They came under a deal with the Grand Wizard of Shadowfen to steal the spellbook in return for potions of transformation. Updated builders, scene JSONs, actor bio, docs, README, module description and import dialog; no code or feature changes.
+- Previous: 2.2.16 (tag `2.2.16`, commit `f33230c`). Adds E4/E8 hazard automation, untested in Foundry (see Task E4/E8).
 - Previous: 2.2.15 (tag `2.2.15`, commit `75e25d3`), Publish run 51246691839 succeeded; release assets verified.
 - 2.2.14 (tag `2.2.14`, commit `528dbce`), Publish verified.
 - T1, T2, T3, T5, T7 shipped in 2.2.15.
 - Clone test world: `mournwatch-test` copy on `http://localhost:30002` (headless server, data in `%TEMP%\opencode\foundry-clean`). GM password `clonegm`, Player2 `cloneplayer`. Live world `mournwatch-test` on port 30000 is untouched.
 - Full end-to-end run completed on the clone (castle, Library, Vault, five forest scenes, Lantern Glade, Warden's Gate, Forest Trail 5 of 5). Record: `%TEMP%\opencode\foundry-test\TEST-REPORT.md`.
 - Other status: `foundry-macros` 1.0.9 (commit `a7f366a`, tag `1.0.9`) fixed GM Apply on player damage cards.
+- `docs/gm-run-notes.md` is now tracked (added in 2.2.17).
 - Not started: visual polish (per-scene lights, Part 1 castle visuals, richer props).
 
 ## Open Tasks
@@ -78,7 +80,7 @@ Requested 23 Dec 2026. Implemented in 2.2.16 (source and build only). Not tested
 - `tools/build-module.mjs`: copies scene and macro files, validates JSON.
 - `macros/vault-seals.js`, `macros/lantern-glade.js` (puzzles), `macros/forest-trail.js` (tracker and GM tools).
 - `module-src/scripts/main.js`: registries, import dialog, console API, GM door relay (`updatePuzzleDoor`, `DOOR_TIMEOUT_MS` 6000).
-- `module-src/module.json`: `"socket": true`, compatibility minimum and verified `14`, version `2.2.16`.
+- `module-src/module.json`: `"socket": true`, compatibility minimum and verified `14`, version `2.2.17`.
 - `actors/encounters.json`: 12 NPCs and creatures with items. `docs/encounters.md`: budgets and stat blocks.
 - `.github/workflows/publish.yml`: runs both Python builders, then the module builder.
 
