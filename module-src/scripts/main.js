@@ -272,6 +272,7 @@ function dialogContent() {
   return `
     <div style="display:flex;flex-direction:column;gap:6px;max-height:60vh;overflow:auto;padding-right:4px">
       <p style="margin:0">Escape from Castle Mournwatch ${escapeText(moduleVersion())}</p>
+      <p style="margin:0;font-size:.9em;opacity:.8">The party wakes in the Magic Room with their memory of the castle wiped by the Sentient Spellbook, which they agreed to steal for the Grand Wizard of Shadowfen in return for potions of transformation.</p>
       <p style="margin:0;font-size:.9em;opacity:.8">Part 1 is the castle and Vault Seals. Part 2 adds the five Mournwatch Wood scenes, Lantern Glade and Forest Trail. Scenes import with Observer ownership for players; change it per scene if you want a scene hidden.</p>
       ${heading("Scenes")}
       ${sceneRows}

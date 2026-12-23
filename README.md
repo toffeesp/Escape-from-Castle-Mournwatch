@@ -9,9 +9,12 @@ A two-part adventure for Foundry VTT (v14+), packaged as a module.
 - **Castle Mournwatch** scene: Library, Vault, Great Hall, Guard Hall, Armory,
   Entrance Hall and a hidden Crypt, linked by corridors and a secret passage.
   Walls, doors, lights, furniture and GM room notes are included.
-  - Start: the party wakes in the Magic Room with no memory of the castle. The
-    spellbook there is why they came: they must get it out of the castle
-    safely. It starts awake and helps or hinders as it sees fit.
+  - Start: the party wakes in the Magic Room, their memory of the castle
+    wiped by the Sentient Spellbook, so they do not remember how they got
+    there. They came because of a bargain with the Grand Wizard of Shadowfen:
+    steal the spellbook from Castle Mournwatch in return for potions of
+    transformation. They must get it out of the castle safely. It starts
+    awake and helps or hinders as it sees fit.
   - Goal: get the spellbook out through the Entrance Hall's south doors. Route:
     Magic Room → Antichamber → Crypt passage → Crypt → secret corridor → Guard
     Hall or Library → Great Hall → Entrance Hall.
@@ -28,9 +31,11 @@ A two-part adventure for Foundry VTT (v14+), packaged as a module.
 ### Part 2 — Mournwatch Wood
 
 After escaping Castle Mournwatch through the Entrance Hall's south door with the
-spellbook, the party flees north along the old Warden's Walk through five linked
-forest scenes (each with its own map, walls, terrain, lights, GM notes and
-encounter flags; the spellbook can keep helping or hindering as the GM sees fit):
+spellbook they were sent to steal for the Grand Wizard of Shadowfen in return
+for potions of transformation, the party flees north along the old Warden's
+Walk through five linked forest scenes (each with its own map, walls, terrain,
+lights, GM notes and encounter flags; the spellbook can keep helping or
+hindering as the GM sees fit):
 
 1. **Mournwatch Wood — The Hunter's Gate**: forest edge with the ruined Hunter's
    Gate, wrecked cart, wolf pack, hidden snare and the trail north.

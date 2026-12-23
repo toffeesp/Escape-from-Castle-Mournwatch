@@ -97312,7 +97312,7 @@
       "shape": {
         "type": "r",
         "width": 620,
-        "height": 250,
+        "height": 282,
         "radius": null,
         "points": []
       },
@@ -97328,7 +97328,7 @@
       "strokeColor": "#b28cff",
       "strokeAlpha": 1.0,
       "texture": null,
-      "text": "Part 2 — Mournwatch Wood: The Hunter's Gate\n\nThe trees close in behind you. A ruined stone gateway marks the edge of the Mournwatch estate; beyond it an overgrown hunter's path winds north beneath ancient oaks. Dusk is falling, and something moves in the thicket east of the wrecked cart.\n\nGM: PART 2 INTRO: After escaping Castle Mournwatch through the Entrance Hall's south door, the party flees into the old Mournwatch Wood. The castle alarm has roused a hunting party behind them; safety lies north along the ancient Warden's Walk through five clearings to the Warden's Gate and the Wayfarer's Road. Run the scenes in order: Hunter's Gate → Broken Bridge → Tangled Hollow → Lantern Glade → Warden's Gate. The Forest Trail macro tracks progress; the Lantern Glade macro runs the lantern puzzle in scene 4. South gate returns to Castle Mournwatch; north trail exits to The Broken Bridge.",
+      "text": "Part 2 — Mournwatch Wood: The Hunter's Gate\n\nThe trees close in behind you. A ruined stone gateway marks the edge of the Mournwatch estate; beyond it an overgrown hunter's path winds north beneath ancient oaks. Dusk is falling, and something moves in the thicket east of the wrecked cart.\n\nGM: PART 2 INTRO: After escaping Castle Mournwatch through the Entrance Hall's south door with the Sentient Spellbook they were sent to steal for the Grand Wizard of Shadowfen in return for potions of transformation, the party flees into the old Mournwatch Wood. The spellbook has wiped their memory of the castle, so they do not remember how they got in. The castle alarm has roused a hunting party behind them; safety lies north along the ancient Warden's Walk through five clearings to the Warden's Gate and the Wayfarer's Road. Run the scenes in order: Hunter's Gate → Broken Bridge → Tangled Hollow → Lantern Glade → Warden's Gate. The Forest Trail macro tracks progress; the Lantern Glade macro runs the lantern puzzle in scene 4. South gate returns to Castle Mournwatch; north trail exits to The Broken Bridge.",
       "fontFamily": "Signika",
       "fontSize": 11,
       "textColor": "#e8dcc0",
@@ -99359,11 +99359,11 @@
           "key": "hunters-gate",
           "title": "Part 2 — Mournwatch Wood: The Hunter's Gate",
           "read": "The trees close in behind you. A ruined stone gateway marks the edge of the Mournwatch estate; beyond it an overgrown hunter's path winds north beneath ancient oaks. Dusk is falling, and something moves in the thicket east of the wrecked cart.",
-          "gm": "PART 2 INTRO: After escaping Castle Mournwatch through the Entrance Hall's south door, the party flees into the old Mournwatch Wood. The castle alarm has roused a hunting party behind them; safety lies north along the ancient Warden's Walk through five clearings to the Warden's Gate and the Wayfarer's Road. Run the scenes in order: Hunter's Gate → Broken Bridge → Tangled Hollow → Lantern Glade → Warden's Gate. The Forest Trail macro tracks progress; the Lantern Glade macro runs the lantern puzzle in scene 4. South gate returns to Castle Mournwatch; north trail exits to The Broken Bridge.",
+          "gm": "PART 2 INTRO: After escaping Castle Mournwatch through the Entrance Hall's south door with the Sentient Spellbook they were sent to steal for the Grand Wizard of Shadowfen in return for potions of transformation, the party flees into the old Mournwatch Wood. The spellbook has wiped their memory of the castle, so they do not remember how they got in. The castle alarm has roused a hunting party behind them; safety lies north along the ancient Warden's Walk through five clearings to the Warden's Gate and the Wayfarer's Road. Run the scenes in order: Hunter's Gate → Broken Bridge → Tangled Hollow → Lantern Glade → Warden's Gate. The Forest Trail macro tracks progress; the Lantern Glade macro runs the lantern puzzle in scene 4. South gate returns to Castle Mournwatch; north trail exits to The Broken Bridge.",
           "x": 56,
           "y": 52,
           "w": 620,
-          "h": 250
+          "h": 282
         },
         {
           "key": "hunters-gate-wolves",
