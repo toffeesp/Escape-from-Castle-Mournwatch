@@ -26,7 +26,7 @@ Monster XP: CR 1/8 = 25, CR 1/4 = 50, CR 1 = 200, CR 2 = 450, CR 3 = 700.
 | Castle: Armory | Animated Armor (1 suit) | 200 | Easy (add a Guard for Medium) |
 | Castle: Crypt | Crypt Revenant | 700 | Hard (3 PCs) / Medium (5 PCs) |
 | Castle: Antichamber | Statue Sentinel (optional) | 450 | Medium (3 PCs) |
-| Castle: Magic Room (party start) | Sentient Spellbook (awake at start) | 700 | Hard (3 PCs) / Medium (4–5 PCs) |
+| Castle: Magic Room (party start) | Sentient Spellbook (objective; helps or hinders as it sees fit) | — (700 XP if destroyed) | — (not a combat unless the party makes it one) |
 | Forest: Hunter's Gate | 2 Wolves | 50 × 2 × 1.5 = 150 | Easy (add a third wolf for 5 PCs) |
 | Forest: Broken Bridge | Mossback (Ogre) | 450 | Medium (3 PCs) |
 | Forest: Tangled Hollow | 2 Giant Spiders | 200 × 2 × 1.5 = 600 | Medium (4 PCs) |
@@ -81,7 +81,7 @@ Monster XP: CR 1/8 = 25, CR 1/4 = 50, CR 1 = 200, CR 2 = 450, CR 3 = 700.
 - **Slam.** *Melee Attack:* +6 to hit, reach 5 ft. *Hit:* 2d8+4 bludgeoning.
 - **Force Bolt.** *Ranged Spell Attack:* +5 to hit, range 60 ft. *Hit:* 2d6+3 force.
 
-### Sentient Spellbook (CR 3, 700 XP) — Castle Magic Room
+### Sentient Spellbook (CR 3, 700 XP) — Castle Magic Room, party objective
 *Small construct, neutral*
 - **AC** 15 (natural armor) · **HP** 58 (9d8+18) · **Speed** 0 ft, fly 30 ft (hover)
 - STR 6 (−2) · DEX 14 (+2) · CON 14 (+2) · INT 17 (+3) · WIS 12 (+1) · CHA 8 (−1)
@@ -90,8 +90,10 @@ Monster XP: CR 1/8 = 25, CR 1/4 = 50, CR 1 = 200, CR 2 = 450, CR 3 = 700.
 - **Page Slash.** *Melee Attack:* +5 to hit, reach 5 ft. *Hit:* 1d8+2 slashing.
 - **Spellcasting.** Intelligence (spell save DC 13, +5 to hit). Cantrips at will: *mage hand, ray of frost*. 1st level (4 slots): *magic missile, shield, sleep*. 2nd level (2 slots): *hold person, web*.
 - **Turned Page** (Reaction). When hit by an attack, it gains +2 AC until the start of its next turn.
-- **Bound to the Room.** Cannot leave the Magic Room. Hovers over the lectern and attacks anything in the violet ring.
-- Starts awake. It is the opening encounter: the party begins in the Magic Room, having woken the spellbook, with no memory of the castle. Fights until destroyed, or until the party leaves the room (it does not follow).
+- **Awake and Watching.** Starts awake. It is the reason the party came to Castle Mournwatch: they wake in the Magic Room with their memories gone and must get the spellbook out of the castle safely. It can leave the room with them — floating along if willing, carried if not.
+- **Help or Hinder.** A willful, ancient intelligence, it helps or hinders as it sees fit, and can keep doing so through the rest of the adventure. Destroying it fails the mission; use the stats above only if it turns on the party or they attack it.
+- **Help examples.** Floats quietly; points out the route, a secret door or a trap; casts *mage hand*, *shield*, *sleep*, *web* or *hold person* for the party.
+- **Hinder examples.** Goes limp and heavy; refuses to move; shrieks or chants to wake guards; snuffs lights; casts *ray of frost*, *sleep*, *web* or *hold person* on the party; withholds what it knows.
 
 ### Poacher (CR 1/8, 25 XP, optional)
 *Medium humanoid, any non-good alignment*

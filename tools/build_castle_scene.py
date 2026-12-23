@@ -287,21 +287,21 @@ ROOM_NOTES = [
         "key": "entrance",
         "title": "Entrance Hall",
         "read": "Dust hangs in a narrow hall of worn stone. Stone guardians flank the sealed inner door; benches and a coat stand line the walls. Arrival banners and a shield crest hang above the benches. Cold air seeps under tall oak doors in the south wall.",
-        "gm": "ESCAPE GOAL. The south doors (1600,2400)-(1700,2400) open onto the Mournwatch Wood and start Part 2. The party reaches them by the north door from the Great Hall. That north door (1600,1900)-(1700,1900) is trapped with a poison needle (DC 15 Perception to spot, DC 15 Thieves' Tools to disable, 2d6 poison, DC 15 Constitution save). No other encounter. Statues are decoration, not creatures. Shield crest shows the house arms.",
+        "gm": "ESCAPE GOAL. Get the Sentient Spellbook out through the south doors (1600,2400)-(1700,2400), which open onto the Mournwatch Wood and start Part 2. The party reaches them by the north door from the Great Hall. That north door (1600,1900)-(1700,1900) is trapped with a poison needle (DC 15 Perception to spot, DC 15 Thieves' Tools to disable, 2d6 poison, DC 15 Constitution save). The spellbook helps or hinders as it sees fit on the way out. No other encounter. Statues are decoration, not creatures. Shield crest shows the house arms.",
         "x": 1030, "y": 1645, "w": 340, "h": 120
     },
     {
         "key": "great-hall",
         "title": "Great Hall",
         "read": "Two long tables sit beneath chandeliers. A gold-trimmed throne faces the hearth; a bookcase stands along the west wall. Paired banners and a shield crest hang above the tables.",
-        "gm": "Central hub on the escape route. West doors lead to the Library and Vault corridors, east doors to Guard Hall and Armory, south to the Entrance Hall. The lord holds court here. Orders plaque names the two watches. The party reaches the Entrance Hall from here.",
+        "gm": "Central hub on the escape route. West doors lead to the Library and Vault corridors, east doors to Guard Hall and Armory, south to the Entrance Hall. The lord holds court here. Orders plaque names the two watches. The party brings the spellbook through here to the Entrance Hall.",
         "x": 1170, "y": 1000, "w": 400, "h": 130
     },
     {
         "key": "library",
         "title": "Library",
         "read": "Shelves climb to the ceiling. A reading table and desk sit under candlelight; an open spellbook rests on a tiered stone pedestal. A faded tapestry and a catalog plaque hang on the walls.",
-        "gm": "Escape route option: the party can leave through the hidden east door to the secret passage (DC 15 Perception) or the Great Hall. The spellbook holds three first-level spells. Lifting it from the pedestal triggers a poison needle (DC 15 Perception to spot, DC 15 Thieves' Tools to disable, 2d6 poison, DC 15 Constitution save). South door leads to the Vault. East exit to the Great Hall (1100,800)-(1100,900) is untrapped. A hidden east door opens to the secret Guard Hall passage (DC 15 Perception). Catalog plaque marks the restricted shelf.",
+        "gm": "Escape route option: the party can leave through the hidden east door to the secret passage (DC 15 Perception) or the Great Hall. The open spellbook on this pedestal is an ordinary book of three first-level spells, not the Sentient Spellbook from the Magic Room. Lifting it from the pedestal triggers a poison needle (DC 15 Perception to spot, DC 15 Thieves' Tools to disable, 2d6 poison, DC 15 Constitution save). South door leads to the Vault. East exit to the Great Hall (1100,800)-(1100,900) is untrapped. A hidden east door opens to the secret Guard Hall passage (DC 15 Perception). Catalog plaque marks the restricted shelf.",
         "x": 40, "y": 880, "w": 520, "h": 110
     },
     {
@@ -315,7 +315,7 @@ ROOM_NOTES = [
         "key": "guard-hall",
         "title": "Guard Hall",
         "read": "A notched banner hangs over racks of spears and round shields. A table holds mugs and scattered cards; an iron-banded chest rests by the bench. A blue tapestry and duty roster hang near the shield rack.",
-        "gm": "Escape route: the party passes through from the secret passage (hidden east door, DC 15 Perception) to the east corridor and the Great Hall. Off-duty guards: a Watch Sergeant and 2 Guards (see docs/encounters.md) are resting here. They wake and fight if the Vault alarm sounds, the Armory suit activates, or the party fails a group Stealth check against their passive Perception (12). The chest holds 20 gp and a duty roster. South door leads to the Armory. A hidden west door opens to the secret Library passage (DC 15 Perception). Roster lists the watches.",
+        "gm": "Escape route: the party passes through with the spellbook from the secret passage (hidden east door, DC 15 Perception) to the east corridor and the Great Hall. Off-duty guards: a Watch Sergeant and 2 Guards (see docs/encounters.md) are resting here. They wake and fight if the Vault alarm sounds, the Armory suit activates, or the party fails a group Stealth check against their passive Perception (12); a spellbook that hinders the party may wake them too. The chest holds 20 gp and a duty roster. South door leads to the Armory. A hidden west door opens to the secret Library passage (DC 15 Perception). Roster lists the watches.",
         "x": 1830, "y": 860, "w": 420, "h": 120
     },
     {
@@ -329,7 +329,7 @@ ROOM_NOTES = [
         "key": "crypt",
         "title": "Crypt",
         "read": "Stone coffins lie in cold alcoves. Bone piles and skull niches line the walls, and pale flames gutter in the dark. A funerary relief marks the north wall.",
-        "gm": "Escape route: reached from the Antichamber through the east door (2100,100)-(2100,200), and from the secret Library–Guard Hall passage through the door at (1600,500)-(1700,500). Three coffins hold former lords; the central lid is loose and hides a stamped signet ring. Funerary relief points to that coffin. Lifting the signet ring wakes the Crypt Revenant from the central coffin (see docs/encounters.md); it fights until destroyed, or retreats into its coffin if the ring is put back. Passing through without touching the coffins is safe.",
+        "gm": "Escape route: with the spellbook, the party enters from the Antichamber through the east door (2100,100)-(2100,200), and leaves by the secret Library–Guard Hall passage through the door at (1600,500)-(1700,500). Three coffins hold former lords; the central lid is loose and hides a stamped signet ring. Funerary relief points to that coffin. Lifting the signet ring wakes the Crypt Revenant from the central coffin (see docs/encounters.md); it fights until destroyed, or retreats into its coffin if the ring is put back. Passing through without touching the coffins is safe.",
         "x": 980, "y": 230, "w": 420, "h": 130
     }
 ]
@@ -338,15 +338,15 @@ NEW_ROOM_NOTES = [
     {
         "key": "magic-room",
         "title": "Magic Room",
-        "read": "You wake on cold flagstones inside a great ring of violet sigils. Your name is still yours, but nothing else: not how you came here, not whose castle this is, not the way out. Faint light pulses from the ring. At the centre, an open spellbook hovers above a stone lectern, its pages turning though no air moves, and it is watching you.",
-        "gm": "PARTY START. The adventurers begin here with no memory of the castle, after waking the spellbook. Their names and skills remain; the castle layout, their arrival and how they got here are gone. The spellbook is a Sentient Spellbook (see docs/encounters.md) and starts awake: it hovers over the lectern and fights until destroyed. It is bound to this room and cannot follow them out. Dead end: the only exit is the west door to the Antichamber, then the crypt passage, the Crypt, the secret corridor, Guard Hall or Library, the Great Hall and the Entrance Hall.",
+        "read": "You wake on cold flagstones inside a great ring of violet sigils. Your name is still yours, but nothing else: not how you came here, not whose castle this is, not the way out. Faint light pulses from the ring. At the centre, an open spellbook hovers above a stone lectern, its pages turning though no air moves, and it is watching you. One certainty survives the fog in your mind: this book is why you came, and it must be carried out of this place safely.",
+        "gm": "PARTY START. The adventurers begin here with no memory of the castle, after waking the spellbook. Their names and skills remain; the castle layout, their arrival and how they got here are gone. The spellbook is why they came to Castle Mournwatch: their mission is to get it out of the castle safely, through the Entrance Hall south doors and on into the Mournwatch Wood (Part 2). It is a Sentient Spellbook (see docs/encounters.md), awake and watching from the start. It is not a fight to the death unless the party makes it one — destroying it fails the mission. Play it as a willful, ancient intelligence that helps or hinders as it sees fit: it may cast spells, share what it knows, keep quiet or distract enemies, or refuse to move, cry out, make noise and turn its magic on the party. It can leave the room with them: it floats along if willing, or can be carried if not. Dead end: the only exit is the west door to the Antichamber, then the crypt passage, the Crypt, the secret corridor, Guard Hall or Library, the Great Hall and the Entrance Hall.",
         "x": 3420, "y": 110, "w": 340, "h": 120
     },
     {
         "key": "antichamber",
         "title": "Antichamber",
         "read": "A narrow chamber of bare stone with no decoration beyond four wizard statues, one in each corner. Each holds a staff and wears a pointed hat, and each faces the centre of the room.",
-        "gm": "Escape route from the Magic Room. The party leaves east to west, through the room's west door and the crypt passage to the Crypt. Each statue's staff is a trigger: touching one animates a Statue Sentinel (see docs/encounters.md), and only one moves at a time. Walking past without touching a staff is safe.",
+        "gm": "Escape route from the Magic Room with the spellbook. The party leaves east to west, through the room's west door and the crypt passage to the Crypt. Each statue's staff is a trigger: touching one animates a Statue Sentinel (see docs/encounters.md), and only one moves at a time. Walking past without touching a staff is safe. The spellbook may help here or make things worse, as it sees fit.",
         "x": 2530, "y": 90, "w": 300, "h": 120
     }
 ]
@@ -1417,10 +1417,10 @@ scene = {
     "flags": {
         SCOPE: {
             "version": 16,
-            "description": "Escape from the castle. The party starts in the Magic Room with no memory of the castle and must leave through the Entrance Hall's south doors. Route: Magic Room → Antichamber → crypt passage → Crypt → secret corridor → Guard Hall or Library → Great Hall → Entrance Hall. 5 rooms plus entrance hall and crypt, linked by corridors. Library and Vault adjacent; Guard Hall and Armory adjacent. Entrance Hall leads to Great Hall. Vault exit door to Great Hall trapped. Vault has rune-seal puzzle (optional). Hidden secret corridor links Library to Guard Hall and opens into a crypt. Crypt east door leads in series to an Antichamber (four wizard statues, 900x300) and a Magic Room (spellbook lectern, floor sigils, 1200x300, party start). Rooms are 50% larger than v10; corridors are 1 square (100 px) wide and sit on grid lines. Wall decorations added and described in the GM room notes.",
+            "description": "Escape from the castle with the Sentient Spellbook. The spellbook is why the party came to Castle Mournwatch: they start in the Magic Room with no memory of the castle, and must get the spellbook out safely through the Entrance Hall's south doors. The spellbook is awake from the start and helps or hinders as it sees fit; destroying it fails the mission. Route: Magic Room → Antichamber → crypt passage → Crypt → secret corridor → Guard Hall or Library → Great Hall → Entrance Hall. 5 rooms plus entrance hall and crypt, linked by corridors. Library and Vault adjacent; Guard Hall and Armory adjacent. Entrance Hall leads to Great Hall. Vault exit door to Great Hall trapped. Vault has rune-seal puzzle (optional). Hidden secret corridor links Library to Guard Hall and opens into a crypt. Crypt east door leads in series to an Antichamber (four wizard statues, 900x300) and a Magic Room (spellbook lectern, floor sigils, 1200x300, party start). Rooms are 50% larger than v10; corridors are 1 square (100 px) wide and sit on grid lines. Wall decorations added and described in the GM room notes.",
             "escape": {
-                "start": "Magic Room (1200x400 at (3400,0)-(4600,400)); party awake with no memory of the castle. The spellbook is awake at the start and fights until destroyed; it cannot leave the room.",
-                "goal": "Entrance Hall south doors (1600,2400)-(1700,2400), leading out to the Mournwatch Wood (Part 2).",
+                "start": "Magic Room (1200x400 at (3400,0)-(4600,400)); party awake with no memory of the castle. The spellbook is awake at the start and is why the party came; it must be gotten out safely. It helps or hinders as it sees fit and can leave the room with them (floating if willing, carried if not).",
+                "goal": "Get the Sentient Spellbook out safely through the Entrance Hall south doors (1600,2400)-(1700,2400), leading out to the Mournwatch Wood (Part 2).",
                 "route": [
                     "Magic Room west door (3400,100)-(3400,200)",
                     "Antichamber west door (2500,100)-(2500,200)",
@@ -1431,7 +1431,14 @@ scene = {
                     "Great Hall south corridor (1600,1600)-(1700,1600) to the Entrance Hall, through the trapped north door (1600,1900)-(1700,1900)",
                     "Entrance Hall south doors (1600,2400)-(1700,2400)"
                 ],
-                "notes": "Players learn the castle layout by exploring. The Vault and Armory are optional; the Crypt Revenant and Antichamber statues only act if triggered."
+                "notes": "Players learn the castle layout by exploring. The Vault and Armory are optional; the Crypt Revenant and Antichamber statues only act if triggered. The Sentient Spellbook is the party's objective, not a fight to the death: it helps or hinders as it sees fit throughout the adventure, and destroying it fails the mission.",
+                "spellbook": {
+                    "id": "sentient-spellbook",
+                    "name": "Sentient Spellbook",
+                    "room": "Magic Room",
+                    "objective": "Get the Sentient Spellbook out of Castle Mournwatch safely, through the Entrance Hall south doors into the Mournwatch Wood.",
+                    "behavior": "Awake from the start and the reason the party came. It is a willful, ancient intelligence that helps or hinders as it sees fit throughout the adventure: casting spells for or against the party, sharing or withholding what it knows, keeping quiet or making noise. It can leave the Magic Room with the party (floating if willing, carried if not). Destroying it fails the mission."
+                }
             },
             "rooms": {
                 "1": "Library " + _rect_text("library"),
@@ -1541,7 +1548,7 @@ MAP_W = ROOMS_W + 2 * CENTRE_OFFSET[0]
 MAP_H = ROOMS_H + 2 * CENTRE_OFFSET[1]
 scene["width"], scene["height"] = MAP_W, MAP_H
 scene["initial"] = {"x": CENTRE_OFFSET[0] + 4000, "y": CENTRE_OFFSET[1] + 200, "scale": 0.3}
-scene["flags"][SCOPE]["version"] = 23
+scene["flags"][SCOPE]["version"] = 24
 
 out = Path(__file__).resolve().parent.parent / "scenes" / "castle-mournwatch.json"
 out.parent.mkdir(parents=True, exist_ok=True)
