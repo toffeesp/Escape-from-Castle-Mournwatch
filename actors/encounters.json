@@ -499,6 +499,7 @@
     "key": "sentient-spellbook",
     "name": "Sentient Spellbook",
     "type": "npc",
+    "playerVisible": true,
     "img": "icons/svg/book.svg",
     "system": {
       "abilities": { "str": { "value": 6 }, "dex": { "value": 14 }, "con": { "value": 14 }, "int": { "value": 17 }, "wis": { "value": 12 }, "cha": { "value": 8 } },

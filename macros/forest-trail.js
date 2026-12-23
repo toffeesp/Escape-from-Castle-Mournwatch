@@ -219,10 +219,10 @@
     }
 
     try {
-      if (typeof scene.view === "function") {
-        await scene.view();
-      } else if (typeof scene.activate === "function") {
+      if (typeof scene.activate === "function") {
         await scene.activate();
+      } else if (typeof scene.view === "function") {
+        await scene.view();
       } else {
         ui.notifications.warn("This Foundry version does not expose a scene view method.");
         return false;

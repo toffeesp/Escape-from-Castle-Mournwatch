@@ -207,6 +207,10 @@ function findActor(def) {
   return game.actors?.find?.((a) => a.name === def.name && a.type === def.type) ?? null;
 }
 
+function ownershipFor(def) {
+  return def.playerVisible ? levels().LIMITED : levels().NONE;
+}
+
 async function importActors(replace, errors) {
   const defs = await fetchAsset(ACTOR_FILE, "json");
   const folder = await folderFor("Actor");
@@ -220,7 +224,7 @@ async function importActors(replace, errors) {
           results[def.key] = "kept";
           continue;
         }
-        await existing.update({ img: def.img, system: def.system });
+        await existing.update({ img: def.img, system: def.system, ownership: { default: ownershipFor(def) } });
         await existing.deleteEmbeddedDocuments("Item", existing.items.map((i) => i.id));
         if (def.items?.length) await existing.createEmbeddedDocuments("Item", def.items);
         results[def.key] = "replaced";
@@ -233,7 +237,7 @@ async function importActors(replace, errors) {
         system: def.system,
         items: def.items ?? [],
         folder: folder?.id ?? null,
-        ownership: { default: levels().NONE }
+        ownership: { default: ownershipFor(def) }
       });
       results[def.key] = "created";
     } catch (err) {

@@ -110,7 +110,8 @@
       sequence: raw.sequence.filter((id) => valid.has(id)).slice(-CFG.lanterns.length),
       attempts: Number(raw.attempts) || 0,
       solved: Boolean(raw.solved),
-      lastResult: raw.lastResult === "success" || raw.lastResult === "fail" ? raw.lastResult : null
+      lastResult: raw.lastResult === "success" || raw.lastResult === "fail" ? raw.lastResult : null,
+      doorOpen: typeof raw.doorOpen === "boolean" ? raw.doorOpen : undefined
     };
   }
 
@@ -204,6 +205,24 @@
     return walls.find((w) => mapFlag(w, "puzzle") === CFG.puzzleId) ?? null;
   }
 
+  function anyPuzzleWall() {
+    for (const scene of game.scenes ?? []) {
+      const walls = scene.walls?.contents ?? Array.from(scene.walls ?? []);
+      const wall = walls.find((w) => mapFlag(w, "puzzle") === CFG.puzzleId);
+      if (wall) return wall;
+    }
+    return null;
+  }
+
+  async function gateSettled(open) {
+    for (let i = 0; i < 12; i++) {
+      const wall = anyPuzzleWall();
+      if (wall && wall.ds === (open ? 1 : 2)) return true;
+      await new Promise((resolve) => setTimeout(resolve, 250));
+    }
+    return false;
+  }
+
   async function setGate(open) {
     // The module relays the wall update through a GM client (players lack
     // permission to update Wall documents). Fall back to a direct update when
@@ -211,15 +230,21 @@
     const relay = game.castleMournwatch?.setPuzzleDoor;
     const sceneId = canvas.scene?.id ?? null;
     if (typeof relay === "function" && sceneId) {
-      try {
-        const result = await relay({ sceneId, puzzleId: CFG.puzzleId, open });
-        if (result?.ok) return true;
-        console.warn("lantern-glade | the GM relay did not open the thorn gate:", result?.error ?? "unknown error");
-        return false;
-      } catch (err) {
-        console.warn("lantern-glade | could not change the thorn gate:", err);
-        return false;
+      for (let attempt = 1; attempt <= 2; attempt++) {
+        try {
+          const result = await relay({ sceneId, puzzleId: CFG.puzzleId, open });
+          if (!result?.ok) {
+            console.warn("lantern-glade | the GM relay did not open the thorn gate:", result?.error ?? "unknown error");
+          } else if (await gateSettled(open)) {
+            return true;
+          } else {
+            console.warn(`lantern-glade | the thorn gate did not change after the GM relay (attempt ${attempt})`);
+          }
+        } catch (err) {
+          console.warn("lantern-glade | could not change the thorn gate:", err);
+        }
       }
+      return false;
     }
 
     const wall = puzzleWall();
@@ -335,6 +360,9 @@
 
   function feedback() {
     const st = state();
+    if (st.solved && st.doorOpen === false) {
+      return { text: "The three lanterns blaze as one, but the thorn gate stays shut. Ask the GM to open it.", cls: "is-bad" };
+    }
     if (st.solved) {
       return { text: "The three lanterns blaze as one. The thorn gate parts, and the Warden's Favor is yours.", cls: "is-solved" };
     }
@@ -465,6 +493,7 @@
 
     if (ok) {
       const opened = await setGate(true);
+      await writeKeys({ doorOpen: opened });
       const title = opened ? `${esc(CFG.title)} answers` : `${esc(CFG.title)} is answered`;
       const prose = opened
         ? "The three lanterns blaze in order — Fox, Owl, Stag — and the thorn gate parts."
@@ -493,10 +522,20 @@
     ui.notifications.info("The Lantern Glade reset.");
   }
 
+  async function retryGateIfShut(root) {
+    current = readState(journal);
+    if (!current.solved || current.doorOpen !== false) return;
+    const opened = await setGate(true);
+    if (opened) await writeKeys({ doorOpen: true });
+    current = readState(journal);
+    refresh(root);
+  }
+
   function bind(root) {
     const container = find(root, ".wpn-lg");
     if (!container || container.dataset.bound === "1") return;
     container.dataset.bound = "1";
+    void retryGateIfShut(root);
 
     container.addEventListener("click", (event) => {
       const cmd = event.target?.closest?.("[data-cmd]")?.dataset.cmd;
