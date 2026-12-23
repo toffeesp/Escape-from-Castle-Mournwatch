@@ -1149,6 +1149,25 @@ def build_broken_bridge():
         b.wall(x1, 640, x2, 640)
         b.wall(x1, 960, x2, 960)
 
+    # Crossing lines at the river's midline. They do not block movement; the
+    # module cancels a move that crosses one and posts the check card.
+    for hid, x1, x2, hname, dc, skill, pass_text, fail_text in (
+        ("stepping-stones", 440, 640, "Stepping stones", 12, "acr",
+         "You cross the stones without slipping.",
+         "You slip into the river: 1d6 bludgeoning, prone in the water, DC 14 Athletics to climb out. The GM applies the fall; your move stays blocked."),
+        ("broken-span", 1100, 1300, "Broken span", 15, "ath",
+         "You clear the 12-ft gap and land on the far side.",
+         "You fall 20 ft into the river: 2d6 bludgeoning, prone in the water, swept 20 ft downstream. The GM applies the fall; your move stays blocked."),
+        ("fallen-log", 1900, 2020, "Fallen log", 14, "acr",
+         "You cross the log.",
+         "You slip off the log into the river: 1d6 bludgeoning, prone in the water. The GM applies the fall; your move stays blocked."),
+    ):
+        w = b.wall(x1, 800, x2, 800, flags={SCOPE: {
+            "hazard": hid, "hazardName": hname, "hazardDC": dc, "hazardSkill": skill,
+            "hazardPass": pass_text, "hazardFail": fail_text, "part": PART
+        }})
+        w.update({"light": 0, "sight": 0, "sound": 0, "move": 0})
+
     # Broken stone bridge (gap y=740..860 between x=1100..1300)
     for (y0, y1) in ((640, 740), (860, 960)):
         b.add(b.rect(1100, y0, 200, y1 - y0, "#5a554d", stroke=INK, sw=3))

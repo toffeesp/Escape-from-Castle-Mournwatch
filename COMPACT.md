@@ -5,9 +5,10 @@
 - Ruleset: D&D 2024 (5.5e), dnd5e system, party of 3-5 at level 3.
 
 ## Status (as of 23 Dec 2026)
-- Released: **2.2.15** (tag `2.2.15`, commit `75e25d3`). Publish run 51246691839 succeeded; release assets `escape-from-castle-mournwatch.zip` and `module.json` verified.
-- Previous: 2.2.14 (tag `2.2.14`, commit `528dbce`), Publish verified.
-- No unreleased module source changes. T1, T2, T3, T5, T7 shipped in 2.2.15.
+- Released: **2.2.16** (tag `2.2.16`, the commit that bumps `module-src/module.json` to 2.2.16). Adds E4/E8 hazard automation, untested in Foundry (see Task E4/E8).
+- Previous: 2.2.15 (tag `2.2.15`, commit `75e25d3`), Publish run 51246691839 succeeded; release assets verified.
+- 2.2.14 (tag `2.2.14`, commit `528dbce`), Publish verified.
+- T1, T2, T3, T5, T7 shipped in 2.2.15.
 - Clone test world: `mournwatch-test` copy on `http://localhost:30002` (headless server, data in `%TEMP%\opencode\foundry-clean`). GM password `clonegm`, Player2 `cloneplayer`. Live world `mournwatch-test` on port 30000 is untouched.
 - Full end-to-end run completed on the clone (castle, Library, Vault, five forest scenes, Lantern Glade, Warden's Gate, Forest Trail 5 of 5). Record: `%TEMP%\opencode\foundry-test\TEST-REPORT.md`.
 - Other status: `foundry-macros` 1.0.9 (commit `a7f366a`, tag `1.0.9`) fixed GM Apply on player damage cards.
@@ -24,26 +25,43 @@ Fixes T1, T2, T3, T5, T7 were released in 2.2.15. Release needs explicit user co
 - **T7 Forest Trail "Go to". Done.** Activates the scene (was `view()`, which moved only the GM). Verified: Player2 followed every scene change.
 
 ### Errors from the clone run (23 Dec 2026). Decisions recorded 23 Dec; deferred to a later release.
-- Decisions: ship 2.2.15 with E-items deferred; E1 players see default icons; E4/E8 traps and hazards stay GM-run; E7 castle read-aloud drawings stay hidden.
-- **E1 Missing portraits.** Player client: `Invalid Asset images/party/<slug>.png`. Portrait PNGs are not in the world; default icons used. Add the PNGs or clear the `img` paths.
-- **E2 Kaelith item identifier.** Player client logs a dnd5e schema error on item `UpWUKqSiaAaVe3nN` (identifier must be a-z, 0-9, dash). GM copy has no such item and no invalid identifiers. Check with a fresh player login after re-import; if it persists, find the item source.
-- **E3 Clone compendium DBs.** Server logs `Database failed to open` for `dnd5e.effects` and `dnd5e.monsterfeatures24`. The clone links the live `systems` folder, and the live server holds the LevelDB locks. Fix the test setup: copy the dnd5e system instead of linking it.
-- **E4 Traps not automated.** Vault exit door (1000,1500), Entrance north door (1700,2000), Library spellbook pedestal (460,750), and forest hazards (snare, river, broken span, webbing) are text notes only. Nothing triggers when the party opens or crosses them. Decide: automate, or keep as GM-run.
+- Decisions: ship 2.2.15 with E-items deferred; E1 players see default icons; E7 castle read-aloud drawings stay hidden. E4/E8 "stay GM-run" is superseded: automate them (see Task E4/E8).
+- **E1 Missing portraits. Fixed in clone 23 Dec.** Portrait PNGs copied from `dnd5e-party\portraits\tokens\` to `Data/images/party/`; all five return 200. Live Data still needs the same copy for real players.
+- **E2 Kaelith item identifier. Fixed 23 Dec.** Cause: species identifier `dragonborn-(gold)` in `dnd5e-party` kaelith-voss.json, party-bundle.json, and `make_party.py`. Now `dragonborn-gold`; re-imported clone has no invalid identifiers.
+- **E3 Clone compendium DBs. Fixed 23 Dec.** The clone `systems` junction was replaced by a real copy of dnd5e (LOCK file excluded). Compendium DBs open cleanly.
+- **E4 Traps not automated.** Vault exit door (1000,1500), Entrance north door (1700,2000), Library spellbook pedestal (460,750), and forest hazards (snare, river, broken span, webbing) are text notes only. Nothing triggers when the party opens or crosses them. Decided 23 Dec: automate. See Task E4/E8.
 - **E5 Perception not rolled.** Secret door (DC 15), trap detection (DC 15), and forest snare (DC 15) were stood in for by GM action. Decide how the party rolls.
-- **E6 Combat not run.** Placed encounter tokens (wolves, Mossback, spiders, Hollow Warden) were never fought.
+- **E6 Combat not run. Open.** Placed encounter tokens (wolves, Mossback, spiders, Hollow Warden) were never fought. 23 Dec: the clone world has only the Escape macros active; install `foundry-macros` into the clone first.
 - **E7 Castle read-aloud hidden.** The Magic Room and Entrance Hall read-aloud drawings are `hidden: true`, so Player2 cannot see them. Forest read-aloud does reach players through the Forest Trail. Confirm the intended design and fix the drawing visibility if needed.
-- **E8 Hazards not enforced by movement.** Forest river, broken span, and bridge gap are drawings only; path checks pass through them. Same as E4 for the forest.
+- **E8 Hazards not enforced by movement.** Forest river, broken span, and bridge gap are drawings only; path checks pass through them. Same as E4 for the forest. Open. See Task E4/E8.
 - **E9 Spellbook route stall.** A GM move from (3451,300) stalled because the Magic Room west wall is solid except the door at y 200-300. Route waypoints must go through the door span. Not a module bug; note for any scripted route.
-- **E10 PCs stack on one square.** Forest walks end all five PCs on the same exit cell. Not blocked by the engine, but visually poor. Consider spreading exit positions.
+- **E10 PCs stack on one square. Fixed in test walks 23 Dec.** Each PC is assigned its own reachable cell. Module exit positions are unchanged.
 - **E11 Token refusals (earlier).** GM updates to Bram and Kaelith were silently refused until the tokens were recreated; off-grid positions appeared during player `token.move`. Not reproduced in the full run. Recheck on a fresh clone and capture the server log if it recurs.
 - **E12 Puzzle first-solve door (earlier).** Same as T2; not reproduced in the full run.
+
+### Task: fix E4 and E8 (automate traps and hazards)
+Requested 23 Dec 2026. Implemented in 2.2.16 (source and build only). Not tested in Foundry: clone server (port 30002) was not running. Acceptance below is still open.
+- Built: castle trapped doors (`trapped` flag) fire from the active GM client in `updateWall` when `ds` becomes open. Card for the opener's character: Constitution save DC 15, 2d6 poison on failure (applied by the owner). Library pedestal: GM runs `game.castleMournwatch.pedestalTrap(actorOrName)`.
+- Built: Broken Bridge crossing lines at y=800 (`move: 0`, flag `hazard`): stepping stones (DC 12 Acrobatics, one check not four), broken span (DC 15 Athletics), fallen log (DC 14 Acrobatics). `preUpdateToken` cancels a PC move that crosses one and posts a card; a pass moves the token to the stored destination with `HAZARD_BYPASS`. A fail keeps the PC blocked; fall damage is GM-applied.
+- Card status lives in chat message flags. Each PC resolves each hazard once until `game.castleMournwatch.resetHazards()`. Castle cards are posted by the GM, so the roll button disables locally only.
+- Known gaps: forest fall damage not automated; the river has no separate line (bank walls already force the three crossings); the Library pedestal is GM-triggered; E5 and E6 still open.
+- Builder side effect: the new walls shift the uid counter, so drawing IDs in `scenes/forest-broken-bridge.json` changed. Content is the same and IDs are unique. Existing worlds need a Replace import to pick it up.
+- **Castle traps:** Vault exit door (1000,1500) and Entrance north door (1700,2000) are 2d6 poison, DC 15 Perception or Thieves' Tools. Library spellbook pedestal (460,750) is inside the Library. Built by `poison_trap()` in `tools/build_castle_scene.py`.
+- **Forest hazards:** snare (Hunter's Gate, DC 15 Perception, 1d6 piercing and grappled), river current and fallen log / stepping stones (Broken Bridge), broken span (12 ft, DC 15 Athletics leap), webbing bands (Tangled Hollow, DC 15 / DC 16 checks). Built in `tools/build_forest_scenes.py`.
+- **Approach to decide before coding:**
+  - Trigger: when a door's `ds` changes to open, or a token crosses the hazard line (GM-side hook on `updateWall` / `updateToken`, which players cannot do directly, so route through a GM client via `game.socket` like the puzzle relay).
+  - Outcome: a chat card with the DC and a save/check button for the affected PC; damage or condition applied by the owning player or via the GM Apply pattern in `foundry-macros`.
+  - Movement: broken span and river need an enforced crossing (movement-blocking walls with a jump check, or a check on crossing). Keep the intended route passable.
+  - Re-trigger rule: each trap fires once per PC per visit, unless reset by the GM.
+- **Constraints:** edit the builders, never `scenes/*.json`. Preserve trap coordinates, wall and door flags, puzzle and forestTrail data, and unique IDs. Run `tools/build-module.mjs` after changes and re-run the ID uniqueness check.
+- **Acceptance (clone test):** a player opens the Vault exit door, the Entrance north door, and crosses the forest river; each triggers exactly one card with the right DC and result; the broken span blocks without a check; the Forest Trail still completes.
 
 ### Housekeeping
 - **H1 Done.** Released as 2.2.15 (commit `75e25d3`, tag `2.2.15`).
 - **H2 Done.** Mock tests re-run; all pass. `test_fixes.cjs` failed because the harness did not simulate `game.scenes` iteration or register the canvas scene. Harness fixed, module code unchanged.
 - **H3 Open.** Party source still outside the repo in temp `dnd5e-party-backup-bios`. Portrait PNGs are not on disk.
 - **H4 Done.** 2.2.14 and 2.2.15 Publish runs succeeded; release assets verified.
-- **H5 Open.** On 23 Dec, headless Chrome (port 9222) and the clone server (port 30002) were still running, along with live world port 30000. Stop the clone and Chrome processes when testing is finished. Do not stop port 30000 without asking.
+- **H5 Open.** On 23 Dec, headless Chrome (port 9222) and the clone server (port 30002) were still running, along with live world port 30000. Clone and GM Chrome (9223) stopped after the 23 Dec run. Stop the clone and Chrome processes when testing is finished. Do not stop port 30000 without asking.
 
 ## Decisions & Constraints
 - Scene JSONs are generated. Edit `tools/build_castle_scene.py` or `tools/build_forest_scenes.py`, never `scenes/*.json`. Build order: `python tools/build_castle_scene.py`, `python tools/build_forest_scenes.py`, `node tools/build-module.mjs` (set `MODULE_REPO=toffeesp/Escape-from-Castle-Mournwatch`).
@@ -60,7 +78,7 @@ Fixes T1, T2, T3, T5, T7 were released in 2.2.15. Release needs explicit user co
 - `tools/build-module.mjs`: copies scene and macro files, validates JSON.
 - `macros/vault-seals.js`, `macros/lantern-glade.js` (puzzles), `macros/forest-trail.js` (tracker and GM tools).
 - `module-src/scripts/main.js`: registries, import dialog, console API, GM door relay (`updatePuzzleDoor`, `DOOR_TIMEOUT_MS` 6000).
-- `module-src/module.json`: `"socket": true`, compatibility minimum and verified `14`, version `2.2.15`.
+- `module-src/module.json`: `"socket": true`, compatibility minimum and verified `14`, version `2.2.16`.
 - `actors/encounters.json`: 12 NPCs and creatures with items. `docs/encounters.md`: budgets and stat blocks.
 - `.github/workflows/publish.yml`: runs both Python builders, then the module builder.
 

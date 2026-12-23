@@ -473,6 +473,198 @@ async function setPuzzleDoor({ sceneId, puzzleId, open }) {
   return requestDoor({ sceneId, puzzleId, open: state });
 }
 
+/* ------------------------------- hazards --------------------------------- */
+
+// Castle traps fire from the active GM client when a trapped door opens. Forest
+// crossings are trigger lines (walls that do not block movement). A move that
+// crosses one is cancelled on the mover's client and a check card is posted.
+// The card owner rolls it and the result is kept in the card's flags, so each
+// PC resolves each hazard once until a GM calls resetHazards().
+
+const HAZARD_FLAG = "hazard";
+const HAZARD_BYPASS = `${MODULE_ID}.hazardCleared`;
+const SKILL_NAMES = { acr: "Acrobatics", ath: "Athletics", prc: "Perception" };
+const POISON_NEEDLE = {
+  ability: "con", dc: 15, damage: "2d6",
+  detail: "DC 15 Constitution save; on a failure take 2d6 poison damage.",
+  pass: "The needle catches on your sleeve. No poison.",
+  fail: "The needle strikes. Take 2d6 poison damage."
+};
+
+function center(tokenDoc, x, y) {
+  const size = tokenDoc.parent?.grid?.size ?? 100;
+  return { x: x + (tokenDoc.width ?? 1) * size / 2, y: y + (tokenDoc.height ?? 1) * size / 2 };
+}
+
+function segmentsCross(a, b, c, d) {
+  const ccw = (p, q, r) => (r.y - p.y) * (q.x - p.x) > (q.y - p.y) * (r.x - p.x);
+  return ccw(a, c, d) !== ccw(b, c, d) && ccw(a, b, c) !== ccw(a, b, d);
+}
+
+function wallsOf(scene) {
+  return scene?.walls?.contents ?? Array.from(scene?.walls ?? []);
+}
+
+function hazardCardMessage(key, actorId) {
+  return (game.messages?.contents ?? []).find((m) => {
+    const h = m.getFlag(MODULE_ID, HAZARD_FLAG);
+    return h?.key === key && h?.actorId === actorId;
+  }) ?? null;
+}
+
+function hazardCardHTML(data) {
+  return `
+    <div class="emc-hazard">
+      <h3>${escapeText(data.title)}</h3>
+      <p>${escapeText(data.text)}</p>
+      <p><strong>Check:</strong> ${escapeText(data.check.label)}</p>
+      <button type="button" data-emc-hazard="roll">Roll ${escapeText(data.check.label)}</button>
+    </div>`;
+}
+
+function postHazardCard(actor, data) {
+  return ChatMessage.create({
+    content: hazardCardHTML(data),
+    speaker: ChatMessage.getSpeaker({ actor }),
+    flags: { [MODULE_ID]: { [HAZARD_FLAG]: { ...data, actorId: actor.id, status: "open" } } }
+  });
+}
+
+function fireCastleTrap(key, actor, detail) {
+  if (!actor || hazardCardMessage(key, actor.id)) return null;
+  const { ability, dc, damage, pass, fail } = POISON_NEEDLE;
+  return postHazardCard(actor, {
+    key,
+    title: "Poison needle trap",
+    text: detail ?? POISON_NEEDLE.detail,
+    check: { type: "save", id: ability, dc, label: `Constitution save DC ${dc}` },
+    pass,
+    fail,
+    damage
+  });
+}
+
+async function resolveHazard(message) {
+  const data = message.getFlag(MODULE_ID, HAZARD_FLAG);
+  if (data?.status !== "open") return false;
+  const actor = game.actors.get(data.actorId);
+  if (!actor?.isOwner) {
+    ui.notifications.warn("Only the character's owner can roll this check.");
+    return false;
+  }
+  const rolled = data.check.type === "save"
+    ? await actor.rollAbilitySave(data.check.id)
+    : await actor.rollSkill(data.check.id);
+  const roll = Array.isArray(rolled) ? rolled[0] : rolled;
+  if (!roll) return false;
+
+  const passed = roll.total >= data.check.dc;
+  const speaker = ChatMessage.getSpeaker({ actor });
+  const status = passed ? "passed" : "failed";
+  await message.update({ [`flags.${MODULE_ID}.${HAZARD_FLAG}.status`]: status }).catch(() => null);
+
+  if (!passed && data.damage) {
+    const dmg = await new Roll(data.damage).evaluate();
+    const hp = actor.system.attributes.hp.value;
+    await actor.update({ "system.attributes.hp.value": Math.max(0, hp - dmg.total) });
+    await dmg.toMessage({ speaker, flavor: `${data.title}: poison damage` });
+  }
+  if (passed && data.dest && data.tokenUuid) {
+    const tokenDoc = await fromUuid(data.tokenUuid);
+    await tokenDoc?.update({ x: data.dest.x, y: data.dest.y }, { [HAZARD_BYPASS]: true });
+  }
+  await ChatMessage.create({
+    content: `<p>${escapeText(passed ? data.pass : data.fail)}</p>`,
+    speaker
+  });
+  return true;
+}
+
+function onHazardCardRender(message, html) {
+  const root = html instanceof HTMLElement ? html : html?.[0];
+  root?.querySelectorAll?.("[data-emc-hazard='roll']").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      btn.disabled = true;
+      const rolled = await resolveHazard(message).catch((err) => {
+        console.error(`${MODULE_ID} | hazard roll failed:`, err);
+        return false;
+      });
+      if (!rolled) btn.disabled = false;
+    });
+  });
+}
+
+async function resetHazards() {
+  if (!game.user?.isGM) {
+    ui.notifications.warn("Only a GM can reset hazards.");
+    return { removed: 0 };
+  }
+  const ids = (game.messages?.contents ?? [])
+    .filter((m) => m.getFlag(MODULE_ID, HAZARD_FLAG))
+    .map((m) => m.id);
+  if (ids.length) await ChatMessage.deleteDocuments(ids);
+  return { removed: ids.length };
+}
+
+function pedestalTrap(actorOrName) {
+  if (!game.user?.isGM) return null;
+  const actor = typeof actorOrName === "string" ? game.actors.getName(actorOrName) : actorOrName;
+  return fireCastleTrap("library-pedestal", actor, "Lifting the spellbook from the pedestal triggers the trap.");
+}
+
+Hooks.on("updateWall", (wall, change, options, userId) => {
+  if (change?.ds !== 1 || game.users.activeGM?.id !== game.user.id) return;
+  if (!wall.getFlag(MODULE_ID, "trapped")) return;
+  const opener = game.users.get(userId);
+  if (!opener || opener.isGM) return;
+  fireCastleTrap(wall.id, opener.character, wall.getFlag(MODULE_ID, "trapDetail"));
+});
+
+Hooks.on("preUpdateToken", (tokenDoc, change, options, userId) => {
+  if (userId !== game.user.id || options?.[HAZARD_BYPASS]) return;
+  if (!("x" in change || "y" in change)) return;
+  const actor = tokenDoc.actor;
+  if (actor?.type !== "character" || !actor.isOwner) return;
+
+  const from = center(tokenDoc, tokenDoc.x, tokenDoc.y);
+  const to = center(tokenDoc, change.x ?? tokenDoc.x, change.y ?? tokenDoc.y);
+  const wall = wallsOf(tokenDoc.parent).find((w) => {
+    if (!w.getFlag(MODULE_ID, HAZARD_FLAG)) return false;
+    const [x1, y1, x2, y2] = w.c;
+    return segmentsCross(from, to, { x: x1, y: y1 }, { x: x2, y: y2 });
+  });
+  if (!wall) return;
+
+  const existing = hazardCardMessage(wall.id, actor.id)?.getFlag(MODULE_ID, HAZARD_FLAG);
+  if (existing?.status === "passed") return;
+  if (existing) {
+    ui.notifications.warn(existing.status === "failed"
+      ? "This crossing has already failed. A GM can reset hazards to try again."
+      : "Resolve the open check card first.");
+    return false;
+  }
+
+  const flags = wall.flags[MODULE_ID];
+  void postHazardCard(actor, {
+    key: wall.id,
+    title: flags.hazardName,
+    text: `Crossing: ${flags.hazardName}.`,
+    check: {
+      type: "skill",
+      id: flags.hazardSkill,
+      dc: flags.hazardDC,
+      label: `${SKILL_NAMES[flags.hazardSkill] ?? flags.hazardSkill} DC ${flags.hazardDC}`
+    },
+    pass: flags.hazardPass,
+    fail: flags.hazardFail,
+    dest: { x: change.x ?? tokenDoc.x, y: change.y ?? tokenDoc.y },
+    tokenUuid: tokenDoc.uuid
+  });
+  return false;
+});
+
+Hooks.on("renderChatMessageHTML", onHazardCardRender);
+
 Hooks.once("init", () => {
   game.settings.register(MODULE_ID, IMPORTED_KEY, {
     name: "Imported version",
@@ -492,7 +684,9 @@ Hooks.once("ready", () => {
   game.castleMournwatch = {
     open: () => runImport(null),
     import: (choice) => runImport(choice ?? { scene: true, macro: true, actors: true, replace: false }),
-    setPuzzleDoor
+    setPuzzleDoor,
+    pedestalTrap,
+    resetHazards
   };
 
   if (!game.user.isGM) return;
