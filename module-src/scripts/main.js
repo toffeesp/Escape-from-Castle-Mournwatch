@@ -382,14 +382,28 @@ function findScene(sceneId) {
   return game.scenes?.get?.(sceneId) ?? game.scenes?.find?.((s) => s.id === sceneId) ?? null;
 }
 
-async function updatePuzzleDoor({ sceneId, puzzleId, open }) {
-  const scene = findScene(sceneId);
-  if (!scene) throw new Error(`Scene ${sceneId} was not found.`);
+function findPuzzleWall(scene, puzzleId) {
   const walls = scene.walls?.contents ?? Array.from(scene.walls ?? []);
-  const wall = walls.find((w) =>
+  return walls.find((w) =>
     foundry.utils.getProperty(w ?? {}, `flags.${MODULE_ID}.puzzle`) === puzzleId
-  );
-  if (!wall) throw new Error(`The "${puzzleId}" door is not in scene "${scene.name}".`);
+  ) ?? null;
+}
+
+async function updatePuzzleDoor({ sceneId, puzzleId, open }) {
+  let scene = findScene(sceneId);
+  let wall = scene ? findPuzzleWall(scene, puzzleId) : null;
+  if (!wall) {
+    for (const candidate of game.scenes ?? []) {
+      const found = findPuzzleWall(candidate, puzzleId);
+      if (found) {
+        scene = candidate;
+        wall = found;
+        break;
+      }
+    }
+  }
+  if (!scene) throw new Error(`Scene ${sceneId} was not found.`);
+  if (!wall) throw new Error(`The "${puzzleId}" door is not in any scene.`);
   await wall.update({
     door: 1,
     ds: open ? 1 : 2,

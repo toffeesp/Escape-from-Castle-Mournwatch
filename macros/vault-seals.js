@@ -55,7 +55,7 @@
     // FNV-1a of "vaultseals:sunmoonstar". Build with game.__vaultSealsBuild.
     answerHash: "0x63be7036",
 
-    clue: "Dawn - Dusk - Guide",
+    clue: "Dawn (Sun) - Dusk (Moon) - Guide (Star)",
     whisperGM: true,
     postToChat: true,
 

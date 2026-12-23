@@ -23591,7 +23591,7 @@
       "strokeColor": "#c9a24a",
       "strokeAlpha": 1.0,
       "texture": null,
-      "text": "Seals of Three Lights\nDawn - Dusk - Guide",
+      "text": "Seals of Three Lights\nDawn (Sun) - Dusk (Moon) - Guide (Star)",
       "fontFamily": "Modesto Condensed",
       "fontSize": 33,
       "textColor": "#ecd9a0",
@@ -68991,7 +68991,7 @@
         "escape-from-castle-mournwatch": {
           "locked": true,
           "puzzle": "seals-of-three-lights",
-          "puzzleDetail": "Set the three rune seals in the order Dawn, Dusk, Guide to unlock this door."
+          "puzzleDetail": "Set the three rune seals in the order Dawn (Sun), Dusk (Moon), Guide (Star) to unlock this door."
         }
       }
     },
@@ -69398,7 +69398,7 @@
   },
   "flags": {
     "escape-from-castle-mournwatch": {
-      "version": 24,
+      "version": 25,
       "description": "Escape from the castle with the Sentient Spellbook. The spellbook is why the party came to Castle Mournwatch: they start in the Magic Room with no memory of the castle, and must get the spellbook out safely through the Entrance Hall's south doors. The spellbook is awake from the start and helps or hinders as it sees fit; destroying it fails the mission. Route: Magic Room → Antichamber → crypt passage → Crypt → secret corridor → Guard Hall or Library → Great Hall → Entrance Hall. 5 rooms plus entrance hall and crypt, linked by corridors. Library and Vault adjacent; Guard Hall and Armory adjacent. Entrance Hall leads to Great Hall. Vault exit door to Great Hall trapped. Vault has rune-seal puzzle (optional). Hidden secret corridor links Library to Guard Hall and opens into a crypt. Crypt east door leads in series to an Antichamber (four wizard statues, 900x300) and a Magic Room (spellbook lectern, floor sigils, 1200x300, party start). Rooms are 50% larger than v10; corridors are 1 square (100 px) wide and sit on grid lines. Wall decorations added and described in the GM room notes.",
       "escape": {
         "start": "Magic Room (1200x400 at (3500,100)-(4700,500)); party awake with no memory of the castle. The spellbook is awake at the start and is why the party came; it must be gotten out safely. It helps or hinders as it sees fit and can leave the room with them (floating if willing, carried if not).",
@@ -69611,7 +69611,7 @@
         "id": "seals-of-three-lights",
         "name": "Seals of the Three Lights",
         "room": "Vault",
-        "clue": "Dawn - Dusk - Guide",
+        "clue": "Dawn (Sun) - Dusk (Moon) - Guide (Star)",
         "solutionHash": "0x63be7036",
         "seals": [
           {

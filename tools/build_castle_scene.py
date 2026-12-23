@@ -278,7 +278,7 @@ VAULT_DOOR_FLAGS = {
     SCOPE: {
         "locked": True,
         "puzzle": PUZZLE_ID,
-        "puzzleDetail": "Set the three rune seals in the order Dawn, Dusk, Guide to unlock this door.",
+        "puzzleDetail": "Set the three rune seals in the order Dawn (Sun), Dusk (Moon), Guide (Star) to unlock this door.",
     }
 }
 
@@ -1133,7 +1133,7 @@ rune_seal(70, 1080, "☀", "sun", "#ffd76a", 1)
 rune_seal(300, 1080, "☾", "moon", "#c8d2e0", 2)
 rune_seal(530, 1080, "✦", "star", "#9ad7ff", 3)
 
-clue = plaque("Seals of Three Lights\nDawn - Dusk - Guide", 40, 1160, 340, 60)
+clue = plaque("Seals of Three Lights\nDawn (Sun) - Dusk (Moon) - Guide (Star)", 40, 1160, 340, 60)
 clue["flags"][SCOPE] = {"puzzle": PUZZLE_ID, "clue": True}
 drawings.append(clue)
 drawings.append(label("The inner door wakes only to the ordered lights.",
@@ -1489,7 +1489,7 @@ scene = {
                 "id": PUZZLE_ID,
                 "name": "Seals of the Three Lights",
                 "room": "Vault",
-                "clue": "Dawn - Dusk - Guide",
+                "clue": "Dawn (Sun) - Dusk (Moon) - Guide (Star)",
                 "solutionHash": "0x63be7036",
                 "seals": [
                     {"rune": "sun", "glyph": "☀", "x": MAP(70, 1080)[0], "y": MAP(70, 1080)[1], "order": 1},
@@ -1548,7 +1548,7 @@ MAP_W = ROOMS_W + 2 * CENTRE_OFFSET[0]
 MAP_H = ROOMS_H + 2 * CENTRE_OFFSET[1]
 scene["width"], scene["height"] = MAP_W, MAP_H
 scene["initial"] = {"x": CENTRE_OFFSET[0] + 4000, "y": CENTRE_OFFSET[1] + 200, "scale": 0.3}
-scene["flags"][SCOPE]["version"] = 24
+scene["flags"][SCOPE]["version"] = 25
 
 out = Path(__file__).resolve().parent.parent / "scenes" / "castle-mournwatch.json"
 out.parent.mkdir(parents=True, exist_ok=True)
