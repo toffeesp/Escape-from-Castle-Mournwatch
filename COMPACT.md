@@ -5,7 +5,8 @@
 - Ruleset: D&D 2024 (5.5e), dnd5e system, party of 3-5 at level 3.
 
 ## Status (as of 25 Dec 2026)
-- Released: **2.3.0** (tag `2.3.0`, commit `bab1cd7`; Publish workflow created the release, assets `module.json` and `escape-from-castle-mournwatch.zip` verified with 7 scenes, 4 macros, 16 actors and Part 3 content). Part 3 — Greymark Under Siege: five buildings, 12 villagers to rescue, Necrotic Shard objective, Greymark Rescue tracker, four new actors.
+- Pending release: **2.3.1** (tag `2.3.1`; visual overhaul of Part 3 Greymark Under Siege: millrace stream and footbridge, continuous roads and dressed-cobble square, cutaway building floors/eaves/windows/chimneys, interior partitions and furnished interiors, churchyard/gardens/fences, crash skid-ruts and siege props, two added ambient lights; 76 walls, 8 doors, 4068 drawings, 18 lights; all walls, doors, flags, notes and macro contracts preserved). Re-import the Greymark scene with Replace in existing worlds.
+- Previous release: **2.3.0** (tag `2.3.0`, commit `bab1cd7`; Publish workflow created the release, assets `module.json` and `escape-from-castle-mournwatch.zip` verified with 7 scenes, 4 macros, 16 actors and Part 3 content). Part 3 — Greymark Under Siege: five buildings, 12 villagers to rescue, Necrotic Shard objective, Greymark Rescue tracker, four new actors.
 - Previous release: **2.2.17** (tag `2.2.17`, commit `2e5b489`, Publish run 51453431926 succeeded; release assets verified). Story update: the Sentient Spellbook wiped the party's memory of Castle Mournwatch, so they do not remember how they got there. They came under a deal with the Grand Wizard of Shadowfen to steal the spellbook in return for potions of transformation. Updated builders, scene JSONs, actor bio, docs, README, module description and import dialog; no code or feature changes.
 - Previous: 2.2.16 (tag `2.2.16`, commit `f33230c`). Adds E4/E8 hazard automation, untested in Foundry (see Task E4/E8).
 - Previous: 2.2.15 (tag `2.2.15`, commit `75e25d3`), Publish run 51246691839 succeeded; release assets verified.
@@ -15,7 +16,7 @@
 - Full end-to-end run completed on the clone (castle, Library, Vault, five forest scenes, Lantern Glade, Warden's Gate, Forest Trail 5 of 5). Record: `%TEMP%\opencode\foundry-test\TEST-REPORT.md`.
 - Other status: `foundry-macros` 1.0.9 (commit `a7f366a`, tag `1.0.9`) fixed GM Apply on player damage cards.
 - `docs/gm-run-notes.md` is now tracked (added in 2.2.17).
-- Not started: visual polish (per-scene lights, Part 1 castle visuals, richer props).
+- Part 3 visual polish shipped in 2.3.1; still not started: per-scene lights and richer props for Parts 1–2.
 
 ## Open Tasks
 Fixes T1, T2, T3, T5, T7 were released in 2.2.15. Release needs explicit user confirmation.
@@ -82,7 +83,7 @@ Requested 23 Dec 2026. Implemented in 2.2.16 (source and build only). Not tested
 - `tools/build-module.mjs`: copies scene and macro files, validates JSON.
 - `macros/vault-seals.js`, `macros/lantern-glade.js` (puzzles), `macros/forest-trail.js` (Part 2 tracker), `macros/greymark-rescue.js` (Part 3 rescue tracker).
 - `module-src/scripts/main.js`: registries, import dialog, console API, GM door relay (`updatePuzzleDoor`, `DOOR_TIMEOUT_MS` 6000).
-- `module-src/module.json`: `"socket": true`, compatibility minimum and verified `14`, version `2.3.0`.
+- `module-src/module.json`: `"socket": true`, compatibility minimum and verified `14`, version `2.3.1`.
 - `actors/encounters.json`: 16 NPCs and creatures with items (4 added for Part 3). `docs/encounters.md`: budgets and stat blocks.
 - `.github/workflows/publish.yml`: runs all three Python builders, then the module builder.
 

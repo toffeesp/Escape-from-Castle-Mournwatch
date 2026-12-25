@@ -1,6 +1,6 @@
 # GM Run Notes: Escape from Castle Mournwatch
 
-Version 2.3.0. Rules: D&D 2024 (5.5e), dnd5e system, Foundry VTT v14+. Party: 3–5 characters at level 3.
+Version 2.3.1. Rules: D&D 2024 (5.5e), dnd5e system, Foundry VTT v14+. Party: 3–5 characters at level 3.
 
 This guide covers setup, running each scene in order, puzzle answers, encounters, traps and hazards, and resets. Stat blocks are in `docs/encounters.md`. The GM room notes inside each scene carry the same detail at the table.
 
@@ -309,7 +309,7 @@ Budgets for 3–5 PCs are in `docs/encounters.md`.
 ## 11. Session Checklist
 
 **Before:**
-- [ ] Module on version 2.3.0 (or the latest release), imported with Replace if upgrading.
+- [ ] Module on version 2.3.1 (or the latest release), imported with Replace if upgrading.
 - [ ] If running Part 3, import the Greymark scene, Greymark Rescue macro and Part 3 actors with Replace if upgrading.
 - [ ] Macros run once as GM; state journals exist.
 - [ ] Players have Use Script Macros.
