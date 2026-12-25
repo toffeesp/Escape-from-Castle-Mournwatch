@@ -1,11 +1,12 @@
 ﻿# Compact Handoff
 
 ## Goal
-- Foundry VTT (v14+) module "Escape from Castle Mournwatch" (`escape-from-castle-mournwatch`). Part 1: castle scene and Vault Seals puzzle. Part 2: five Mournwatch Wood forest scenes, Lantern Glade puzzle, Forest Trail tracker.
+- Foundry VTT (v14+) module "Escape from Castle Mournwatch" (`escape-from-castle-mournwatch`). Part 1: castle scene and Vault Seals puzzle. Part 2: five Mournwatch Wood forest scenes, Lantern Glade puzzle, Forest Trail tracker. Part 3: Greymark — Under Siege (five buildings, zombies, 12 villagers to rescue, Necrotic Shard objective), Greymark Rescue tracker, four new Part 3 actors.
 - Ruleset: D&D 2024 (5.5e), dnd5e system, party of 3-5 at level 3.
 
-## Status (as of 23 Dec 2026)
-- Released: **2.2.17** (tag `2.2.17`, commit `2e5b489`, Publish run 51453431926 succeeded; release assets verified). Story update: the Sentient Spellbook wiped the party's memory of Castle Mournwatch, so they do not remember how they got there. They came under a deal with the Grand Wizard of Shadowfen to steal the spellbook in return for potions of transformation. Updated builders, scene JSONs, actor bio, docs, README, module description and import dialog; no code or feature changes.
+## Status (as of 25 Dec 2026)
+- Releasing: **2.3.0** (Part 3 — Greymark Under Siege). Build and local checks passed; tag push pending.
+- Previous release: **2.2.17** (tag `2.2.17`, commit `2e5b489`, Publish run 51453431926 succeeded; release assets verified). Story update: the Sentient Spellbook wiped the party's memory of Castle Mournwatch, so they do not remember how they got there. They came under a deal with the Grand Wizard of Shadowfen to steal the spellbook in return for potions of transformation. Updated builders, scene JSONs, actor bio, docs, README, module description and import dialog; no code or feature changes.
 - Previous: 2.2.16 (tag `2.2.16`, commit `f33230c`). Adds E4/E8 hazard automation, untested in Foundry (see Task E4/E8).
 - Previous: 2.2.15 (tag `2.2.15`, commit `75e25d3`), Publish run 51246691839 succeeded; release assets verified.
 - 2.2.14 (tag `2.2.14`, commit `528dbce`), Publish verified.
@@ -66,7 +67,7 @@ Requested 23 Dec 2026. Implemented in 2.2.16 (source and build only). Not tested
 - **H5 Open.** On 23 Dec, headless Chrome (port 9222) and the clone server (port 30002) were still running, along with live world port 30000. Clone and GM Chrome (9223) stopped after the 23 Dec run. Stop the clone and Chrome processes when testing is finished. Do not stop port 30000 without asking.
 
 ## Decisions & Constraints
-- Scene JSONs are generated. Edit `tools/build_castle_scene.py` or `tools/build_forest_scenes.py`, never `scenes/*.json`. Build order: `python tools/build_castle_scene.py`, `python tools/build_forest_scenes.py`, `node tools/build-module.mjs` (set `MODULE_REPO=toffeesp/Escape-from-Castle-Mournwatch`).
+- Scene JSONs are generated. Edit `tools/build_castle_scene.py`, `tools/build_forest_scenes.py` or `tools/build_greymark_scene.py`, never `scenes/*.json`. Build order: `python tools/build_castle_scene.py`, `python tools/build_forest_scenes.py`, `python tools/build_greymark_scene.py`, `node tools/build-module.mjs` (set `MODULE_REPO=toffeesp/Escape-from-Castle-Mournwatch`).
 - Preserve walls, door coordinates and flags, puzzle and forestTrail data, notes, names, macro contracts, deterministic seeded output, and unique IDs. Update coordinates consistently across flags and macros.
 - Flag scope: `escape-from-castle-mournwatch` for map flags; `world` for macro state. Scene and macro names must match the generated names exactly (em dash). Import folder: "Castle Mournwatch".
 - Lantern hash and order stay in sync: `LANTERN_ORDER` and `LANTERN_HASH` in the forest builder, `CFG.answerHash` in `macros/lantern-glade.js`, and scene `puzzle.solutionHash` (recompute with `game.__lanternGladeBuild([...])`).
@@ -76,13 +77,14 @@ Requested 23 Dec 2026. Implemented in 2.2.16 (source and build only). Not tested
 
 ## Key Files
 - `tools/build_castle_scene.py`: Part 1 builder (`CENTRE_OFFSET`, `ROOM_MAP`, `poison_trap()`).
-- `tools/build_forest_scenes.py`: Part 2 builder (`SceneBuilder`, `build_*`, `BUILDERS`).
+- `tools/build_forest_scenes.py`: Part 2 builder (`SceneBuilder`, `build_*`, `BUILDERS`); also reuses its geometry helpers for Part 3.
+- `tools/build_greymark_scene.py`: Part 3 builder (`VillageBuilder`, 5 buildings, 12 villagers, `greymark` flags).
 - `tools/build-module.mjs`: copies scene and macro files, validates JSON.
-- `macros/vault-seals.js`, `macros/lantern-glade.js` (puzzles), `macros/forest-trail.js` (tracker and GM tools).
+- `macros/vault-seals.js`, `macros/lantern-glade.js` (puzzles), `macros/forest-trail.js` (Part 2 tracker), `macros/greymark-rescue.js` (Part 3 rescue tracker).
 - `module-src/scripts/main.js`: registries, import dialog, console API, GM door relay (`updatePuzzleDoor`, `DOOR_TIMEOUT_MS` 6000).
-- `module-src/module.json`: `"socket": true`, compatibility minimum and verified `14`, version `2.2.17`.
-- `actors/encounters.json`: 12 NPCs and creatures with items. `docs/encounters.md`: budgets and stat blocks.
-- `.github/workflows/publish.yml`: runs both Python builders, then the module builder.
+- `module-src/module.json`: `"socket": true`, compatibility minimum and verified `14`, version `2.3.0`.
+- `actors/encounters.json`: 16 NPCs and creatures with items (4 added for Part 3). `docs/encounters.md`: budgets and stat blocks.
+- `.github/workflows/publish.yml`: runs all three Python builders, then the module builder.
 
 ## Pitfalls
 - Foundry v14 deep-merges flag updates. Replace the whole value: `{ flags: { world: { forestTrail: foundry.data.operators.ForcedReplacement.create(st) } } }`. `foundry.utils._replace` and `_del` are undefined.

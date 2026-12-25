@@ -1,6 +1,6 @@
 # Escape from Castle Mournwatch
 
-A two-part adventure for Foundry VTT (v14+), packaged as a module.
+A three-part adventure for Foundry VTT (v14+), packaged as a module.
 
 ## Contents
 
@@ -65,6 +65,35 @@ Supporting Part 2 macros:
   scene, open the Warden's Gate on the final scene, and clear progress. The GM
   runs it once first to create the "Forest Trail — State" journal.
 
+### Part 3 — Greymark Under Siege
+
+After the Warden's Gate, the Wayfarer's Road leads into **Greymark**, a small
+way-village on the road to Shadowfen. A shattered black corpse-cart bearing a
+Shadowfen rune lies in the square, its Necrotic Shard raising the dead. The
+party arrives as the village is overrun.
+
+- **Greymark — Under Siege** scene: one village square with five enterable
+  buildings, doors, lights, terrain, GM notes and encounter flags.
+  1. **Dawn Chapel** (NW) — Sister Maren + 2 villagers; safe rally point and
+     consecration font.
+  2. **The Wayfarer Inn** (W) — Innkeeper Dalla, a traveler and a child upstairs;
+     oil lamp fire hazard and barricadable stair door.
+  3. **Miller's Millhouse** (NE) — Miller Tomas, Lysa and Joren; mill wheel lever
+     trap.
+  4. **Branik's Forge** (SW) — Branik and apprentice Pell; hot forge hazard.
+  5. **Mayor's Hall** (SE) — Mayor Hesta + 2 villagers in the cellar; the
+     Corpse-Cart Husk prowls outside.
+- **Goal:** save as many of the **12 villagers** as possible and **stop the
+  zombies** by destroying the Necrotic Shard (AC 13, 15 HP, radiant-vulnerable)
+  or consecrating it at the Dawn Chapel font (DC 13 Religion, or free if Sister
+  Maren is available). Neutralizing the shard collapses every zombie in the
+  village at the end of the round.
+- **Greymark Rescue** macro: shows the five buildings, villagers saved/lost,
+  round pressure and shard status. GMs can mark buildings Saved / Threatened /
+  Overrun, toggle Sister Maren, advance the round, set the shard's status and
+  reset progress. The GM runs it once first to create the "Greymark Rescue —
+  State" journal (created with Owner permission for players).
+
 ## Install
 
 In Foundry: Game Setup -> Add-on Modules -> Install Module -> Manifest URL:
@@ -94,9 +123,9 @@ Console API (GM):
 names or file paths.
 
 Players need the **Use Script Macros** permission to run Vault Seals, Lantern
-Glade and Forest Trail. The GM runs each macro once first to create its state
-journal; the Lantern Glade and Forest Trail journals are created with Owner
-permission for players by default.
+Glade, Forest Trail and Greymark Rescue. The GM runs each macro once first to
+create its state journal; the Lantern Glade, Forest Trail and Greymark Rescue
+journals are created with Owner permission for players by default.
 
 Vault Seals and Lantern Glade open their door or gate through a connected GM
 client (the module relays the update over its socket, because Foundry does not
@@ -108,10 +137,12 @@ door or gate manually, and a GM Reset relocks it as usual.
 
     python tools/build_castle_scene.py
     python tools/build_forest_scenes.py
+    python tools/build_greymark_scene.py
     node tools/build-module.mjs
 
 `build_castle_scene.py` writes `scenes/castle-mournwatch.json`.
 `build_forest_scenes.py` writes the five `scenes/forest-*.json` Part 2 scenes.
+`build_greymark_scene.py` writes `scenes/greymark-under-siege.json`.
 `build-module.mjs` writes the module folder and release assets to `dist/`.
 
 ## Publish

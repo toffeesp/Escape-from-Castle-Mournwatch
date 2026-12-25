@@ -2,8 +2,9 @@
    FOUNDRY VTT MODULE - Escape from Castle Mournwatch
 
    Imports the adventure content into the world: Castle Mournwatch and the
-   Vault Seals puzzle macro (Part 1), plus the five Mournwatch Wood scenes and
-   the Lantern Glade and Forest Trail macros (Part 2). The active GM is asked
+   Vault Seals puzzle macro (Part 1), the five Mournwatch Wood scenes and
+   the Lantern Glade and Forest Trail macros (Part 2), and Greymark under
+   siege with the Greymark Rescue macro (Part 3). The active GM is asked
    once per module version. Existing documents are kept unless the GM chooses
    to replace them.
 
@@ -12,7 +13,8 @@
      Part 2  Mournwatch Wood — The Hunter's Gate, The Broken Bridge,
              The Tangled Hollow, The Lantern Glade, The Warden's Gate
              (scenes), Lantern Glade and Forest Trail (macros)
-              Actors: encounter NPCs and creatures (actors/encounters.json)
+     Part 3  Greymark — Under Siege (scene), Greymark Rescue (macro)
+             Actors: encounter NPCs and creatures (actors/encounters.json)
 
    Console API (GM):
      game.castleMournwatch.open()     show the import dialog
@@ -70,6 +72,10 @@ const SCENES = [
   {
     key: "wardens-gate", part: 2, name: "Mournwatch Wood — The Warden's Gate",
     file: "scenes/forest-wardens-gate.json"
+  },
+  {
+    key: "greymark", part: 3, name: "Greymark — Under Siege",
+    file: "scenes/greymark-under-siege.json"
   }
 ];
 
@@ -91,6 +97,12 @@ const MACROS = [
     file: "macros/forest-trail.js",
     aliases: ["Forest Trail", "forest-trail", "Mournwatch Wood Trail"],
     img: "icons/svg/compass.svg"
+  },
+  {
+    key: "greymark-rescue", part: 3, name: "Greymark Rescue",
+    file: "macros/greymark-rescue.js",
+    aliases: ["Greymark Rescue", "greymark-rescue", "Greymark Under Siege"],
+    img: "icons/svg/shield.svg"
   }
 ];
 
@@ -273,7 +285,7 @@ function dialogContent() {
     <div style="display:flex;flex-direction:column;gap:6px;max-height:60vh;overflow:auto;padding-right:4px">
       <p style="margin:0">Escape from Castle Mournwatch ${escapeText(moduleVersion())}</p>
       <p style="margin:0;font-size:.9em;opacity:.8">The party wakes in the Magic Room with their memory of the castle wiped by the Sentient Spellbook, which they agreed to steal for the Grand Wizard of Shadowfen in return for potions of transformation.</p>
-      <p style="margin:0;font-size:.9em;opacity:.8">Part 1 is the castle and Vault Seals. Part 2 adds the five Mournwatch Wood scenes, Lantern Glade and Forest Trail. Scenes import with Observer ownership for players; change it per scene if you want a scene hidden.</p>
+      <p style="margin:0;font-size:.9em;opacity:.8">Part 1 is the castle and Vault Seals. Part 2 adds the five Mournwatch Wood scenes, Lantern Glade and Forest Trail. Part 3 adds Greymark — Under Siege and the Greymark Rescue tracker. Scenes import with Observer ownership for players; change it per scene if you want a scene hidden.</p>
       ${heading("Scenes")}
       ${sceneRows}
       ${heading("Macros")}

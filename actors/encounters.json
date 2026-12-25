@@ -5,14 +5,58 @@
     "type": "npc",
     "img": "icons/svg/mystery-man.svg",
     "system": {
-      "abilities": { "str": { "value": 14 }, "dex": { "value": 11 }, "con": { "value": 14 }, "int": { "value": 10 }, "wis": { "value": 12 }, "cha": { "value": 11 } },
-      "attributes": { "hp": { "value": 32, "max": 32, "formula": "5d8 + 10" }, "ac": { "flat": 16, "calc": "flat" }, "movement": { "walk": 30 } },
-      "details": {
-        "cr": 1, "alignment": "lawful",
-        "type": { "value": "humanoid" },
-        "biography": { "value": "<p><strong>Longsword.</strong> +4 to hit, reach 5 ft. Hit: 1d8+2 slashing.</p><p><strong>Sergeant's Call</strong> (Bonus Action). One ally within 30 ft gains 1d6 temporary hit points.</p><p>Skills Intimidation +2, Perception +3. Passive Perception 13. Languages Common.</p><p>AC 16 (chain shirt, shield). Source: Escape from Castle Mournwatch, Guard Hall.</p>" }
+      "abilities": {
+        "str": {
+          "value": 14
+        },
+        "dex": {
+          "value": 11
+        },
+        "con": {
+          "value": 14
+        },
+        "int": {
+          "value": 10
+        },
+        "wis": {
+          "value": 12
+        },
+        "cha": {
+          "value": 11
+        }
       },
-      "traits": { "size": "med", "languages": { "value": ["common"] } }
+      "attributes": {
+        "hp": {
+          "value": 32,
+          "max": 32,
+          "formula": "5d8 + 10"
+        },
+        "ac": {
+          "flat": 16,
+          "calc": "flat"
+        },
+        "movement": {
+          "walk": 30
+        }
+      },
+      "details": {
+        "cr": 1,
+        "alignment": "lawful",
+        "type": {
+          "value": "humanoid"
+        },
+        "biography": {
+          "value": "<p><strong>Longsword.</strong> +4 to hit, reach 5 ft. Hit: 1d8+2 slashing.</p><p><strong>Sergeant's Call</strong> (Bonus Action). One ally within 30 ft gains 1d6 temporary hit points.</p><p>Skills Intimidation +2, Perception +3. Passive Perception 13. Languages Common.</p><p>AC 16 (chain shirt, shield). Source: Escape from Castle Mournwatch, Guard Hall.</p>"
+        }
+      },
+      "traits": {
+        "size": "med",
+        "languages": {
+          "value": [
+            "common"
+          ]
+        }
+      }
     },
     "items": [
       {
@@ -79,14 +123,58 @@
     "type": "npc",
     "img": "icons/svg/mystery-man.svg",
     "system": {
-      "abilities": { "str": { "value": 13 }, "dex": { "value": 12 }, "con": { "value": 12 }, "int": { "value": 10 }, "wis": { "value": 11 }, "cha": { "value": 10 } },
-      "attributes": { "hp": { "value": 11, "max": 11, "formula": "2d8 + 2" }, "ac": { "flat": 16, "calc": "flat" }, "movement": { "walk": 30 } },
-      "details": {
-        "cr": 0.125, "alignment": "lawful",
-        "type": { "value": "humanoid" },
-        "biography": { "value": "<p><strong>Spear.</strong> +3 to hit, reach 5 ft or range 20/60 ft. Hit: 1d6+1 piercing (1d8+1 two-handed in melee).</p><p>Skills Perception +2. Passive Perception 12. Languages Common.</p><p>AC 16 (chain shirt, shield). Source: Escape from Castle Mournwatch, Guard Hall.</p>" }
+      "abilities": {
+        "str": {
+          "value": 13
+        },
+        "dex": {
+          "value": 12
+        },
+        "con": {
+          "value": 12
+        },
+        "int": {
+          "value": 10
+        },
+        "wis": {
+          "value": 11
+        },
+        "cha": {
+          "value": 10
+        }
       },
-      "traits": { "size": "med", "languages": { "value": ["common"] } }
+      "attributes": {
+        "hp": {
+          "value": 11,
+          "max": 11,
+          "formula": "2d8 + 2"
+        },
+        "ac": {
+          "flat": 16,
+          "calc": "flat"
+        },
+        "movement": {
+          "walk": 30
+        }
+      },
+      "details": {
+        "cr": 0.125,
+        "alignment": "lawful",
+        "type": {
+          "value": "humanoid"
+        },
+        "biography": {
+          "value": "<p><strong>Spear.</strong> +3 to hit, reach 5 ft or range 20/60 ft. Hit: 1d6+1 piercing (1d8+1 two-handed in melee).</p><p>Skills Perception +2. Passive Perception 12. Languages Common.</p><p>AC 16 (chain shirt, shield). Source: Escape from Castle Mournwatch, Guard Hall.</p>"
+        }
+      },
+      "traits": {
+        "size": "med",
+        "languages": {
+          "value": [
+            "common"
+          ]
+        }
+      }
     },
     "items": [
       {
@@ -155,17 +243,70 @@
     "type": "npc",
     "img": "icons/svg/mystery-man.svg",
     "system": {
-      "abilities": { "str": { "value": 14 }, "dex": { "value": 11 }, "con": { "value": 13 }, "int": { "value": 1 }, "wis": { "value": 3 }, "cha": { "value": 1 } },
-      "attributes": { "hp": { "value": 33, "max": 33, "formula": "6d8 + 6" }, "ac": { "flat": 18, "calc": "flat" }, "movement": { "walk": 25 } },
+      "abilities": {
+        "str": {
+          "value": 14
+        },
+        "dex": {
+          "value": 11
+        },
+        "con": {
+          "value": 13
+        },
+        "int": {
+          "value": 1
+        },
+        "wis": {
+          "value": 3
+        },
+        "cha": {
+          "value": 1
+        }
+      },
+      "attributes": {
+        "hp": {
+          "value": 33,
+          "max": 33,
+          "formula": "6d8 + 6"
+        },
+        "ac": {
+          "flat": 18,
+          "calc": "flat"
+        },
+        "movement": {
+          "walk": 25
+        }
+      },
       "details": {
-        "cr": 1, "alignment": "unaligned",
-        "type": { "value": "construct" },
-        "biography": { "value": "<p><strong>Slam.</strong> +4 to hit, reach 5 ft. Hit: 1d6+2 bludgeoning.</p><p><strong>Antimagic Susceptibility.</strong> Incapacitated in an antimagic field. If targeted by dispel magic, it must succeed on a Constitution save or be stopped.</p><p>Blindsight 60 ft (blind beyond this radius). Passive Perception 6.</p><p>Source: Escape from Castle Mournwatch, Armory. Activates when the masterwork blade is lifted from the workbench.</p>" }
+        "cr": 1,
+        "alignment": "unaligned",
+        "type": {
+          "value": "construct"
+        },
+        "biography": {
+          "value": "<p><strong>Slam.</strong> +4 to hit, reach 5 ft. Hit: 1d6+2 bludgeoning.</p><p><strong>Antimagic Susceptibility.</strong> Incapacitated in an antimagic field. If targeted by dispel magic, it must succeed on a Constitution save or be stopped.</p><p>Blindsight 60 ft (blind beyond this radius). Passive Perception 6.</p><p>Source: Escape from Castle Mournwatch, Armory. Activates when the masterwork blade is lifted from the workbench.</p>"
+        }
       },
       "traits": {
         "size": "med",
-        "di": { "value": ["poison", "psychic"] },
-        "ci": { "value": ["blinded", "charmed", "deafened", "exhaustion", "frightened", "paralyzed", "petrified", "poisoned"] }
+        "di": {
+          "value": [
+            "poison",
+            "psychic"
+          ]
+        },
+        "ci": {
+          "value": [
+            "blinded",
+            "charmed",
+            "deafened",
+            "exhaustion",
+            "frightened",
+            "paralyzed",
+            "petrified",
+            "poisoned"
+          ]
+        }
       }
     },
     "items": [
@@ -233,18 +374,68 @@
     "type": "npc",
     "img": "icons/svg/mystery-man.svg",
     "system": {
-      "abilities": { "str": { "value": 16 }, "dex": { "value": 12 }, "con": { "value": 16 }, "int": { "value": 8 }, "wis": { "value": 12 }, "cha": { "value": 8 } },
-      "attributes": { "hp": { "value": 45, "max": 45, "formula": "6d8 + 18" }, "ac": { "flat": 13, "calc": "flat" }, "movement": { "walk": 30 } },
+      "abilities": {
+        "str": {
+          "value": 16
+        },
+        "dex": {
+          "value": 12
+        },
+        "con": {
+          "value": 16
+        },
+        "int": {
+          "value": 8
+        },
+        "wis": {
+          "value": 12
+        },
+        "cha": {
+          "value": 8
+        }
+      },
+      "attributes": {
+        "hp": {
+          "value": 45,
+          "max": 45,
+          "formula": "6d8 + 18"
+        },
+        "ac": {
+          "flat": 13,
+          "calc": "flat"
+        },
+        "movement": {
+          "walk": 30
+        }
+      },
       "details": {
-        "cr": 3, "alignment": "chaotic evil",
-        "type": { "value": "undead" },
-        "biography": { "value": "<p><strong>Claw.</strong> +5 to hit, reach 5 ft. Hit: 1d8+3 slashing. The target is grappled (escape DC 13). Grapples one creature at a time.</p><p><strong>Grave Touch.</strong> Melee spell attack +5 to hit, reach 5 ft, one grappled creature. Hit: 2d6 necrotic damage. The target's hit point maximum is reduced by the damage until it finishes a long rest. A creature reduced to 0 hit points this way rises as a Guard under the revenant's control.</p><p><strong>Retreat</strong> (Bonus Action). Moves up to 15 ft back into its coffin if the signet ring is returned.</p><p>Resist necrotic. Immune poison. Darkvision 60 ft. Passive Perception 13. Languages Common (its old tongue).</p><p>Source: Escape from Castle Mournwatch, Crypt. Wakes when the signet ring is lifted from the central coffin.</p>" }
+        "cr": 3,
+        "alignment": "chaotic evil",
+        "type": {
+          "value": "undead"
+        },
+        "biography": {
+          "value": "<p><strong>Claw.</strong> +5 to hit, reach 5 ft. Hit: 1d8+3 slashing. The target is grappled (escape DC 13). Grapples one creature at a time.</p><p><strong>Grave Touch.</strong> Melee spell attack +5 to hit, reach 5 ft, one grappled creature. Hit: 2d6 necrotic damage. The target's hit point maximum is reduced by the damage until it finishes a long rest. A creature reduced to 0 hit points this way rises as a Guard under the revenant's control.</p><p><strong>Retreat</strong> (Bonus Action). Moves up to 15 ft back into its coffin if the signet ring is returned.</p><p>Resist necrotic. Immune poison. Darkvision 60 ft. Passive Perception 13. Languages Common (its old tongue).</p><p>Source: Escape from Castle Mournwatch, Crypt. Wakes when the signet ring is lifted from the central coffin.</p>"
+        }
       },
       "traits": {
         "size": "med",
-        "dr": { "value": ["necrotic"] },
-        "di": { "value": ["poison"] },
-        "ci": { "value": ["exhaustion", "poisoned"] }
+        "dr": {
+          "value": [
+            "necrotic"
+          ]
+        },
+        "di": {
+          "value": [
+            "poison"
+          ]
+        },
+        "ci": {
+          "value": [
+            "exhaustion",
+            "poisoned"
+          ]
+        }
       }
     },
     "items": [
@@ -367,18 +558,75 @@
     "type": "npc",
     "img": "icons/svg/mystery-man.svg",
     "system": {
-      "abilities": { "str": { "value": 18 }, "dex": { "value": 8 }, "con": { "value": 14 }, "int": { "value": 6 }, "wis": { "value": 10 }, "cha": { "value": 8 } },
-      "attributes": { "hp": { "value": 52, "max": 52, "formula": "8d8 + 16" }, "ac": { "flat": 17, "calc": "flat" }, "movement": { "walk": 20 } },
+      "abilities": {
+        "str": {
+          "value": 18
+        },
+        "dex": {
+          "value": 8
+        },
+        "con": {
+          "value": 14
+        },
+        "int": {
+          "value": 6
+        },
+        "wis": {
+          "value": 10
+        },
+        "cha": {
+          "value": 8
+        }
+      },
+      "attributes": {
+        "hp": {
+          "value": 52,
+          "max": 52,
+          "formula": "8d8 + 16"
+        },
+        "ac": {
+          "flat": 17,
+          "calc": "flat"
+        },
+        "movement": {
+          "walk": 20
+        }
+      },
       "details": {
-        "cr": 2, "alignment": "unaligned",
-        "type": { "value": "construct" },
-        "biography": { "value": "<p><strong>Slam.</strong> +6 to hit, reach 5 ft. Hit: 2d8+4 bludgeoning.</p><p><strong>Force Bolt.</strong> Ranged spell attack +5 to hit, range 60 ft. Hit: 2d6+3 force.</p><p>Resist bludgeoning, piercing and slashing from nonmagical attacks. Immune poison, psychic. Darkvision 60 ft. Passive Perception 10.</p><p>Source: Escape from Castle Mournwatch, Antichamber. Optional: animates when a wizard statue's staff is touched; only one moves at a time.</p>" }
+        "cr": 2,
+        "alignment": "unaligned",
+        "type": {
+          "value": "construct"
+        },
+        "biography": {
+          "value": "<p><strong>Slam.</strong> +6 to hit, reach 5 ft. Hit: 2d8+4 bludgeoning.</p><p><strong>Force Bolt.</strong> Ranged spell attack +5 to hit, range 60 ft. Hit: 2d6+3 force.</p><p>Resist bludgeoning, piercing and slashing from nonmagical attacks. Immune poison, psychic. Darkvision 60 ft. Passive Perception 10.</p><p>Source: Escape from Castle Mournwatch, Antichamber. Optional: animates when a wizard statue's staff is touched; only one moves at a time.</p>"
+        }
       },
       "traits": {
         "size": "med",
-        "dr": { "value": ["bludgeoning", "piercing", "slashing"] },
-        "di": { "value": ["poison", "psychic"] },
-        "ci": { "value": ["charmed", "exhaustion", "frightened", "paralyzed", "petrified", "poisoned"] }
+        "dr": {
+          "value": [
+            "bludgeoning",
+            "piercing",
+            "slashing"
+          ]
+        },
+        "di": {
+          "value": [
+            "poison",
+            "psychic"
+          ]
+        },
+        "ci": {
+          "value": [
+            "charmed",
+            "exhaustion",
+            "frightened",
+            "paralyzed",
+            "petrified",
+            "poisoned"
+          ]
+        }
       }
     },
     "items": [
@@ -502,19 +750,85 @@
     "playerVisible": true,
     "img": "icons/svg/book.svg",
     "system": {
-      "abilities": { "str": { "value": 6 }, "dex": { "value": 14 }, "con": { "value": 14 }, "int": { "value": 17 }, "wis": { "value": 12 }, "cha": { "value": 8 } },
-      "attributes": { "hp": { "value": 58, "max": 58, "formula": "9d8 + 18" }, "ac": { "flat": 15, "calc": "flat" }, "movement": { "walk": 0, "fly": 30, "hover": true }, "spellcasting": "int" },
-      "spells": { "spell1": { "value": 4, "override": 4 }, "spell2": { "value": 2, "override": 2 } },
+      "abilities": {
+        "str": {
+          "value": 6
+        },
+        "dex": {
+          "value": 14
+        },
+        "con": {
+          "value": 14
+        },
+        "int": {
+          "value": 17
+        },
+        "wis": {
+          "value": 12
+        },
+        "cha": {
+          "value": 8
+        }
+      },
+      "attributes": {
+        "hp": {
+          "value": 58,
+          "max": 58,
+          "formula": "9d8 + 18"
+        },
+        "ac": {
+          "flat": 15,
+          "calc": "flat"
+        },
+        "movement": {
+          "walk": 0,
+          "fly": 30,
+          "hover": true
+        },
+        "spellcasting": "int"
+      },
+      "spells": {
+        "spell1": {
+          "value": 4,
+          "override": 4
+        },
+        "spell2": {
+          "value": 2,
+          "override": 2
+        }
+      },
       "details": {
-        "cr": 3, "alignment": "neutral",
-        "type": { "value": "construct" },
-        "biography": { "value": "<p><strong>Page Slash.</strong> Melee attack +5 to hit, reach 5 ft. Hit: 1d8+2 slashing.</p><p><strong>Spellcasting.</strong> Intelligence (spell save DC 13, +5 to hit). Cantrips at will: <em>mage hand, ray of frost</em> (ray of frost: ranged spell attack, 1d8 cold, speed of the target reduced by 10 ft until the start of the spellbook's next turn). 1st level (4 slots): <em>magic missile, shield, sleep</em>. 2nd level (2 slots): <em>hold person, web</em>.</p><p><strong>Turned Page</strong> (Reaction). When the spellbook is hit by an attack, it gains +2 AC until the start of its next turn.</p><p><strong>Awake and Watching.</strong> The spellbook is why the party came to Castle Mournwatch: they made a deal with the Grand Wizard of Shadowfen to steal it in return for potions of transformation. It has wiped their memory of the castle, so they do not remember how they got there. They wake in the Magic Room and must get the spellbook out safely. It starts awake, hovers over the lectern, and can leave the room with the party (floating if willing, carried if not).</p><p><strong>Help or Hinder.</strong> A willful, ancient intelligence, it helps or hinders as it sees fit: casting spells for or against the party, sharing or withholding what it knows, keeping quiet or crying out. Destroying it fails the mission; use these stats only if it turns on the party or they attack it.</p><p>Vulnerable to fire. Immune poison, psychic. Blindsight 30 ft. Passive Perception 11. Languages Common plus three others.</p><p>Source: Escape from Castle Mournwatch, Magic Room. Party objective and capricious NPC; awake from the start and the cause of the party's memory loss (it wiped their memory of the castle after they came to steal it for the Grand Wizard of Shadowfen in return for potions of transformation). Not a fight to the death unless the party makes it one.</p>" }
+        "cr": 3,
+        "alignment": "neutral",
+        "type": {
+          "value": "construct"
+        },
+        "biography": {
+          "value": "<p><strong>Page Slash.</strong> Melee attack +5 to hit, reach 5 ft. Hit: 1d8+2 slashing.</p><p><strong>Spellcasting.</strong> Intelligence (spell save DC 13, +5 to hit). Cantrips at will: <em>mage hand, ray of frost</em> (ray of frost: ranged spell attack, 1d8 cold, speed of the target reduced by 10 ft until the start of the spellbook's next turn). 1st level (4 slots): <em>magic missile, shield, sleep</em>. 2nd level (2 slots): <em>hold person, web</em>.</p><p><strong>Turned Page</strong> (Reaction). When the spellbook is hit by an attack, it gains +2 AC until the start of its next turn.</p><p><strong>Awake and Watching.</strong> The spellbook is why the party came to Castle Mournwatch: they made a deal with the Grand Wizard of Shadowfen to steal it in return for potions of transformation. It has wiped their memory of the castle, so they do not remember how they got there. They wake in the Magic Room and must get the spellbook out safely. It starts awake, hovers over the lectern, and can leave the room with the party (floating if willing, carried if not).</p><p><strong>Help or Hinder.</strong> A willful, ancient intelligence, it helps or hinders as it sees fit: casting spells for or against the party, sharing or withholding what it knows, keeping quiet or crying out. Destroying it fails the mission; use these stats only if it turns on the party or they attack it.</p><p>Vulnerable to fire. Immune poison, psychic. Blindsight 30 ft. Passive Perception 11. Languages Common plus three others.</p><p>Source: Escape from Castle Mournwatch, Magic Room. Party objective and capricious NPC; awake from the start and the cause of the party's memory loss (it wiped their memory of the castle after they came to steal it for the Grand Wizard of Shadowfen in return for potions of transformation). Not a fight to the death unless the party makes it one.</p>"
+        }
       },
       "traits": {
         "size": "sm",
-        "dv": { "value": ["fire"] },
-        "di": { "value": ["poison", "psychic"] },
-        "ci": { "value": ["charmed", "frightened", "paralyzed", "petrified", "poisoned"] }
+        "dv": {
+          "value": [
+            "fire"
+          ]
+        },
+        "di": {
+          "value": [
+            "poison",
+            "psychic"
+          ]
+        },
+        "ci": {
+          "value": [
+            "charmed",
+            "frightened",
+            "paralyzed",
+            "petrified",
+            "poisoned"
+          ]
+        }
       }
     },
     "items": [
@@ -880,15 +1194,71 @@
     "type": "npc",
     "img": "icons/svg/mystery-man.svg",
     "system": {
-      "abilities": { "str": { "value": 10 }, "dex": { "value": 14 }, "con": { "value": 12 }, "int": { "value": 11 }, "wis": { "value": 16 }, "cha": { "value": 14 } },
-      "attributes": { "hp": { "value": 27, "max": 27, "formula": "5d8 + 5" }, "ac": { "flat": 13, "calc": "flat" }, "movement": { "walk": 30 }, "spellcasting": "wis" },
-      "spells": { "spell1": { "value": 4, "override": 4 }, "spell2": { "value": 2, "override": 2 } },
-      "details": {
-        "cr": 2, "alignment": "neutral good",
-        "type": { "value": "humanoid" },
-        "biography": { "value": "<p><strong>Spellcasting.</strong> Wisdom (spell save DC 13, +5 to hit). Cantrips: <em>druidcraft, produce flame</em>. 1st level (4 slots): <em>cure wounds, entangle, faerie fire</em>. 2nd level (2 slots): <em>moonbeam</em>.</p><p><strong>Quarterstaff.</strong> +2 to hit, reach 5 ft. Hit: 1d6 bludgeoning.</p><p>Skills Nature +2, Perception +5, Survival +5. Passive Perception 15. Languages Common, Elvish, Sylvan.</p><p>Source: Escape from Castle Mournwatch, Lantern Glade. Non-combat unless attacked first. Gives the lantern rhyme and the Warden's Favor.</p>" }
+      "abilities": {
+        "str": {
+          "value": 10
+        },
+        "dex": {
+          "value": 14
+        },
+        "con": {
+          "value": 12
+        },
+        "int": {
+          "value": 11
+        },
+        "wis": {
+          "value": 16
+        },
+        "cha": {
+          "value": 14
+        }
       },
-      "traits": { "size": "med", "languages": { "value": ["common", "elvish", "sylvan"] } }
+      "attributes": {
+        "hp": {
+          "value": 27,
+          "max": 27,
+          "formula": "5d8 + 5"
+        },
+        "ac": {
+          "flat": 13,
+          "calc": "flat"
+        },
+        "movement": {
+          "walk": 30
+        },
+        "spellcasting": "wis"
+      },
+      "spells": {
+        "spell1": {
+          "value": 4,
+          "override": 4
+        },
+        "spell2": {
+          "value": 2,
+          "override": 2
+        }
+      },
+      "details": {
+        "cr": 2,
+        "alignment": "neutral good",
+        "type": {
+          "value": "humanoid"
+        },
+        "biography": {
+          "value": "<p><strong>Spellcasting.</strong> Wisdom (spell save DC 13, +5 to hit). Cantrips: <em>druidcraft, produce flame</em>. 1st level (4 slots): <em>cure wounds, entangle, faerie fire</em>. 2nd level (2 slots): <em>moonbeam</em>.</p><p><strong>Quarterstaff.</strong> +2 to hit, reach 5 ft. Hit: 1d6 bludgeoning.</p><p>Skills Nature +2, Perception +5, Survival +5. Passive Perception 15. Languages Common, Elvish, Sylvan.</p><p>Source: Escape from Castle Mournwatch, Lantern Glade. Non-combat unless attacked first. Gives the lantern rhyme and the Warden's Favor.</p>"
+        }
+      },
+      "traits": {
+        "size": "med",
+        "languages": {
+          "value": [
+            "common",
+            "elvish",
+            "sylvan"
+          ]
+        }
+      }
     },
     "items": [
       {
@@ -1227,14 +1597,53 @@
     "type": "npc",
     "img": "icons/svg/mystery-man.svg",
     "system": {
-      "abilities": { "str": { "value": 12 }, "dex": { "value": 15 }, "con": { "value": 12 }, "int": { "value": 3 }, "wis": { "value": 12 }, "cha": { "value": 6 } },
-      "attributes": { "hp": { "value": 11, "max": 11, "formula": "2d8 + 2" }, "ac": { "flat": 13, "calc": "flat" }, "movement": { "walk": 40 } },
-      "details": {
-        "cr": 0.25, "alignment": "unaligned",
-        "type": { "value": "beast" },
-        "biography": { "value": "<p><strong>Bite.</strong> +4 to hit, reach 5 ft. Hit: 2d4+2 piercing. On a hit against a creature, it must succeed on a DC 11 Strength save or be knocked prone.</p><p><strong>Keen Hearing and Smell.</strong> Advantage on Wisdom (Perception) checks that rely on hearing or smell.</p><p><strong>Pack Tactics.</strong> Advantage on attacks against a creature if at least one of the wolf's allies is within 5 ft of it and not incapacitated.</p><p>Skills Perception +3, Stealth +4. Passive Perception 13.</p><p>Source: Mournwatch Wood, The Hunter's Gate.</p>" }
+      "abilities": {
+        "str": {
+          "value": 12
+        },
+        "dex": {
+          "value": 15
+        },
+        "con": {
+          "value": 12
+        },
+        "int": {
+          "value": 3
+        },
+        "wis": {
+          "value": 12
+        },
+        "cha": {
+          "value": 6
+        }
       },
-      "traits": { "size": "med" }
+      "attributes": {
+        "hp": {
+          "value": 11,
+          "max": 11,
+          "formula": "2d8 + 2"
+        },
+        "ac": {
+          "flat": 13,
+          "calc": "flat"
+        },
+        "movement": {
+          "walk": 40
+        }
+      },
+      "details": {
+        "cr": 0.25,
+        "alignment": "unaligned",
+        "type": {
+          "value": "beast"
+        },
+        "biography": {
+          "value": "<p><strong>Bite.</strong> +4 to hit, reach 5 ft. Hit: 2d4+2 piercing. On a hit against a creature, it must succeed on a DC 11 Strength save or be knocked prone.</p><p><strong>Keen Hearing and Smell.</strong> Advantage on Wisdom (Perception) checks that rely on hearing or smell.</p><p><strong>Pack Tactics.</strong> Advantage on attacks against a creature if at least one of the wolf's allies is within 5 ft of it and not incapacitated.</p><p>Skills Perception +3, Stealth +4. Passive Perception 13.</p><p>Source: Mournwatch Wood, The Hunter's Gate.</p>"
+        }
+      },
+      "traits": {
+        "size": "med"
+      }
     },
     "items": [
       {
@@ -1301,14 +1710,58 @@
     "type": "npc",
     "img": "icons/svg/mystery-man.svg",
     "system": {
-      "abilities": { "str": { "value": 11 }, "dex": { "value": 14 }, "con": { "value": 12 }, "int": { "value": 10 }, "wis": { "value": 11 }, "cha": { "value": 10 } },
-      "attributes": { "hp": { "value": 11, "max": 11, "formula": "2d8 + 2" }, "ac": { "flat": 12, "calc": "flat" }, "movement": { "walk": 30 } },
-      "details": {
-        "cr": 0.125, "alignment": "any non-good",
-        "type": { "value": "humanoid" },
-        "biography": { "value": "<p><strong>Dagger.</strong> +4 to hit, reach 5 ft or range 20/60 ft. Hit: 1d4+2 piercing.</p><p><strong>Shortbow.</strong> Ranged attack +4 to hit, range 80/320 ft. Hit: 1d6+2 piercing.</p><p><strong>Cunning Action</strong> (Bonus Action). Dash, Disengage, or Hide.</p><p>Skills Stealth +4, Perception +2. Passive Perception 12. Languages Common.</p><p>Optional. Flees at half hit points. Can be persuaded (DC 15 Persuasion) to point out the wolf den.</p>" }
+      "abilities": {
+        "str": {
+          "value": 11
+        },
+        "dex": {
+          "value": 14
+        },
+        "con": {
+          "value": 12
+        },
+        "int": {
+          "value": 10
+        },
+        "wis": {
+          "value": 11
+        },
+        "cha": {
+          "value": 10
+        }
       },
-      "traits": { "size": "med", "languages": { "value": ["common"] } }
+      "attributes": {
+        "hp": {
+          "value": 11,
+          "max": 11,
+          "formula": "2d8 + 2"
+        },
+        "ac": {
+          "flat": 12,
+          "calc": "flat"
+        },
+        "movement": {
+          "walk": 30
+        }
+      },
+      "details": {
+        "cr": 0.125,
+        "alignment": "any non-good",
+        "type": {
+          "value": "humanoid"
+        },
+        "biography": {
+          "value": "<p><strong>Dagger.</strong> +4 to hit, reach 5 ft or range 20/60 ft. Hit: 1d4+2 piercing.</p><p><strong>Shortbow.</strong> Ranged attack +4 to hit, range 80/320 ft. Hit: 1d6+2 piercing.</p><p><strong>Cunning Action</strong> (Bonus Action). Dash, Disengage, or Hide.</p><p>Skills Stealth +4, Perception +2. Passive Perception 12. Languages Common.</p><p>Optional. Flees at half hit points. Can be persuaded (DC 15 Persuasion) to point out the wolf den.</p>"
+        }
+      },
+      "traits": {
+        "size": "med",
+        "languages": {
+          "value": [
+            "common"
+          ]
+        }
+      }
     },
     "items": [
       {
@@ -1435,14 +1888,59 @@
     "type": "npc",
     "img": "icons/svg/mystery-man.svg",
     "system": {
-      "abilities": { "str": { "value": 19 }, "dex": { "value": 8 }, "con": { "value": 16 }, "int": { "value": 5 }, "wis": { "value": 7 }, "cha": { "value": 7 } },
-      "attributes": { "hp": { "value": 59, "max": 59, "formula": "7d10 + 21" }, "ac": { "flat": 11, "calc": "flat" }, "movement": { "walk": 40 } },
-      "details": {
-        "cr": 2, "alignment": "chaotic evil",
-        "type": { "value": "giant" },
-        "biography": { "value": "<p><strong>Greatclub.</strong> +6 to hit, reach 5 ft. Hit: 2d8+4 bludgeoning.</p><p><strong>Javelin.</strong> Melee or ranged attack +6 to hit, reach 5 ft or range 30/120 ft. Hit: 2d6+4 piercing.</p><p><strong>Regeneration 5</strong> (custom). Regains 5 hit points at the start of its turn. Fire or acid damage suppresses this for 1 round.</p><p>Darkvision 60 ft. Passive Perception 8. Languages Common, Giant.</p><p>Source: Mournwatch Wood, The Broken Bridge. Demands a toll: 10 gp, a hot meal, or a riddle. At half hit points or when set on fire, he dives into the river and flees.</p>" }
+      "abilities": {
+        "str": {
+          "value": 19
+        },
+        "dex": {
+          "value": 8
+        },
+        "con": {
+          "value": 16
+        },
+        "int": {
+          "value": 5
+        },
+        "wis": {
+          "value": 7
+        },
+        "cha": {
+          "value": 7
+        }
       },
-      "traits": { "size": "lg", "languages": { "value": ["common", "giant"] } }
+      "attributes": {
+        "hp": {
+          "value": 59,
+          "max": 59,
+          "formula": "7d10 + 21"
+        },
+        "ac": {
+          "flat": 11,
+          "calc": "flat"
+        },
+        "movement": {
+          "walk": 40
+        }
+      },
+      "details": {
+        "cr": 2,
+        "alignment": "chaotic evil",
+        "type": {
+          "value": "giant"
+        },
+        "biography": {
+          "value": "<p><strong>Greatclub.</strong> +6 to hit, reach 5 ft. Hit: 2d8+4 bludgeoning.</p><p><strong>Javelin.</strong> Melee or ranged attack +6 to hit, reach 5 ft or range 30/120 ft. Hit: 2d6+4 piercing.</p><p><strong>Regeneration 5</strong> (custom). Regains 5 hit points at the start of its turn. Fire or acid damage suppresses this for 1 round.</p><p>Darkvision 60 ft. Passive Perception 8. Languages Common, Giant.</p><p>Source: Mournwatch Wood, The Broken Bridge. Demands a toll: 10 gp, a hot meal, or a riddle. At half hit points or when set on fire, he dives into the river and flees.</p>"
+        }
+      },
+      "traits": {
+        "size": "lg",
+        "languages": {
+          "value": [
+            "common",
+            "giant"
+          ]
+        }
+      }
     },
     "items": [
       {
@@ -1569,14 +2067,54 @@
     "type": "npc",
     "img": "icons/svg/mystery-man.svg",
     "system": {
-      "abilities": { "str": { "value": 14 }, "dex": { "value": 16 }, "con": { "value": 12 }, "int": { "value": 2 }, "wis": { "value": 11 }, "cha": { "value": 4 } },
-      "attributes": { "hp": { "value": 26, "max": 26, "formula": "4d10 + 4" }, "ac": { "flat": 14, "calc": "flat" }, "movement": { "walk": 30, "climb": 30 } },
-      "details": {
-        "cr": 1, "alignment": "unaligned",
-        "type": { "value": "beast" },
-        "biography": { "value": "<p><strong>Bite.</strong> +5 to hit, reach 5 ft. Hit: 1d8+3 piercing, and the target must make a DC 11 Constitution save, taking 2d8 poison on a failure (half on a success). Poisoned for 1 hour on a failure.</p><p><strong>Web</strong> (Recharge 5-6). Ranged attack +5 to hit, range 30 ft. Hit: the target is restrained. Escape with a DC 12 Strength check. The webbing has AC 10 and 5 hit points; fire destroys it.</p><p><strong>Spider Climb.</strong> Climbs difficult surfaces, including upside down on ceilings.</p><p><strong>Web Sense and Web Walker.</strong> Knows where creatures in contact with its web are. Ignores movement restrictions from webbing.</p><p>Skills Stealth +7, Perception +2. Blindsight 10 ft, darkvision 60 ft. Passive Perception 12.</p><p>Source: Mournwatch Wood, The Tangled Hollow.</p>" }
+      "abilities": {
+        "str": {
+          "value": 14
+        },
+        "dex": {
+          "value": 16
+        },
+        "con": {
+          "value": 12
+        },
+        "int": {
+          "value": 2
+        },
+        "wis": {
+          "value": 11
+        },
+        "cha": {
+          "value": 4
+        }
       },
-      "traits": { "size": "lg" }
+      "attributes": {
+        "hp": {
+          "value": 26,
+          "max": 26,
+          "formula": "4d10 + 4"
+        },
+        "ac": {
+          "flat": 14,
+          "calc": "flat"
+        },
+        "movement": {
+          "walk": 30,
+          "climb": 30
+        }
+      },
+      "details": {
+        "cr": 1,
+        "alignment": "unaligned",
+        "type": {
+          "value": "beast"
+        },
+        "biography": {
+          "value": "<p><strong>Bite.</strong> +5 to hit, reach 5 ft. Hit: 1d8+3 piercing, and the target must make a DC 11 Constitution save, taking 2d8 poison on a failure (half on a success). Poisoned for 1 hour on a failure.</p><p><strong>Web</strong> (Recharge 5-6). Ranged attack +5 to hit, range 30 ft. Hit: the target is restrained. Escape with a DC 12 Strength check. The webbing has AC 10 and 5 hit points; fire destroys it.</p><p><strong>Spider Climb.</strong> Climbs difficult surfaces, including upside down on ceilings.</p><p><strong>Web Sense and Web Walker.</strong> Knows where creatures in contact with its web are. Ignores movement restrictions from webbing.</p><p>Skills Stealth +7, Perception +2. Blindsight 10 ft, darkvision 60 ft. Passive Perception 12.</p><p>Source: Mournwatch Wood, The Tangled Hollow.</p>"
+        }
+      },
+      "traits": {
+        "size": "lg"
+      }
     },
     "items": [
       {
@@ -1643,17 +2181,63 @@
     "type": "npc",
     "img": "icons/svg/mystery-man.svg",
     "system": {
-      "abilities": { "str": { "value": 19 }, "dex": { "value": 6 }, "con": { "value": 15 }, "int": { "value": 10 }, "wis": { "value": 10 }, "cha": { "value": 6 } },
-      "attributes": { "hp": { "value": 59, "max": 59, "formula": "7d12 + 14" }, "ac": { "flat": 13, "calc": "flat" }, "movement": { "walk": 20 } },
+      "abilities": {
+        "str": {
+          "value": 19
+        },
+        "dex": {
+          "value": 6
+        },
+        "con": {
+          "value": 15
+        },
+        "int": {
+          "value": 10
+        },
+        "wis": {
+          "value": 10
+        },
+        "cha": {
+          "value": 6
+        }
+      },
+      "attributes": {
+        "hp": {
+          "value": 59,
+          "max": 59,
+          "formula": "7d12 + 14"
+        },
+        "ac": {
+          "flat": 13,
+          "calc": "flat"
+        },
+        "movement": {
+          "walk": 20
+        }
+      },
       "details": {
-        "cr": 2, "alignment": "unaligned",
-        "type": { "value": "plant" },
-        "biography": { "value": "<p><strong>Slam.</strong> +6 to hit, reach 10 ft. Hit: 3d6+4 bludgeoning.</p><p>A bramble crown grips the tree. It burns away when the Warden is reduced to 25% hit points or after 2 rounds of fire, and the Warden then collapses into a peaceful tree.</p><p>Vulnerable to fire. Resist bludgeoning and piercing. Passive Perception 10. Language: one language known by its creator.</p><p>Source: Mournwatch Wood, The Warden's Gate. Used when the Trial of the Wood fails or the party chooses combat.</p>" }
+        "cr": 2,
+        "alignment": "unaligned",
+        "type": {
+          "value": "plant"
+        },
+        "biography": {
+          "value": "<p><strong>Slam.</strong> +6 to hit, reach 10 ft. Hit: 3d6+4 bludgeoning.</p><p>A bramble crown grips the tree. It burns away when the Warden is reduced to 25% hit points or after 2 rounds of fire, and the Warden then collapses into a peaceful tree.</p><p>Vulnerable to fire. Resist bludgeoning and piercing. Passive Perception 10. Language: one language known by its creator.</p><p>Source: Mournwatch Wood, The Warden's Gate. Used when the Trial of the Wood fails or the party chooses combat.</p>"
+        }
       },
       "traits": {
         "size": "huge",
-        "dr": { "value": ["bludgeoning", "piercing"] },
-        "dv": { "value": ["fire"] }
+        "dr": {
+          "value": [
+            "bludgeoning",
+            "piercing"
+          ]
+        },
+        "dv": {
+          "value": [
+            "fire"
+          ]
+        }
       }
     },
     "items": [
@@ -1703,6 +2287,648 @@
                     "number": 3,
                     "denomination": 6,
                     "bonus": "4",
+                    "types": [
+                      "bludgeoning"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "key": "zombie",
+    "name": "Zombie",
+    "type": "npc",
+    "img": "icons/svg/mystery-man.svg",
+    "system": {
+      "abilities": {
+        "str": {
+          "value": 13
+        },
+        "dex": {
+          "value": 6
+        },
+        "con": {
+          "value": 16
+        },
+        "int": {
+          "value": 3
+        },
+        "wis": {
+          "value": 6
+        },
+        "cha": {
+          "value": 5
+        }
+      },
+      "attributes": {
+        "hp": {
+          "value": 15,
+          "max": 15,
+          "formula": "2d8 + 6"
+        },
+        "ac": {
+          "flat": 8,
+          "calc": "flat"
+        },
+        "movement": {
+          "walk": 20
+        }
+      },
+      "details": {
+        "cr": 0.25,
+        "alignment": "neutral evil",
+        "type": {
+          "value": "undead"
+        },
+        "biography": {
+          "value": "<p><strong>Slam.</strong> +3 to hit, reach 5 ft. Hit: 1d6+1 bludgeoning.</p><p><strong>Undead Fortitude.</strong> If damage reduces the zombie to 0 hit points, it must make a Constitution saving throw with a DC of 5 + the damage taken, unless the damage is radiant or from a critical hit. On a success, the zombie drops to 1 hit point instead.</p><p>Damage Immunities poison. Condition Immunities poisoned. Darkvision 60 ft, passive Perception 8. Understands the languages it knew in life but can't speak.</p><p>Source: Escape from Castle Mournwatch, Part 3 - Greymark Under Siege.</p>"
+        }
+      },
+      "traits": {
+        "size": "med",
+        "di": {
+          "value": [
+            "poison"
+          ]
+        },
+        "ci": {
+          "value": [
+            "poisoned"
+          ]
+        }
+      }
+    },
+    "items": [
+      {
+        "_id": "b8m96qGyzWZpHQKh",
+        "name": "Slam",
+        "type": "weapon",
+        "img": "icons/svg/sword.svg",
+        "system": {
+          "description": {
+            "value": "<p>Melee attack, reach 5 ft. Hit: 1d6+1 bludgeoning.</p>"
+          },
+          "type": {
+            "value": "natural",
+            "baseItem": ""
+          },
+          "properties": [],
+          "equipped": true,
+          "proficient": 1,
+          "range": {
+            "value": null,
+            "long": null,
+            "reach": 5,
+            "units": "ft"
+          },
+          "activities": {
+            "p79T922UYQhZvN3E": {
+              "_id": "p79T922UYQhZvN3E",
+              "type": "attack",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "attack": {
+                "flat": true,
+                "bonus": "3",
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                }
+              },
+              "damage": {
+                "includeBaseDamage": false,
+                "parts": [
+                  {
+                    "number": 1,
+                    "denomination": 6,
+                    "bonus": "1",
+                    "types": [
+                      "bludgeoning"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "key": "corpse-cart-husk",
+    "name": "Corpse-Cart Husk",
+    "type": "npc",
+    "img": "icons/svg/mystery-man.svg",
+    "system": {
+      "abilities": {
+        "str": {
+          "value": 19
+        },
+        "dex": {
+          "value": 6
+        },
+        "con": {
+          "value": 16
+        },
+        "int": {
+          "value": 3
+        },
+        "wis": {
+          "value": 6
+        },
+        "cha": {
+          "value": 5
+        }
+      },
+      "attributes": {
+        "hp": {
+          "value": 59,
+          "max": 59,
+          "formula": "7d10 + 21"
+        },
+        "ac": {
+          "flat": 11,
+          "calc": "flat"
+        },
+        "movement": {
+          "walk": 25
+        }
+      },
+      "details": {
+        "cr": 2,
+        "alignment": "chaotic evil",
+        "type": {
+          "value": "undead"
+        },
+        "biography": {
+          "value": "<p><strong>Slam.</strong> +6 to hit, reach 5 ft. Hit: 2d8+4 bludgeoning.</p><p><strong>Necrotic Burst</strong> (Recharge 5-6). 10-ft-radius emanation; each creature in it must make a DC 12 Constitution saving throw, taking 2d6 necrotic damage on a failure or half on a success.</p><p><strong>Shardbound.</strong> While within 30 ft of the Necrotic Shard, the Husk has advantage on saving throws and regains 5 hit points at the start of its turn. Destroying or consecrating the Shard ends this trait, and the Husk collapses when the Shard is neutralized.</p><p>Damage Immunities poison. Condition Immunities charmed, frightened, poisoned. Darkvision 60 ft, passive Perception 8.</p><p>Source: Escape from Castle Mournwatch, Part 3 - Greymark Under Siege. Boss outside Mayor's Hall.</p>"
+        }
+      },
+      "traits": {
+        "size": "lg",
+        "di": {
+          "value": [
+            "poison"
+          ]
+        },
+        "ci": {
+          "value": [
+            "charmed",
+            "frightened",
+            "poisoned"
+          ]
+        }
+      }
+    },
+    "items": [
+      {
+        "_id": "qI2094XEl5c6NokS",
+        "name": "Slam",
+        "type": "weapon",
+        "img": "icons/svg/sword.svg",
+        "system": {
+          "description": {
+            "value": "<p>Melee attack, reach 5 ft. Hit: 2d8+4 bludgeoning.</p>"
+          },
+          "type": {
+            "value": "natural",
+            "baseItem": ""
+          },
+          "properties": [],
+          "equipped": true,
+          "proficient": 1,
+          "range": {
+            "value": null,
+            "long": null,
+            "reach": 5,
+            "units": "ft"
+          },
+          "activities": {
+            "c7jlJeznBvAvDOAG": {
+              "_id": "c7jlJeznBvAvDOAG",
+              "type": "attack",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "attack": {
+                "flat": true,
+                "bonus": "6",
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                }
+              },
+              "damage": {
+                "includeBaseDamage": false,
+                "parts": [
+                  {
+                    "number": 2,
+                    "denomination": 8,
+                    "bonus": "4",
+                    "types": [
+                      "bludgeoning"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "syeCFjtIENpYj5vq",
+        "name": "Necrotic Burst",
+        "type": "spell",
+        "img": "icons/svg/daze.svg",
+        "system": {
+          "description": {
+            "value": "<p>10-ft radius. DC 12 Constitution save; 2d6 necrotic on a failure, half on a success.</p>"
+          },
+          "level": 0,
+          "school": "nec",
+          "method": "innate",
+          "prepared": 2,
+          "properties": [
+            "vocal",
+            "somatic"
+          ],
+          "range": {
+            "value": 10,
+            "units": "ft"
+          },
+          "activities": {
+            "5bbNfpqby81c931l": {
+              "_id": "5bbNfpqby81c931l",
+              "type": "save",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "save": {
+                "ability": [
+                  "con"
+                ],
+                "dc": {
+                  "calculation": "flat",
+                  "formula": "12"
+                }
+              },
+              "damage": {
+                "onSave": "half",
+                "parts": [
+                  {
+                    "number": 2,
+                    "denomination": 6,
+                    "bonus": "0",
+                    "types": [
+                      "necrotic"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "key": "sister-maren",
+    "name": "Sister Maren",
+    "type": "npc",
+    "img": "icons/svg/mystery-man.svg",
+    "system": {
+      "abilities": {
+        "str": {
+          "value": 10
+        },
+        "dex": {
+          "value": 12
+        },
+        "con": {
+          "value": 10
+        },
+        "int": {
+          "value": 10
+        },
+        "wis": {
+          "value": 15
+        },
+        "cha": {
+          "value": 13
+        }
+      },
+      "attributes": {
+        "hp": {
+          "value": 13,
+          "max": 13,
+          "formula": "3d8"
+        },
+        "ac": {
+          "flat": 13,
+          "calc": "flat"
+        },
+        "movement": {
+          "walk": 30
+        }
+      },
+      "details": {
+        "cr": 0.25,
+        "alignment": "neutral good",
+        "type": {
+          "value": "humanoid"
+        },
+        "biography": {
+          "value": "<p><strong>Sacred Flame.</strong> Ranged spell attack +4 to hit, range 60 ft. Hit: 1d8 radiant.</p><p><strong>Spellcasting.</strong> Wisdom (spell save DC 12, +4 to hit). 1st level (2 slots): <em>cure wounds</em> (1d8+2), <em>sanctuary</em>.</p><p><strong>Mace.</strong> +2 to hit, reach 5 ft. Hit: 1d6 bludgeoning.</p><p><strong>Holy Water.</strong> Carries 2 vials; pouring one on the Necrotic Shard consecrates it.</p><p><strong>Stabilize.</strong> Once per scene she can stabilize one downed villager or PC as an action.</p><p>Skills Religion +4, Perception +4. Passive Perception 12. Languages Common.</p><p>Source: Escape from Castle Mournwatch, Part 3 - Dawn Chapel ally. Non-combat unless attacked first.</p>"
+        }
+      },
+      "traits": {
+        "size": "med",
+        "languages": {
+          "value": [
+            "common"
+          ]
+        }
+      },
+      "spells": {
+        "spell1": {
+          "value": 2,
+          "override": 2
+        }
+      }
+    },
+    "items": [
+      {
+        "_id": "tjTSr7TSA1IW4eco",
+        "name": "Mace",
+        "type": "weapon",
+        "img": "icons/svg/sword.svg",
+        "system": {
+          "description": {
+            "value": "<p>Melee attack, reach 5 ft. Hit: 1d6 bludgeoning.</p>"
+          },
+          "type": {
+            "value": "simpleM",
+            "baseItem": ""
+          },
+          "properties": [],
+          "equipped": true,
+          "proficient": 1,
+          "range": {
+            "value": null,
+            "long": null,
+            "reach": 5,
+            "units": "ft"
+          },
+          "activities": {
+            "VGa7Ugl6CJzaeqhz": {
+              "_id": "VGa7Ugl6CJzaeqhz",
+              "type": "attack",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "attack": {
+                "flat": true,
+                "bonus": "2",
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                }
+              },
+              "damage": {
+                "includeBaseDamage": false,
+                "parts": [
+                  {
+                    "number": 1,
+                    "denomination": 6,
+                    "bonus": "0",
+                    "types": [
+                      "bludgeoning"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "yVbPpMveSeYuhKP9",
+        "name": "Sacred Flame",
+        "type": "spell",
+        "img": "icons/svg/daze.svg",
+        "system": {
+          "description": {
+            "value": "<p>Ranged spell attack, range 60 ft. Hit: 1d8 radiant.</p>"
+          },
+          "level": 0,
+          "school": "evo",
+          "method": "spell",
+          "prepared": 2,
+          "properties": [
+            "vocal",
+            "somatic"
+          ],
+          "range": {
+            "value": 60,
+            "units": "ft"
+          },
+          "activities": {
+            "MlusC26NP61JcvqL": {
+              "_id": "MlusC26NP61JcvqL",
+              "type": "attack",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "attack": {
+                "flat": true,
+                "bonus": "4",
+                "type": {
+                  "value": "ranged",
+                  "classification": "spell"
+                }
+              },
+              "damage": {
+                "includeBaseDamage": false,
+                "parts": [
+                  {
+                    "number": 1,
+                    "denomination": 8,
+                    "bonus": "0",
+                    "types": [
+                      "radiant"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "yhOAD2YiFQmuX7RA",
+        "name": "Cure Wounds",
+        "type": "spell",
+        "img": "icons/svg/daze.svg",
+        "system": {
+          "description": {
+            "value": "<p>Heals 1d8 + 2 hit points.</p>"
+          },
+          "level": 1,
+          "school": "evo",
+          "method": "spell",
+          "prepared": 2,
+          "properties": [
+            "vocal",
+            "somatic"
+          ],
+          "range": {
+            "units": "touch"
+          },
+          "activities": {
+            "JCq8dtxCq4rYIT0A": {
+              "_id": "JCq8dtxCq4rYIT0A",
+              "type": "heal",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "healing": {
+                "number": 1,
+                "denomination": 8,
+                "bonus": "2",
+                "types": [
+                  "healing"
+                ]
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "key": "greymark-villager",
+    "name": "Greymark Villager",
+    "type": "npc",
+    "img": "icons/svg/mystery-man.svg",
+    "system": {
+      "abilities": {
+        "str": {
+          "value": 10
+        },
+        "dex": {
+          "value": 10
+        },
+        "con": {
+          "value": 10
+        },
+        "int": {
+          "value": 10
+        },
+        "wis": {
+          "value": 10
+        },
+        "cha": {
+          "value": 10
+        }
+      },
+      "attributes": {
+        "hp": {
+          "value": 4,
+          "max": 4,
+          "formula": "1d8"
+        },
+        "ac": {
+          "flat": 10,
+          "calc": "flat"
+        },
+        "movement": {
+          "walk": 30
+        }
+      },
+      "details": {
+        "cr": 0,
+        "alignment": "any alignment",
+        "type": {
+          "value": "humanoid"
+        },
+        "biography": {
+          "value": "<p><strong>Club.</strong> +2 to hit, reach 5 ft. Hit: 1d4 bludgeoning.</p><p>Commoner (CR 0). Use for Greymark's 12 rescue targets; Branik can be given a +3 hammer (1d6+1 bludgeoning) while he defends the forge.</p><p>Languages Common.</p><p>Source: Escape from Castle Mournwatch, Part 3 - Greymark Under Siege.</p>"
+        }
+      },
+      "traits": {
+        "size": "med",
+        "languages": {
+          "value": [
+            "common"
+          ]
+        }
+      }
+    },
+    "items": [
+      {
+        "_id": "czbaeh2UpebAB3xI",
+        "name": "Club",
+        "type": "weapon",
+        "img": "icons/svg/sword.svg",
+        "system": {
+          "description": {
+            "value": "<p>Melee attack, reach 5 ft. Hit: 1d4 bludgeoning.</p>"
+          },
+          "type": {
+            "value": "simpleM",
+            "baseItem": ""
+          },
+          "properties": [],
+          "equipped": true,
+          "proficient": 1,
+          "range": {
+            "value": null,
+            "long": null,
+            "reach": 5,
+            "units": "ft"
+          },
+          "activities": {
+            "V6sxpRaCfRKIQj52": {
+              "_id": "V6sxpRaCfRKIQj52",
+              "type": "attack",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "attack": {
+                "flat": true,
+                "bonus": "2",
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                }
+              },
+              "damage": {
+                "includeBaseDamage": false,
+                "parts": [
+                  {
+                    "number": 1,
+                    "denomination": 4,
+                    "bonus": "0",
                     "types": [
                       "bludgeoning"
                     ]

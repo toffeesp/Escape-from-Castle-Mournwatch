@@ -1,6 +1,6 @@
 # GM Run Notes: Escape from Castle Mournwatch
 
-Version 2.2.17. Rules: D&D 2024 (5.5e), dnd5e system, Foundry VTT v14+. Party: 3–5 characters at level 3.
+Version 2.3.0. Rules: D&D 2024 (5.5e), dnd5e system, Foundry VTT v14+. Party: 3–5 characters at level 3.
 
 This guide covers setup, running each scene in order, puzzle answers, encounters, traps and hazards, and resets. Stat blocks are in `docs/encounters.md`. The GM room notes inside each scene carry the same detail at the table.
 
@@ -16,11 +16,11 @@ This guide covers setup, running each scene in order, puzzle answers, encounters
 
 ### Scenes and permissions
 - Scenes import with **Observer** ownership for players. Hide a scene in its configuration until you want the party there.
-- Activate **Castle Mournwatch** to start. Activate each Mournwatch Wood scene as the party reaches it, or use the Forest Trail "Go to" button (it moves everyone).
+- Activate **Castle Mournwatch** to start. Activate each Mournwatch Wood scene as the party reaches it, or use the Forest Trail "Go to" button (it moves everyone). Activate **Greymark — Under Siege** when the party leaves the Warden's Gate for the Wayfarer's Road.
 
 ### Macros and journals
-- Players need the **Use Script Macros** permission to run Vault Seals, Lantern Glade and Forest Trail.
-- Run each macro once as GM first. This creates its state journal: "Vault Seals — State", "Lantern Glade — State" and "Forest Trail — State". The journals are created with Owner permission for players.
+- Players need the **Use Script Macros** permission to run Vault Seals, Lantern Glade, Forest Trail and Greymark Rescue.
+- Run each macro once as GM first. This creates its state journal: "Vault Seals — State", "Lantern Glade — State", "Forest Trail — State" and "Greymark Rescue — State". The journals are created with Owner permission for players.
 - A connected GM client must be online for a puzzle solve to open a door or gate. If none is connected, the solve is still saved and you open it by hand.
 
 ### Party prep
@@ -31,7 +31,7 @@ This guide covers setup, running each scene in order, puzzle answers, encounters
 
 ### Materials to have open
 - `docs/encounters.md` (stat blocks and budgets).
-- The Forest Trail macro (for the forest scenes) and the Lantern Glade macro.
+- The Forest Trail macro (for the forest scenes), the Lantern Glade macro and the Greymark Rescue macro (for Part 3).
 - This file.
 
 ---
@@ -56,6 +56,8 @@ This guide covers setup, running each scene in order, puzzle answers, encounters
 The party wakes in the **Magic Room** of Castle Mournwatch with their memories of the castle wiped by the **Sentient Spellbook**, so they do not remember how they got there, who owns the castle, or how to leave. Their names and skills remain, and so does the reason they came: they made a deal with the **Grand Wizard of Shadowfen** to steal the spellbook in return for **potions of transformation**. The **Sentient Spellbook** hovering over the lectern is the book they came to steal, and it must be carried out safely to claim the potions.
 
 They leave through the castle, into the old **Mournwatch Wood**, and north along the Warden's Walk through five forest scenes. Each forest scene has a puzzle, a fight, or a choice. The Warden's Gate leads to the Wayfarer's Road and the village of Greymark, which ends Part 2.
+
+In **Part 3**, the party reaches Greymark on the way to Shadowfen to find the village invaded by zombies loosed from a Shadowfen corpse-cart. They must save as many of its 12 villagers as possible and stop the dead by destroying or consecrating the Necrotic Shard.
 
 The spellbook is awake from the start and is the source of the party's memory loss. It **helps or hinders as it sees fit** and can keep doing so through the whole adventure. Plan its behaviour in advance: each scene lists sample help and hinder actions in `docs/encounters.md`.
 
@@ -195,6 +197,39 @@ The **Forest Trail** macro tracks progress and shows each scene's read-aloud tex
 
 ---
 
+## 6b. Part 3: Greymark — Under Siege
+
+**Read-aloud:** "The road drops into Greymark, a small way-village of timber and thatch. Smoke hangs low. A black wagon lies shattered beside the square, green light pulsing from a cracked crystal among the corpses. Villagers pound on doors and cry from windows as shambling figures drag themselves through the mud. From somewhere ahead, a child screams."
+
+**Goal:** save as many of the **12 villagers** as possible and **stop the zombies**. The south road returns to The Warden's Gate; the north road continues toward Shadowfen once the village is safe.
+
+### Stopping the zombies — the Necrotic Shard
+- The **Necrotic Shard** sits in the shattered Shadowfen corpse-cart at **(1550,900)** in the village square. It is an object: AC 13, 15 HP, immune to poison/psychic/necrotic, vulnerable to radiant, resistant to nonmagical weapon damage.
+- **Destroy it** by reducing it to 0 HP, or **consecrate it** by carrying it to the Dawn Chapel font at **(550,405)** and using an action with **DC 13 Religion** (automatic if Sister Maren is free and present), or by pouring one of her vials of holy water on it.
+- Either way, **every zombie in Greymark collapses inert at the end of the round**, and the Corpse-Cart Husk loses its Shardbound trait and collapses with them.
+- **Escalation:** at the end of each round roll d6; on 1–2, one corpse within 60 ft of the shard rises as a Zombie (max +3 added). Use this to create urgency without swamping the party.
+- **Spellbook angle:** the corpse-cart bears the Grand Wizard of Shadowfen's rune. The Sentient Spellbook can warn of the undead, cast *sleep* or *web* to hold zombies back, shriek and draw more of them, or sulk about the bargain.
+
+### The five buildings (12 villagers)
+| # | Building | Villagers | Zombies | Pressure & features |
+|---|---|---:|---:|---|
+| 1 | **Dawn Chapel** (NW) | Sister Maren (ally) + 2 | 2 at (650,680), (760,700) | Safe rally point; font at (550,405). Door breaks round 4, Maren endangered round 6. Maren stabilizes one downed villager/PC once, casts *cure wounds* 1/day and carries 2 holy water vials. |
+| 2 | **The Wayfarer Inn** (W) | Dalla, 1 traveler, 1 child upstairs | 2 in common room, +1 at stairs round 3 | Stair door barricadable (DC 12 Athletics, buys 2 rounds); oil lamp can be dashed for 1d6 fire in a 5-ft square; east upstairs window escape with a 50-ft rope. Breaks round 3, civilians endangered round 5. |
+| 3 | **Miller's Millhouse** (NE) | Tomas, Lysa, Joren (loft) | 2 below | Mill wheel lever at (1800,460): bonus action, creature in wheel space (1640,460) makes DC 13 Strength save or takes 1d10 bludgeoning and falls prone/restrained. Noise draws 1 roaming Zombie on round 2. Millrace: DC 13 Acrobatics or 1d6 bludgeoning. |
+| 4 | **Branik's Forge** (SW) | Branik, Pell | 2 outside north door | Hot forge at (390,1550): shove/push a creature into the coals, DC 13 Dex save, 2d6 fire (1d6 on success). Branik can hand a PC a weapon; he fights with a +3 hammer (1d6+1) if freed. |
+| 5 | **Mayor's Hall** (SE) | Mayor Hesta + 2 in cellar | 1 Zombie + Corpse-Cart Husk outside | Cellar hatch (DC 10 Perception at 1980,1430) holds until round 6. The Husk and its guard are near the corpse-cart at (1620,890). |
+
+A **roaming Zombie** starts in the square at (1200,1030); the mill wheel or cart crash draws 1 more from the north road (1200,200) on round 2.
+
+### Running the rescue
+- **Stage the fight:** keep only 2–4 zombies active at a time. Villagers and barricades buy rounds while the party moves between buildings.
+- **Rescue score:** villagers count as saved once escorted to the Dawn Chapel or off the south road. Run **Greymark Rescue** to track each building (Threatened / Saved / Overrun), round pressure, Sister Maren, shard status and the saved count out of 12. 0–3 grim survival, 4–7 hard-won rescue, 8–11 heroic, 12 everyone saved.
+- **Downed villagers** are at 0 HP, not instantly dead, unless you want higher stakes. Sister Maren can stabilize one per scene.
+- **Rewards:** Mayor Hesta gives 75 gp and a silver moon-charm (1 use: advantage on one death save) if she survives; Sister Maren gives 2 vials of holy water if the chapel stands; the Wayfarer Inn offers free lodging and a rumour that Shadowfen's dead-wagons travel the north road by night; the Husk's wreck holds 20 gp in blackened Shadowfen coins and a lead-lined rune plate.
+- **For 3 PCs:** use 7 Zombies instead of 10 and set the Corpse-Cart Husk to 45 HP. Full stat blocks and budgets are in `docs/encounters.md`.
+
+---
+
 ## 7. The Sentient Spellbook
 
 The book is the party's objective and it never stops being a wildcard.
@@ -222,6 +257,7 @@ The book is the party's objective and it never stops being a wildcard.
 | Forest: Tangled Hollow | 2 Giant Spiders | 600 | Medium (4 PCs). |
 | Forest: Lantern Glade | Elowen (non-combat) | — | Only if attacked. |
 | Forest: Warden's Gate | Hollow Warden (Awakened Tree) | 450 | Medium (3 PCs). Trial or combat. |
+| Village: Greymark | 10 Zombies + Corpse-Cart Husk | 950 raw | Staged in 5 buildings: Medium–Hard per wave. 7 Zombies / Husk 45 HP for 3 PCs. |
 
 Budgets for 3–5 PCs are in `docs/encounters.md`.
 
@@ -240,6 +276,7 @@ Budgets for 3–5 PCs are in `docs/encounters.md`.
 - **Vault Seals:** GM Reset in the macro. It relocks the door and clears the sequence.
 - **Lantern Glade:** GM Reset in the macro. It relocks the gate. It does not remove the Warden's Favor unless the GM clears it in the macro.
 - **Forest Trail:** clear progress from the macro's GM tools.
+- **Greymark Rescue:** "Reset all progress" in the macro's GM tools (click twice to confirm). Return surviving zombies and the shard to active by hand if you replay the scene.
 
 ### Known gaps and manual steps
 - **Forest fall damage** is not applied automatically. The GM applies it.
@@ -249,6 +286,7 @@ Budgets for 3–5 PCs are in `docs/encounters.md`.
 - **Perception checks** (secret doors, trap spotting, the snare) are rolled by the players. The module does not roll them.
 - **Hollow Warden** and **Elowen** are narrative. There is no automatic combat or parley flow.
 - The **Crypt Revenant's** max-HP reduction (Grave Touch) and **Spider Web** restraint are manual.
+- **Greymark** rescue status, round pressure, zombie escalation, the Necrotic Shard and the building hazards (oil lamp, mill wheel, hot forge, barricades) are all resolved at the table; the Greymark Rescue macro is a shared progress tracker, not an automated combat or hazard system.
 
 ---
 
@@ -271,7 +309,8 @@ Budgets for 3–5 PCs are in `docs/encounters.md`.
 ## 11. Session Checklist
 
 **Before:**
-- [ ] Module on version 2.2.17 (or the latest release), imported with Replace if upgrading.
+- [ ] Module on version 2.3.0 (or the latest release), imported with Replace if upgrading.
+- [ ] If running Part 3, import the Greymark scene, Greymark Rescue macro and Part 3 actors with Replace if upgrading.
 - [ ] Macros run once as GM; state journals exist.
 - [ ] Players have Use Script Macros.
 - [ ] PCs have assigned characters.
@@ -287,7 +326,8 @@ Budgets for 3–5 PCs are in `docs/encounters.md`.
 - [ ] Mossback's riddle answer and Brina's rhyme: confirm the lantern order matches.
 - [ ] Lantern Glade: Fox → Owl → Stag.
 - [ ] Warden's Gate: favor, trial or combat.
+- [ ] Greymark: run Greymark Rescue as GM once, stage the zombies, track the 12 villagers and resolve the Necrotic Shard.
 
 **After:**
-- [ ] Note what the party kept and what they lost.
-- [ ] Reset hazards and the Forest Trail for the next session, or keep them as they stand.
+- [ ] Note what the party kept and what they lost, including the Greymark rescue score.
+- [ ] Reset hazards, the Forest Trail and Greymark Rescue for the next session, or keep them as they stand.

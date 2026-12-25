@@ -32,6 +32,7 @@ Monster XP: CR 1/8 = 25, CR 1/4 = 50, CR 1 = 200, CR 2 = 450, CR 3 = 700.
 | Forest: Tangled Hollow | 2 Giant Spiders | 200 × 2 × 1.5 = 600 | Medium (4 PCs) |
 | Forest: Lantern Glade | Elowen (non-combat) | — | — |
 | Forest: Warden's Gate | Hollow Warden (Awakened Tree) | 450 | Medium (3 PCs) |
+| Village: Greymark Under Siege | 10 Zombies + Corpse-Cart Husk (staged in 5 buildings) | 950 raw (750 with 1 fewer Zombie) | Staged: Medium to Hard per wave; deadly if all fought at once |
 
 ---
 
@@ -155,6 +156,61 @@ Monster XP: CR 1/8 = 25, CR 1/4 = 50, CR 1 = 200, CR 2 = 450, CR 3 = 700.
 - **Damage Vulnerabilities** fire · **Damage Resistances** bludgeoning, piercing · **Senses** passive Perception 10 · **Languages** one language known by its creator
 - **Slam.** *Melee Attack:* +6 to hit, reach 10 ft. *Hit:* 3d6+4 bludgeoning.
 - The Hollow Warden has a bramble crown that burns away when it is reduced to 25% hit points or after 2 rounds of fire. It then collapses into a peaceful tree.
+
+---
+
+## Part 3 - Greymark Under Siege
+
+The party reaches the way-village of Greymark on the road to Shadowfen as a shattered Shadowfen corpse-cart unleashes zombies. **Goal:** save as many of the 12 villagers as possible and stop the zombies by destroying or consecrating the **Necrotic Shard** in the corpse-cart at (1550,900).
+
+### Staging and budgets
+- Do not run the whole village as one fight. Keep 2-4 zombies active at a time; barricades and villagers buy rounds while the party moves between five buildings.
+- 10 Zombies (50 XP each) + 1 Corpse-Cart Husk (450 XP) = 950 XP raw. For 3 PCs drop 3 Zombies (7 total, 800 XP) and set the Husk to 45 HP. Add at most 3 extra Zombies from the shard's escalation roll.
+- **Shard:** AC 13, 15 HP; immune poison, psychic and necrotic; vulnerable to radiant; resistant to nonmagical weapon damage. Reduce it to 0 HP, or bring it to the Dawn Chapel font (550,405) and use an action with DC 13 Religion (automatic if Sister Maren is free), or pour holy water on it. Neutralizing the shard collapses every zombie in Greymark at the end of the round.
+- **Escalation:** at the end of each round roll d6; on 1-2, one corpse within 60 ft of the shard rises as a Zombie (max +3 total).
+- **Rescue score:** 12 villagers total - Chapel 2, Inn 3, Mill 3, Forge 2, Mayor's Hall 2. Sister Maren is an ally and is not counted. Villagers count as saved once escorted to the Dawn Chapel or off the south road. 0-3 grim survival, 4-7 hard-won, 8-11 heroic, 12 everyone saved.
+
+### Zombie (CR 1/4, 50 XP)
+*Medium undead, neutral evil*
+- **AC** 8 · **HP** 15 (2d8+6) · **Speed** 20 ft
+- STR 13 (+1) · DEX 6 (-2) · CON 16 (+3) · INT 3 (-4) · WIS 6 (-2) · CHA 5 (-3)
+- **Saving Throws** Wis +0 · **Damage Immunities** poison · **Condition Immunities** poisoned
+- **Senses** darkvision 60 ft, passive Perception 8 · **Languages** understands the languages it knew in life but can't speak
+- **Undead Fortitude.** If damage reduces the zombie to 0 hit points, it must make a Constitution saving throw with a DC of 5 + the damage taken, unless the damage is radiant or from a critical hit. On a success, the zombie drops to 1 hit point instead.
+- **Slam.** *Melee Attack:* +3 to hit, reach 5 ft. *Hit:* 1d6+1 bludgeoning.
+
+### Corpse-Cart Husk (CR 2, 450 XP), Part 3 boss
+*Large undead, chaotic evil*
+- **AC** 11 · **HP** 59 (7d10+21) · **Speed** 25 ft
+- STR 19 (+4) · DEX 6 (-2) · CON 16 (+3) · INT 3 (-4) · WIS 6 (-2) · CHA 5 (-3)
+- **Damage Immunities** poison · **Condition Immunities** charmed, frightened, poisoned
+- **Senses** darkvision 60 ft, passive Perception 8 · **Languages** none
+- **Shardbound.** While within 30 ft of the Necrotic Shard, the Husk has advantage on saving throws and regains 5 hit points at the start of its turn. Neutralizing the shard ends this trait, and the Husk collapses with the rest of the dead.
+- **Slam.** *Melee Attack:* +6 to hit, reach 5 ft. *Hit:* 2d8+4 bludgeoning.
+- **Necrotic Burst** (Recharge 5-6). Each creature within 10 ft must make a DC 12 Constitution saving throw, taking 2d6 necrotic damage on a failure or half on a success.
+
+### Sister Maren (CR 1/4, 50 XP), Dawn Chapel ally
+*Medium humanoid (human), neutral good*
+- **AC** 13 (chain shirt) · **HP** 13 (3d8) · **Speed** 30 ft
+- STR 10 (+0) · DEX 12 (+1) · CON 10 (+0) · INT 10 (+0) · WIS 15 (+2) · CHA 13 (+1)
+- **Skills** Religion +4, Perception +4 · **Senses** passive Perception 12 · **Languages** Common
+- **Spellcasting.** Wisdom (spell save DC 12, +4 to hit). Cantrip: *sacred flame* (ranged spell attack, range 60 ft, 1d8 radiant). 1st level (2 slots): *cure wounds* (1d8+2), *sanctuary*.
+- **Mace.** *Melee Attack:* +2 to hit, reach 5 ft. *Hit:* 1d6 bludgeoning.
+- Carries 2 vials of holy water. Can stabilize one downed villager or PC once per scene. Will not abandon the chapel while zombies threaten it; non-combat unless attacked first.
+
+### Greymark Villager (Commoner, CR 0, 10 XP)
+*Medium humanoid, any alignment*
+- **AC** 10 · **HP** 4 (1d8) · **Speed** 30 ft
+- STR 10 (+0) · DEX 10 (+0) · CON 10 (+0) · INT 10 (+0) · WIS 10 (+0) · CHA 10 (+0)
+- **Club.** *Melee Attack:* +2 to hit, reach 5 ft. *Hit:* 1d4 bludgeoning.
+- Use these tokens for the 12 rescue targets. Branik the smith uses this block with a +3 hammer (1d6+1 bludgeoning) while defending the forge.
+
+### Village tactics and hazards
+- **Dawn Chapel (NW):** door (500,600)-(600,600), 2 Zombies approaching from (650,680) and (760,700); breaks through round 4, Maren endangered round 6. Font at (550,405) consecrates the shard.
+- **The Wayfarer Inn (W):** 2 Zombies in the common room, 1 more at the stairs on round 3; breaks through round 3, civilians endangered round 5. Oil lamp on the bar can be dashed for 1d6 fire in a 5-ft square; stair door can be barricaded (DC 12 Athletics) for 2 rounds; east upstairs window allows escape with a rope.
+- **Miller's Millhouse (NE):** 2 Zombies below, mill wheel lever at (1800,460) triggers a DC 13 Strength save or 1d10 bludgeoning and prone/restrained in the wheel; noise draws 1 roaming Zombie on round 2. Millrace crossing: DC 13 Acrobatics or 1d6 bludgeoning.
+- **Branik's Forge (SW):** 2 Zombies outside the north door; hot forge at (390,1550) - shove a creature into the coals (DC 13 Dexterity save, 2d6 fire on failure, 1d6 on success).
+- **Mayor's Hall (SE):** Mayor Hesta + 2 villagers hide in the cellar behind a hatch (DC 10 Perception; holds until round 6). The Husk and its Zombie guard are outside near the corpse-cart.
 
 ## Reference Notes
 

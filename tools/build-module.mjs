@@ -2,6 +2,7 @@
 //
 //   python tools/build_castle_scene.py      (regenerates scenes/castle-mournwatch.json)
 //   python tools/build_forest_scenes.py     (regenerates the five forest scene JSONs)
+//   python tools/build_greymark_scene.py    (regenerates scenes/greymark-under-siege.json)
 //   node tools/build-module.mjs
 //   MODULE_REPO=owner/repo node tools/build-module.mjs
 //
@@ -26,9 +27,10 @@ const SCENE_FILES = [
   "forest-broken-bridge.json",
   "forest-tangled-hollow.json",
   "forest-lantern-glade.json",
-  "forest-wardens-gate.json"
+  "forest-wardens-gate.json",
+  "greymark-under-siege.json"
 ];
-const MACRO_FILES = ["vault-seals.js", "lantern-glade.js", "forest-trail.js"];
+const MACRO_FILES = ["vault-seals.js", "lantern-glade.js", "forest-trail.js", "greymark-rescue.js"];
 const ACTOR_FILES = ["encounters.json"];
 
 const moduleJson = JSON.parse(readFileSync(join(root, "module-src/module.json"), "utf8").replace(/^\uFEFF/, ""));
@@ -39,7 +41,7 @@ if (moduleJson.id !== MODULE_ID) {
 for (const file of SCENE_FILES) {
   const scenePath = join(root, "scenes", file);
   if (!existsSync(scenePath)) {
-    throw new Error(`scenes/${file} missing. Run python tools/build_castle_scene.py and python tools/build_forest_scenes.py.`);
+    throw new Error(`scenes/${file} missing. Run python tools/build_castle_scene.py, python tools/build_forest_scenes.py and python tools/build_greymark_scene.py.`);
   }
   JSON.parse(readFileSync(scenePath, "utf8"));
 }

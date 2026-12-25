@@ -44,6 +44,7 @@ jobs:
         run: |
           python tools/build_castle_scene.py
           python tools/build_forest_scenes.py
+          python tools/build_greymark_scene.py
 
       - name: Build module
         env:
