@@ -1,6 +1,6 @@
 # GM Run Notes: Escape from Castle Mournwatch
 
-Version 2.3.1. Rules: D&D 2024 (5.5e), dnd5e system, Foundry VTT v14+. Party: 3–5 characters at level 3.
+Version 2.3.3. Rules: D&D 2024 (5.5e), dnd5e system, Foundry VTT v14+. Party: 3–5 characters at level 3.
 
 This guide covers setup, running each scene in order, puzzle answers, encounters, traps and hazards, and resets. Stat blocks are in `docs/encounters.md`. The GM room notes inside each scene carry the same detail at the table.
 
@@ -217,7 +217,7 @@ The **Forest Trail** macro tracks progress and shows each scene's read-aloud tex
 | 2 | **The Wayfarer Inn** (W) | Dalla, 1 traveler, 1 child upstairs | 2 in common room, +1 at stairs round 3 | Stair door barricadable (DC 12 Athletics, buys 2 rounds); oil lamp can be dashed for 1d6 fire in a 5-ft square; east upstairs window escape with a 50-ft rope. Breaks round 3, civilians endangered round 5. |
 | 3 | **Miller's Millhouse** (NE) | Tomas, Lysa, Joren (loft) | 2 below | Mill wheel lever at (1800,460): bonus action, creature in wheel space (1640,460) makes DC 13 Strength save or takes 1d10 bludgeoning and falls prone/restrained. Noise draws 1 roaming Zombie on round 2. Millrace: DC 13 Acrobatics or 1d6 bludgeoning. |
 | 4 | **Branik's Forge** (SW) | Branik, Pell | 2 outside north door | Hot forge at (390,1550): shove/push a creature into the coals, DC 13 Dex save, 2d6 fire (1d6 on success). Branik can hand a PC a weapon; he fights with a +3 hammer (1d6+1) if freed. |
-| 5 | **Mayor's Hall** (SE) | Mayor Hesta + 2 in cellar | 1 Zombie + Corpse-Cart Husk outside | Cellar hatch (DC 10 Perception at 1980,1430) holds until round 6. The Husk and its guard are near the corpse-cart at (1620,890). |
+| 5 | **Mayor's Hall** (SE) | Mayor Hesta + 1 in cellar | 1 Zombie + Corpse-Cart Husk outside | Cellar hatch (DC 10 Perception at 1980,1430) holds until round 6. The Husk and its guard are near the corpse-cart at (1620,890). |
 
 A **roaming Zombie** starts in the square at (1200,1030); the mill wheel or cart crash draws 1 more from the north road (1200,200) on round 2.
 
@@ -309,7 +309,7 @@ Budgets for 3–5 PCs are in `docs/encounters.md`.
 ## 11. Session Checklist
 
 **Before:**
-- [ ] Module on version 2.3.1 (or the latest release), imported with Replace if upgrading.
+- [ ] Module on version 2.3.3 (or the latest release), imported with Replace if upgrading.
 - [ ] If running Part 3, import the Greymark scene, Greymark Rescue macro and Part 3 actors with Replace if upgrading.
 - [ ] Macros run once as GM; state journals exist.
 - [ ] Players have Use Script Macros.

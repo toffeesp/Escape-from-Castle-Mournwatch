@@ -8,7 +8,7 @@ on the road to Shadowfen, as a Shadowfen corpse-cart unleashes zombies.
     2. The Wayfarer Inn     west         Dalla, 1 traveler, 1 child
     3. Miller's Millhouse   north-east   Tomas, Lysa, Joren
     4. Branik's Forge       south-west   Branik, Pell
-    5. Mayor's Hall         south-east   Mayor Hesta + 2 villagers, cellar
+    5. Mayor's Hall         south-east   Mayor Hesta + 1 villager, cellar
 
   Objective: save as many of the 12 villagers as possible and stop the zombies
   by destroying or consecrating the Necrotic Shard in the shattered corpse-cart.
@@ -126,7 +126,7 @@ BUILDINGS = [
         "doors": {"n": [(1850, 1950)], "w": [(1300, 1400)]},
         "roof": ROOF, "wall": TIMBER, "style": "timber",
         "plaque": (1630, 994, 206),
-        "notes": "Mayor Hesta + 2 villagers hiding in the cellar. Husk guards the square outside."
+        "notes": "Mayor Hesta + 1 villager hiding in the cellar. Husk guards the square outside."
     }
 ]
 
@@ -1302,10 +1302,10 @@ def build_greymark():
                   "or 1d6 on success). Branik can hand a PC a hammer or spare blade if freed. If Branik fights, use the Greymark Villager "
                   "stat block with a +3 hammer (1d6+1 bludgeoning).",
                   250, 1770, 560, 100, color="#ffbe8a", flags={"building": "forge", "part": PART})
-    b.hidden_note("MAYOR'S HALL: Mayor Hesta (2050,1500) + 2 villagers (1950,1550) and (2150,1550) hiding in the cellar.\n"
+    b.hidden_note("MAYOR'S HALL: Mayor Hesta (2050,1500) + 1 villager (1950,1550) hiding in the cellar (2 of 12).\n"
                   "DC 10 Perception spots the cellar hatch (1980,1430)-(2100,1520); it holds until round 6, when the "
                   "Corpse-Cart Husk or a Zombie breaks it open unless the party has cleared the hall.\n"
-                  "The Husk and its 2 Zombie guards are outside near the corpse-cart (1550,900); see the Shard note.",
+                  "The Husk and its Zombie guard are outside near the corpse-cart (1550,900); see the Shard note.",
                   1610, 1670, 600, 92, color="#ffd27f", flags={"building": "hall", "part": PART})
 
     # --- Village square & exterior siege props ---

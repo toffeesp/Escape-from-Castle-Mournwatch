@@ -210,7 +210,7 @@ The party reaches the way-village of Greymark on the road to Shadowfen as a shat
 - **The Wayfarer Inn (W):** 2 Zombies in the common room, 1 more at the stairs on round 3; breaks through round 3, civilians endangered round 5. Oil lamp on the bar can be dashed for 1d6 fire in a 5-ft square; stair door can be barricaded (DC 12 Athletics) for 2 rounds; east upstairs window allows escape with a rope.
 - **Miller's Millhouse (NE):** 2 Zombies below, mill wheel lever at (1800,460) triggers a DC 13 Strength save or 1d10 bludgeoning and prone/restrained in the wheel; noise draws 1 roaming Zombie on round 2. Millrace crossing: DC 13 Acrobatics or 1d6 bludgeoning.
 - **Branik's Forge (SW):** 2 Zombies outside the north door; hot forge at (390,1550) - shove a creature into the coals (DC 13 Dexterity save, 2d6 fire on failure, 1d6 on success).
-- **Mayor's Hall (SE):** Mayor Hesta + 2 villagers hide in the cellar behind a hatch (DC 10 Perception; holds until round 6). The Husk and its Zombie guard are outside near the corpse-cart.
+- **Mayor's Hall (SE):** Mayor Hesta and 1 villager hide in the cellar behind a hatch (DC 10 Perception; holds until round 6). The Husk and its Zombie guard are outside near the corpse-cart.
 
 ## Reference Notes
 

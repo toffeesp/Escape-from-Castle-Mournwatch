@@ -44,9 +44,14 @@ const SOCKET_EVENT = `module.${MODULE_ID}`;
 const DOOR_REQUEST = "puzzle-door-request";
 const DOOR_RESULT = "puzzle-door-result";
 const DOOR_TIMEOUT_MS = 6000;
+const HAZARD_STATUS_REQUEST = "hazard-status-request";
+const HAZARD_STATUS_RESULT = "hazard-status-result";
+const HAZARD_STATUS_TIMEOUT_MS = 5000;
 
 // Pending player door requests keyed by requestId, resolved when a GM replies.
 const pendingDoorRequests = new Map();
+// Pending player hazard-result writes keyed by requestId, resolved when a GM replies.
+const pendingHazardStatus = new Map();
 
 const SCENES = [
   {
@@ -499,7 +504,9 @@ async function setPuzzleDoor({ sceneId, puzzleId, open }) {
 // crossings are trigger lines (walls that do not block movement). A move that
 // crosses one is cancelled on the mover's client and a check card is posted.
 // The card owner rolls it and the result is kept in the card's flags, so each
-// PC resolves each hazard once until a GM calls resetHazards().
+// PC resolves each hazard once until a GM calls resetHazards(). When the card
+// was authored by a GM (castle trap cards and the Library pedestal), the
+// player's result is relayed to a GM client to be recorded (writeHazardStatus).
 
 const HAZARD_FLAG = "hazard";
 const HAZARD_BYPASS = `${MODULE_ID}.hazardCleared`;
@@ -564,6 +571,87 @@ function fireCastleTrap(key, actor, detail) {
   });
 }
 
+// dnd5e 6.x rolls saves and skills with rollSavingThrow(config, dialog, message)
+// and rollSkill(config, dialog, message); `configure: false` skips the roll
+// configuration dialog and resolves to D20Roll[] (or null). Older releases used
+// rollAbilitySave(abilityId) and rollSkill(skillId) instead.
+async function rollHazardCheck(actor, check) {
+  const modern = typeof actor.rollSavingThrow === "function" && typeof actor.rollSkill === "function";
+  if (check.type === "save") {
+    if (modern) return actor.rollSavingThrow({ ability: check.id }, { configure: false });
+    if (typeof actor.rollAbilitySave === "function") return actor.rollAbilitySave(check.id);
+    return null;
+  }
+  if (!modern) return actor.rollSkill(check.id);
+  return actor.rollSkill({ skill: check.id }, { configure: false });
+}
+
+// Hazard cards are normally authored by the mover/opener's client, but castle
+// trap cards and the Library pedestal card are authored by a GM. ChatMessage
+// updates are only allowed for the author or a GM, so when the current user
+// cannot write the card, ask a connected GM client to record the result over
+// the module socket (the same pattern as the puzzle doors).
+
+async function onHazardStatusRequest(msg) {
+  if (!game.user?.isGM) return;
+  const { requestId, messageId, status } = msg ?? {};
+  if (!requestId || !messageId || !["passed", "failed"].includes(status)) return;
+  let response = { ok: false, error: "The hazard result could not be saved." };
+  try {
+    const message = game.messages?.get?.(messageId) ?? null;
+    const data = message?.getFlag(MODULE_ID, HAZARD_FLAG);
+    if (!message || !data) throw new Error("The hazard card was not found.");
+    await message.update({ [`flags.${MODULE_ID}.${HAZARD_FLAG}.status`]: status });
+    response = { ok: true, status };
+  } catch (err) {
+    console.error(`${MODULE_ID} | hazard result could not be recorded:`, err);
+    response.error = err?.message ?? String(err);
+  }
+  game.socket?.emit(SOCKET_EVENT, { type: HAZARD_STATUS_RESULT, requestId, messageId, ...response });
+}
+
+function onHazardStatusResult(msg) {
+  const pending = pendingHazardStatus.get(msg?.requestId);
+  if (!pending) return;
+  pendingHazardStatus.delete(msg.requestId);
+  pending.resolve({ ok: Boolean(msg.ok), status: msg.status, error: msg.error });
+}
+
+function requestHazardStatus(messageId, status) {
+  const socket = game.socket;
+  if (!socket) return Promise.resolve({ ok: false, error: "No socket connection." });
+  const requestId = foundry.utils.randomID(16);
+  return new Promise((resolve) => {
+    const timer = setTimeout(() => {
+      if (!pendingHazardStatus.delete(requestId)) return;
+      resolve({ ok: false, error: "No GM client answered." });
+    }, HAZARD_STATUS_TIMEOUT_MS);
+    pendingHazardStatus.set(requestId, {
+      resolve: (result) => {
+        clearTimeout(timer);
+        resolve(result);
+      }
+    });
+    socket.emit(SOCKET_EVENT, { type: HAZARD_STATUS_REQUEST, requestId, messageId, status });
+  });
+}
+
+async function writeHazardStatus(message, status) {
+  const path = `flags.${MODULE_ID}.${HAZARD_FLAG}.status`;
+  const authorId = message.author?.id ?? message._source?.author;
+  if (game.user?.isGM || (authorId && authorId === game.user?.id)) {
+    try {
+      await message.update({ [path]: status });
+      return { ok: true };
+    } catch (err) {
+      console.warn(`${MODULE_ID} | hazard result could not be recorded locally:`, err);
+    }
+  }
+  const relayed = await requestHazardStatus(message.id, status);
+  if (!relayed.ok) console.warn(`${MODULE_ID} | hazard result could not be recorded:`, relayed.error);
+  return relayed;
+}
+
 async function resolveHazard(message) {
   const data = message.getFlag(MODULE_ID, HAZARD_FLAG);
   if (data?.status !== "open") return false;
@@ -572,16 +660,15 @@ async function resolveHazard(message) {
     ui.notifications.warn("Only the character's owner can roll this check.");
     return false;
   }
-  const rolled = data.check.type === "save"
-    ? await actor.rollAbilitySave(data.check.id)
-    : await actor.rollSkill(data.check.id);
+  const rolled = await rollHazardCheck(actor, data.check);
   const roll = Array.isArray(rolled) ? rolled[0] : rolled;
   if (!roll) return false;
 
   const passed = roll.total >= data.check.dc;
   const speaker = ChatMessage.getSpeaker({ actor });
   const status = passed ? "passed" : "failed";
-  await message.update({ [`flags.${MODULE_ID}.${HAZARD_FLAG}.status`]: status }).catch(() => null);
+  const saved = await writeHazardStatus(message, status);
+  if (!saved.ok) ui.notifications.warn("The result could not be saved to the hazard card. Tell the GM so the card can be reset.");
 
   if (!passed && data.damage) {
     const dmg = await new Roll(data.damage).evaluate();
@@ -602,7 +689,15 @@ async function resolveHazard(message) {
 
 function onHazardCardRender(message, html) {
   const root = html instanceof HTMLElement ? html : html?.[0];
+  const data = message?.getFlag?.(MODULE_ID, HAZARD_FLAG);
+  if (!data) return;
+  const resolved = data.status === "passed" || data.status === "failed";
   root?.querySelectorAll?.("[data-emc-hazard='roll']").forEach((btn) => {
+    if (resolved) {
+      btn.disabled = true;
+      btn.textContent = data.status === "passed" ? "Passed" : "Failed";
+      return;
+    }
     btn.addEventListener("click", async () => {
       btn.disabled = true;
       const rolled = await resolveHazard(message).catch((err) => {
@@ -699,6 +794,8 @@ Hooks.once("ready", () => {
   game.socket?.on(SOCKET_EVENT, (msg) => {
     if (msg?.type === DOOR_REQUEST) void onDoorRequest(msg);
     else if (msg?.type === DOOR_RESULT) onDoorResult(msg);
+    else if (msg?.type === HAZARD_STATUS_REQUEST) void onHazardStatusRequest(msg);
+    else if (msg?.type === HAZARD_STATUS_RESULT) onHazardStatusResult(msg);
   });
 
   game.castleMournwatch = {

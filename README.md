@@ -81,7 +81,7 @@ party arrives as the village is overrun.
   3. **Miller's Millhouse** (NE) — Miller Tomas, Lysa and Joren; mill wheel lever
      trap.
   4. **Branik's Forge** (SW) — Branik and apprentice Pell; hot forge hazard.
-  5. **Mayor's Hall** (SE) — Mayor Hesta + 2 villagers in the cellar; the
+  5. **Mayor's Hall** (SE) - Mayor Hesta and 1 villager in the cellar; the
      Corpse-Cart Husk prowls outside.
 - **Goal:** save as many of the **12 villagers** as possible and **stop the
   zombies** by destroying the Necrotic Shard (AC 13, 15 HP, radiant-vulnerable)
