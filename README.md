@@ -94,6 +94,17 @@ party arrives as the village is overrun.
   reset progress. The GM runs it once first to create the "Greymark Rescue —
   State" journal (created with Owner permission for players).
 
+### Encounter actors and token art
+
+Encounter NPCs and creatures for all three parts are imported as actors. Each
+has a simple, identifiable token image bundled with the module under
+`assets/tokens/` — for example the watch sergeant's gold-chevron shield,
+Mossback's tusked troll face and the Hollow Warden's bramble-crowned tree.
+The Sentient Spellbook keeps its book icon. Existing actors imported before
+the token art was added need the actors import with **Replace existing copies**
+ticked to pick up the new portraits and prototype token art; unlinked tokens
+already placed on a scene keep their old art until they are replaced.
+
 ## Install
 
 In Foundry: Game Setup -> Add-on Modules -> Install Module -> Manifest URL:
@@ -112,7 +123,8 @@ default ownership in its configuration if you want to hide it until play.
 Scenes already imported keep their existing permissions unless you import them
 with "Replace existing copies" (which recreates them) or adjust the scene.
 Encounter actors imported before 2.2.13 should also be imported with "Replace"
-to pick up working NPC spell slots.
+to pick up working NPC spell slots; actors imported before the token art was
+added also need "Replace" ticked to pick up their new token images.
 
 Console API (GM):
 

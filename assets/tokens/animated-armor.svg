@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="78%">
+      <stop offset="0" stop-color="#0a0c19"/><stop offset="1" stop-color="#171b33"/>
+    </radialGradient>
+    <radialGradient id="field" cx="50%" cy="36%" r="76%">
+      <stop offset="0" stop-color="#3a4370"/><stop offset="1" stop-color="#151a33"/>
+    </radialGradient>
+    <clipPath id="disc"><circle cx="256" cy="256" r="198"/></clipPath>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4f7ff"/><stop offset="1" stop-color="#7e8dab"/>
+    </linearGradient>
+    <radialGradient id="aura" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#62e6ff" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#62e6ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="eye" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#d8fbff"/><stop offset=".55" stop-color="#62e6ff"/><stop offset="1" stop-color="#2aa8d8"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="214" fill="url(#field)"/>
+  <g clip-path="url(#disc)">
+    <circle cx="256" cy="236" r="168" fill="url(#aura)"/>
+    <!-- floating pauldrons -->
+    <path d="M118 376 Q126 322 188 314 L218 334 L204 398 L124 394 Z" fill="url(#steel)" stroke="#1c2440" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M132 366 Q140 334 184 326" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width="4" stroke-linecap="round"/>
+    <path d="M394 376 Q386 322 324 314 L294 334 L308 398 L388 394 Z" fill="url(#steel)" stroke="#1c2440" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M380 366 Q372 334 328 326" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width="4" stroke-linecap="round"/>
+    <!-- empty gap magic -->
+    <circle cx="256" cy="378" r="34" fill="url(#aura)"/>
+    <path d="M256 356 L272 376 L256 398 L240 376 Z" fill="#7debff" stroke="#e0fcff" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M214 362 L222 362 L218 372 Z M298 362 L290 362 L294 372 Z" fill="#7debff" opacity=".8"/>
+    <!-- helm -->
+    <path d="M168 176 Q256 112 344 176 L350 252 Q344 322 256 350 Q168 322 162 252 Z" fill="url(#steel)" stroke="#1b2440" stroke-width="6" stroke-linejoin="round"/>
+    <line x1="256" y1="122" x2="256" y2="230" stroke="#ffffff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
+    <path d="M172 200 Q256 148 340 200" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="4"/>
+    <path d="M178 232 Q256 212 334 232 L330 262 Q256 244 182 262 Z" fill="#070b16"/>
+    <ellipse cx="218" cy="244" rx="30" ry="14" fill="#62e6ff" opacity=".22"/>
+    <ellipse cx="294" cy="244" rx="30" ry="14" fill="#62e6ff" opacity=".22"/>
+    <path d="M200 245 L234 236 L232 251 L205 256 Z" fill="url(#eye)" stroke="#e6fdff" stroke-width="2"/>
+    <path d="M312 245 L278 236 L280 251 L307 256 Z" fill="url(#eye)" stroke="#e6fdff" stroke-width="2"/>
+    <g stroke="#0d1324" stroke-width="5" stroke-linecap="round">
+      <path d="M190 286 L204 282"/><path d="M198 302 L212 298"/>
+      <path d="M322 286 L308 282"/><path d="M314 302 L300 298"/>
+    </g>
+    <path d="M224 328 Q256 342 288 328" fill="none" stroke="#1b2440" stroke-width="4" opacity=".7"/>
+  </g>
+  <circle cx="256" cy="256" r="198" fill="none" stroke="#ffffff" stroke-opacity=".10" stroke-width="3"/>
+  <circle cx="256" cy="256" r="214" fill="none" stroke="#8fd8ff" stroke-width="9"/>
+  <circle cx="256" cy="256" r="226" fill="none" stroke="#8fd8ff" stroke-opacity=".28" stroke-width="2"/>
+</svg>

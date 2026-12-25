@@ -11,7 +11,7 @@
 //   dist/release/module.json                           release manifest asset
 //   dist/release/escape-from-castle-mournwatch.zip      release download asset
 
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, cpSync, rmSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -57,8 +57,30 @@ for (const file of ACTOR_FILES) {
   if (!Array.isArray(defs) || defs.some((d) => !d.key || !d.name || !d.type || !d.system)) {
     throw new Error(`actors/${file} must be an array of { key, name, type, img, system } entries.`);
   }
+  for (const def of defs) {
+    // Actor artwork bundled with the module must exist in the source tree.
+    if (typeof def.img === "string" && def.img.startsWith(`modules/${MODULE_ID}/`)) {
+      const asset = def.img.slice(`modules/${MODULE_ID}/`.length);
+      if (!existsSync(join(root, asset))) {
+        throw new Error(`actors/${file}: "${def.name}" img "${def.img}" points to missing ${asset}.`);
+      }
+    }
+    // dnd5e treats save.dc.calculation "flat" as an ability-based DC and ignores
+    // the formula, so a flat save DC must use an empty calculation.
+    for (const item of def.items ?? []) {
+      for (const [activityId, activity] of Object.entries(item.system?.activities ?? {})) {
+        if (activity?.save && activity.save.dc?.calculation === "flat") {
+          throw new Error(
+            `actors/${file}: "${def.name}" / "${item.name}" / activity ${activityId} has ` +
+            `save.dc.calculation "flat"; dnd5e treats that as an ability-based DC. Use "" for a flat DC.`
+          );
+        }
+      }
+    }
+  }
 }
 if (!existsSync(join(root, "README.md"))) throw new Error("README.md missing.");
+if (!existsSync(join(root, "assets/tokens"))) throw new Error("assets/tokens missing.");
 
 const repo = (process.env.MODULE_REPO ?? "OWNER/REPO")
   .trim()
@@ -77,7 +99,7 @@ const moduleJsonText = `${JSON.stringify(moduleJson, null, 2)}\n`;
 
 rmSync(out, { recursive: true, force: true });
 rmSync(release, { recursive: true, force: true });
-for (const dir of ["scripts", "scenes", "macros", "actors"]) mkdirSync(join(out, dir), { recursive: true });
+for (const dir of ["scripts", "scenes", "macros", "actors", "assets"]) mkdirSync(join(out, dir), { recursive: true });
 mkdirSync(release, { recursive: true });
 
 writeFileSync(join(out, "module.json"), moduleJsonText, "utf8");
@@ -92,10 +114,12 @@ for (const file of MACRO_FILES) {
 for (const file of ACTOR_FILES) {
   copyFileSync(join(root, "actors", file), join(out, "actors", file));
 }
+// Module-bundled artwork (NPC token images).
+cpSync(join(root, "assets"), join(out, "assets"), { recursive: true });
 
 // Foundry expects module.json at the root of the zip.
 const zipPath = join(release, `${MODULE_ID}.zip`);
-const zipFiles = ["module.json", "README.md", "scripts", "scenes", "macros", "actors"];
+const zipFiles = ["module.json", "README.md", "scripts", "scenes", "macros", "actors", "assets"];
 const tries = process.platform === "win32"
   ? [["tar", ["-a", "-c", "-f", zipPath, ...zipFiles]], ["zip", ["-qr", zipPath, ...zipFiles]]]
   : [["zip", ["-qr", zipPath, ...zipFiles]], ["tar", ["-a", "-c", "-f", zipPath, ...zipFiles]]];

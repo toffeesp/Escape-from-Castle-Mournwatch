@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="78%">
+      <stop offset="0" stop-color="#120c06"/><stop offset="1" stop-color="#261b0f"/>
+    </radialGradient>
+    <radialGradient id="field" cx="50%" cy="36%" r="76%">
+      <stop offset="0" stop-color="#4d3d23"/><stop offset="1" stop-color="#1d160c"/>
+    </radialGradient>
+    <clipPath id="disc"><circle cx="256" cy="256" r="198"/></clipPath>
+    <linearGradient id="hood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5a6a3c"/><stop offset="1" stop-color="#222b16"/>
+    </linearGradient>
+    <linearGradient id="bow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9a85c"/><stop offset="1" stop-color="#8a5a2e"/>
+    </linearGradient>
+    <linearGradient id="feather" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b9e07a"/><stop offset="1" stop-color="#5f8a36"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="214" fill="url(#field)"/>
+  <g clip-path="url(#disc)">
+    <circle cx="256" cy="256" r="170" fill="#ffffff" opacity=".03"/>
+    <!-- bow behind -->
+    <path d="M392 116 Q452 256 392 384" fill="none" stroke="url(#bow)" stroke-width="13" stroke-linecap="round"/>
+    <line x1="392" y1="117" x2="392" y2="383" stroke="#efe6cf" stroke-width="3" opacity=".8"/>
+    <path d="M386 122 L400 112 M386 378 L400 388" stroke="#6b4423" stroke-width="5" stroke-linecap="round"/>
+    <!-- hood -->
+    <path d="M162 404 Q130 300 152 220 Q174 128 256 108 Q338 128 360 220 Q382 300 350 404 Z" fill="url(#hood)" stroke="#171f10" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M190 252 Q196 170 256 156 Q316 170 322 252 Q322 342 256 378 Q190 342 190 252 Z" fill="#0b0e07" stroke="#2f3a1f" stroke-width="5"/>
+    <!-- shadowed face -->
+    <path d="M208 292 Q256 268 304 292 Q310 330 272 352 Q256 360 240 352 Q202 330 208 292 Z" fill="#1a2211"/>
+    <path d="M218 296 Q231 286 244 294 Q232 304 220 300 Z" fill="#d8f5c0"/>
+    <path d="M294 296 Q281 286 268 294 Q280 304 292 300 Z" fill="#d8f5c0"/>
+    <ellipse cx="232" cy="295" rx="3.5" ry="5" fill="#111a0a"/>
+    <ellipse cx="280" cy="295" rx="3.5" ry="5" fill="#111a0a"/>
+    <path d="M236 334 Q256 342 278 331" fill="none" stroke="#5a6d3d" stroke-width="4" stroke-linecap="round"/>
+    <!-- feather -->
+    <path d="M312 168 Q330 120 366 100 Q368 138 336 174 Z" fill="url(#feather)" stroke="#3d5a22" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M316 168 Q342 134 362 108" fill="none" stroke="#5f8a36" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="313" cy="168" r="7" fill="#d9b25c" stroke="#6b4c1d" stroke-width="3"/>
+    <path d="M168 380 Q158 324 164 272" fill="none" stroke="#8a9a62" stroke-opacity=".4" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <circle cx="256" cy="256" r="198" fill="none" stroke="#ffffff" stroke-opacity=".10" stroke-width="3"/>
+  <circle cx="256" cy="256" r="214" fill="none" stroke="#c9a15c" stroke-width="9"/>
+  <circle cx="256" cy="256" r="226" fill="none" stroke="#c9a15c" stroke-opacity=".28" stroke-width="2"/>
+</svg>

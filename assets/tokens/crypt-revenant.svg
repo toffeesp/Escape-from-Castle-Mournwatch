@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="78%">
+      <stop offset="0" stop-color="#1c0a29"/><stop offset="1" stop-color="#0b0413"/>
+    </radialGradient>
+    <radialGradient id="field" cx="50%" cy="36%" r="76%">
+      <stop offset="0" stop-color="#3c1f5c"/><stop offset="1" stop-color="#170a2b"/>
+    </radialGradient>
+    <clipPath id="disc"><circle cx="256" cy="256" r="198"/></clipPath>
+    <linearGradient id="hood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#43236b"/><stop offset="1" stop-color="#170a28"/>
+    </linearGradient>
+    <linearGradient id="bone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2f3e4"/><stop offset="1" stop-color="#9aa58f"/>
+    </linearGradient>
+    <radialGradient id="greenGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#8dff6a" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#8dff6a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="214" fill="url(#field)"/>
+  <g clip-path="url(#disc)">
+    <ellipse cx="256" cy="260" rx="190" ry="200" fill="url(#greenGlow)"/>
+    <path d="M100 440 Q82 332 128 226 Q166 118 256 98 Q346 118 384 226 Q430 332 412 440 Z" fill="url(#hood)" stroke="#7b4fc2" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M154 336 Q142 238 184 170 Q222 130 256 128 Q290 130 328 170 Q370 238 358 336 Q334 390 256 404 Q178 390 154 336 Z" fill="#0c0515"/>
+    <!-- skull -->
+    <path d="M174 240 Q170 140 256 130 Q342 140 338 240 Q336 298 306 328 L302 356 Q256 378 210 356 L206 328 Q176 298 174 240 Z" fill="url(#bone)" stroke="#31382e" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M286 150 Q310 176 306 198 M320 262 Q306 276 312 292 M190 270 Q200 282 196 296" fill="none" stroke="#586152" stroke-width="4" stroke-linecap="round"/>
+    <!-- eye sockets -->
+    <ellipse cx="216" cy="232" rx="31" ry="35" transform="rotate(-8 216 232)" fill="#150b21"/>
+    <ellipse cx="296" cy="232" rx="31" ry="35" transform="rotate(8 296 232)" fill="#150b21"/>
+    <circle cx="220" cy="236" r="22" fill="#8dff6a" opacity=".28"/>
+    <circle cx="292" cy="236" r="22" fill="#8dff6a" opacity=".28"/>
+    <circle cx="220" cy="236" r="9" fill="#a4ff83"/>
+    <circle cx="292" cy="236" r="9" fill="#a4ff83"/>
+    <circle cx="218" cy="233" r="3" fill="#ffffff"/>
+    <circle cx="290" cy="233" r="3" fill="#ffffff"/>
+    <!-- nose -->
+    <path d="M256 268 L238 302 Q256 312 274 302 Z" fill="#150b21"/>
+    <!-- cheek shading -->
+    <path d="M188 292 Q204 304 212 324 Q194 316 188 292 Z" fill="#7c8878" opacity=".45"/>
+    <path d="M324 292 Q308 304 300 324 Q318 316 324 292 Z" fill="#7c8878" opacity=".45"/>
+    <!-- teeth -->
+    <path d="M210 328 Q256 318 302 328 L300 354 Q256 364 212 354 Z" fill="#f0f1df" stroke="#2b3129" stroke-width="4"/>
+    <g stroke="#2b3129" stroke-width="4">
+      <line x1="224" y1="324" x2="224" y2="358"/><line x1="238" y1="322" x2="238" y2="360"/>
+      <line x1="252" y1="321" x2="252" y2="361"/><line x1="266" y1="321" x2="266" y2="361"/>
+      <line x1="280" y1="322" x2="280" y2="360"/><line x1="292" y1="324" x2="292" y2="358"/>
+    </g>
+    <!-- hood highlight -->
+    <path d="M128 304 Q120 250 146 192" fill="none" stroke="#b08cf0" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/>
+    <path d="M384 304 Q392 250 366 192" fill="none" stroke="#b08cf0" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <circle cx="256" cy="256" r="198" fill="none" stroke="#ffffff" stroke-opacity=".10" stroke-width="3"/>
+  <circle cx="256" cy="256" r="214" fill="none" stroke="#9a6bff" stroke-width="9"/>
+  <circle cx="256" cy="256" r="226" fill="none" stroke="#9a6bff" stroke-opacity=".28" stroke-width="2"/>
+</svg>

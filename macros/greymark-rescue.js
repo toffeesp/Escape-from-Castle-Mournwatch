@@ -146,7 +146,9 @@
   /* -------------------------------- styles --------------------------------- */
 
   const style = `
-    .wpn-gr { display:flex; flex-direction:column; gap:10px; line-height:1.35; }
+    .wpn-gr { display:flex; flex-direction:column; gap:10px; line-height:1.35;
+      max-height:calc(100vh - 190px); overflow-y:auto; overflow-x:hidden;
+      padding-right:4px; overscroll-behavior:contain; }
     .wpn-gr-body { display:flex; flex-direction:column; gap:10px; }
     .wpn-gr-sub { margin:0; font-size:.82em; text-transform:uppercase; letter-spacing:.08em; opacity:.65; }
     .wpn-gr-read { margin:0; font-size:.9em; font-style:italic; opacity:.86;

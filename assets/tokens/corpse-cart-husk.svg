@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="78%">
+      <stop offset="0" stop-color="#08020b"/><stop offset="1" stop-color="#1e0826"/>
+    </radialGradient>
+    <radialGradient id="field" cx="50%" cy="36%" r="76%">
+      <stop offset="0" stop-color="#3d1148"/><stop offset="1" stop-color="#130419"/>
+    </radialGradient>
+    <clipPath id="disc"><circle cx="256" cy="256" r="198"/></clipPath>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ff4fd8" stop-opacity=".55"/>
+      <stop offset=".6" stop-color="#c21fd6" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#ff4fd8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="crystal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb3f2"/><stop offset=".4" stop-color="#ff4fd8"/><stop offset=".78" stop-color="#a615bd"/><stop offset="1" stop-color="#43085a"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="214" fill="url(#field)"/>
+  <g clip-path="url(#disc)">
+    <circle cx="256" cy="232" r="190" fill="url(#glow)"/>
+    <!-- corpse-cart wheel -->
+    <g fill="none" stroke="#8a35a6" stroke-opacity=".55">
+      <circle cx="256" cy="306" r="150" stroke-width="13"/>
+      <circle cx="256" cy="306" r="116" stroke-width="6"/>
+      <g stroke-width="9" stroke-linecap="round">
+      <line x1="291.1" y1="320.5" x2="387.2" y2="360.3"/>
+      <line x1="270.5" y1="341.1" x2="310.3" y2="437.2"/>
+      <line x1="241.5" y1="341.1" x2="201.7" y2="437.2"/>
+      <line x1="220.9" y1="320.5" x2="124.8" y2="360.3"/>
+      <line x1="220.9" y1="291.5" x2="124.8" y2="251.7"/>
+      <line x1="241.5" y1="270.9" x2="201.7" y2="174.8"/>
+      <line x1="270.5" y1="270.9" x2="310.3" y2="174.8"/>
+      <line x1="291.1" y1="291.5" x2="387.2" y2="251.7"/>
+      </g>
+      <circle cx="256" cy="306" r="32" stroke-width="10"/>
+    </g>
+    <!-- necrotic wisps -->
+    <g fill="#c21fd6" opacity=".32">
+      <path d="M100 430 Q132 386 118 342 Q152 380 148 430 Z"/>
+      <path d="M412 430 Q380 386 394 342 Q360 380 364 430 Z"/>
+    </g>
+    <!-- floating shards -->
+    <g fill="#ff7ae6" stroke="#ffd6fa" stroke-width="3" stroke-linejoin="round">
+      <path d="M132 148 L148 164 L136 188 L120 168 Z"/>
+      <path d="M382 144 L398 162 L386 184 L370 166 Z"/>
+      <path d="M116 302 L128 314 L118 330 L106 316 Z" opacity=".8"/>
+      <path d="M404 286 L414 298 L406 314 L394 300 Z" opacity=".8"/>
+    </g>
+    <g fill="#ffd6fa">
+      <path d="M154 108 L158 120 L170 124 L158 128 L154 140 L150 128 L138 124 L150 120 Z"/>
+      <path d="M370 100 L374 112 L386 116 L374 120 L370 132 L366 120 L354 116 L366 112 Z"/>
+      <path d="M502 250 L505 259 L514 262 L505 265 L502 274 L499 265 L490 262 L499 259 Z" transform="translate(-366 -70) scale(.9)" opacity=".7"/>
+    </g>
+    <!-- shard crystal -->
+    <path d="M256 60 L290 142 L320 208 L302 286 L262 398 L222 346 L192 280 L204 190 L232 130 Z" fill="url(#crystal)" stroke="#ffd6fa" stroke-width="5" stroke-linejoin="round"/>
+    <g>
+      <path d="M256 60 L232 130 L204 190 L250 192 Z" fill="#ffffff" opacity=".2"/>
+      <path d="M256 60 L290 142 L320 208 L250 192 Z" fill="#43085a" opacity=".28"/>
+      <path d="M204 190 L192 280 L238 300 L250 192 Z" fill="#ff8ae8" opacity=".3"/>
+      <path d="M320 208 L302 286 L262 300 L250 192 Z" fill="#520b6d" opacity=".35"/>
+      <path d="M192 280 L222 346 L262 398 L238 300 Z" fill="#b21ccf" opacity=".45"/>
+      <path d="M302 286 L262 398 L238 300 Z" fill="#ffffff" opacity=".12"/>
+      <path d="M256 74 L267 150 L258 250 L246 164 Z" fill="#ffffff" opacity=".4"/>
+      <g fill="none" stroke="#ffd6fa" stroke-width="4" stroke-linecap="round" opacity=".8">
+        <path d="M256 64 L250 192 L238 300 L262 394"/>
+        <path d="M250 192 L320 208"/>
+        <path d="M238 300 L302 286"/>
+        <path d="M250 192 L204 190"/>
+        <path d="M238 300 L192 280"/>
+      </g>
+    </g>
+    <ellipse cx="256" cy="232" rx="72" ry="130" fill="#ff8ae8" opacity=".16"/>
+  </g>
+  <circle cx="256" cy="256" r="198" fill="none" stroke="#ffffff" stroke-opacity=".10" stroke-width="3"/>
+  <circle cx="256" cy="256" r="214" fill="none" stroke="#ff4fd8" stroke-width="9"/>
+  <circle cx="256" cy="256" r="226" fill="none" stroke="#ff4fd8" stroke-opacity=".28" stroke-width="2"/>
+</svg>

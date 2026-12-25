@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="78%">
+      <stop offset="0" stop-color="#060e19"/><stop offset="1" stop-color="#13243b"/>
+    </radialGradient>
+    <radialGradient id="field" cx="50%" cy="36%" r="76%">
+      <stop offset="0" stop-color="#26456f"/><stop offset="1" stop-color="#0b1a2e"/>
+    </radialGradient>
+    <clipPath id="disc"><circle cx="256" cy="256" r="198"/></clipPath>
+    <radialGradient id="moon" cx="42%" cy="34%" r="72%">
+      <stop offset="0" stop-color="#f6faff"/><stop offset="1" stop-color="#a3bddb"/>
+    </radialGradient>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8da1bb"/><stop offset="1" stop-color="#3d4e66"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="214" fill="url(#field)"/>
+  <g clip-path="url(#disc)">
+    <circle cx="256" cy="238" r="164" fill="url(#moon)"/>
+    <circle cx="256" cy="238" r="164" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="4"/>
+    <g fill="#6d8db3" opacity=".16">
+      <circle cx="182" cy="160" r="28"/><circle cx="330" cy="206" r="20"/><circle cx="204" cy="316" r="16"/><circle cx="346" cy="128" r="12"/>
+    </g>
+    <!-- ears -->
+    <path d="M148 108 L216 140 L190 224 Z" fill="url(#fur)" stroke="#172233" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M364 108 L296 140 L322 224 Z" fill="url(#fur)" stroke="#172233" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M166 128 L202 146 L188 194 Z" fill="#c8d6e6" opacity=".85"/>
+    <path d="M346 128 L310 146 L324 194 Z" fill="#c8d6e6" opacity=".85"/>
+    <!-- head -->
+    <path d="M256 150 Q200 150 166 194 Q142 232 150 280 Q156 320 190 342 Q220 356 256 404 Q292 356 322 342 Q356 320 362 280 Q370 232 346 194 Q312 150 256 150 Z" fill="url(#fur)" stroke="#172233" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M256 156 Q232 220 238 286 Q246 310 256 320 Q266 310 274 286 Q280 220 256 156 Z" fill="#c2d0de" opacity=".42"/>
+    <path d="M156 292 Q184 308 206 336 Q178 332 158 310 Z" fill="#c7d4e2" opacity=".75"/>
+    <path d="M356 292 Q328 308 306 336 Q334 332 354 310 Z" fill="#c7d4e2" opacity=".75"/>
+    <!-- muzzle -->
+    <path d="M256 298 Q218 302 198 328 Q192 350 218 360 Q238 368 256 374 Q274 368 294 360 Q320 350 314 328 Q294 302 256 298 Z" fill="#d7e2ed"/>
+    <!-- eyes -->
+    <path d="M178 226 L238 238" stroke="#101a2a" stroke-width="10" stroke-linecap="round"/>
+    <path d="M334 226 L274 238" stroke="#101a2a" stroke-width="10" stroke-linecap="round"/>
+    <path d="M180 246 Q208 228 238 244 Q214 260 184 254 Z" fill="#172233"/>
+    <path d="M332 246 Q304 228 274 244 Q298 260 328 254 Z" fill="#172233"/>
+    <path d="M190 247 Q208 236 228 245 Q212 255 192 253 Z" fill="#ffb347"/>
+    <path d="M322 247 Q304 236 284 245 Q300 255 320 253 Z" fill="#ffb347"/>
+    <ellipse cx="209" cy="246" rx="5" ry="9" fill="#17120a"/>
+    <ellipse cx="303" cy="246" rx="5" ry="9" fill="#17120a"/>
+    <circle cx="205" cy="242" r="3" fill="#ffffff"/><circle cx="299" cy="242" r="3" fill="#ffffff"/>
+    <!-- nose -->
+    <path d="M232 330 Q256 320 280 330 Q278 350 256 358 Q234 350 232 330 Z" fill="#141c2b"/>
+    <path d="M246 330 Q256 326 266 330" fill="none" stroke="#5a6e86" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    <!-- mouth and fangs -->
+    <path d="M212 352 Q256 366 300 352 Q290 386 256 394 Q222 386 212 352 Z" fill="#141c2b"/>
+    <path d="M220 356 L230 382 L240 360 Z" fill="#f6fafe" stroke="#141c2b" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M292 356 L282 382 L272 360 Z" fill="#f6fafe" stroke="#141c2b" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+  <circle cx="256" cy="256" r="198" fill="none" stroke="#ffffff" stroke-opacity=".10" stroke-width="3"/>
+  <circle cx="256" cy="256" r="214" fill="none" stroke="#b9d3ee" stroke-width="9"/>
+  <circle cx="256" cy="256" r="226" fill="none" stroke="#b9d3ee" stroke-opacity=".28" stroke-width="2"/>
+</svg>

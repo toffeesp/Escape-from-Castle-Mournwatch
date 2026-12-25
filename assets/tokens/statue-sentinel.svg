@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="78%">
+      <stop offset="0" stop-color="#1c150e"/><stop offset="1" stop-color="#2b2117"/>
+    </radialGradient>
+    <radialGradient id="field" cx="50%" cy="36%" r="76%">
+      <stop offset="0" stop-color="#78654a"/><stop offset="1" stop-color="#33281b"/>
+    </radialGradient>
+    <clipPath id="disc"><circle cx="256" cy="256" r="198"/></clipPath>
+    <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dccaa4"/><stop offset="1" stop-color="#8b7657"/>
+    </linearGradient>
+    <linearGradient id="stoneDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b5a07a"/><stop offset="1" stop-color="#6a5840"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffd67a" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#ffd67a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="214" fill="url(#field)"/>
+  <g clip-path="url(#disc)">
+    <circle cx="256" cy="232" r="176" fill="url(#glow)"/>
+    <!-- shoulders -->
+    <path d="M118 424 Q116 362 174 342 L338 342 Q396 362 394 424 Z" fill="url(#stoneDark)" stroke="#453725" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M146 414 Q146 376 184 360" fill="none" stroke="#4d3d29" stroke-width="4" opacity=".65"/>
+    <path d="M366 414 Q366 376 328 360" fill="none" stroke="#4d3d29" stroke-width="4" opacity=".65"/>
+    <path d="M334 362 L342 388 L332 404" fill="none" stroke="#4d3d29" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M160 382 L166 398 L158 406" fill="none" stroke="#4d3d29" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- neck -->
+    <rect x="222" y="314" width="68" height="46" fill="url(#stone)" stroke="#453725" stroke-width="5"/>
+    <!-- crest -->
+    <path d="M228 146 Q256 100 284 146 L278 178 Q256 156 234 178 Z" fill="url(#stoneDark)" stroke="#453725" stroke-width="5" stroke-linejoin="round"/>
+    <!-- helm -->
+    <path d="M166 252 Q164 152 256 138 Q348 152 346 252 L344 310 Q300 360 256 366 Q212 360 168 310 Z" fill="url(#stone)" stroke="#453725" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M256 152 L256 232" stroke="#f1e3c2" stroke-opacity=".55" stroke-width="6" stroke-linecap="round"/>
+    <path d="M178 220 Q256 196 334 220 L332 238 Q256 216 180 238 Z" fill="#9e8965" stroke="#453725" stroke-width="4" stroke-linejoin="round"/>
+    <!-- rune -->
+    <path d="M256 174 L268 186 L256 198 L244 186 Z" fill="#ffd36a" stroke="#7a5a1c" stroke-width="3" stroke-linejoin="round"/>
+    <!-- visor -->
+    <path d="M186 242 Q256 224 326 242 L322 270 Q256 252 190 270 Z" fill="#241a10"/>
+    <ellipse cx="218" cy="252" rx="30" ry="12" fill="#ffd36a" opacity=".22"/>
+    <ellipse cx="294" cy="252" rx="30" ry="12" fill="#ffd36a" opacity=".22"/>
+    <path d="M200 249 L234 243 L232 258 L204 262 Z" fill="#ffd36a" stroke="#fff3c4" stroke-width="2"/>
+    <path d="M312 249 L278 243 L280 258 L308 262 Z" fill="#ffd36a" stroke="#fff3c4" stroke-width="2"/>
+    <!-- carved mouth & cracks -->
+    <path d="M214 308 Q256 322 298 308" fill="none" stroke="#3d3020" stroke-width="6" stroke-linecap="round"/>
+    <g fill="none" stroke="#4d3d29" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M192 188 L204 176 L200 160"/>
+      <path d="M328 186 L318 200 L324 214"/>
+      <path d="M232 340 L224 368 L236 392"/>
+      <path d="M276 340 L284 368 L272 392"/>
+    </g>
+    <circle cx="190" cy="176" r="4" fill="#4d3d29" opacity=".7"/>
+    <circle cx="330" cy="200" r="3" fill="#4d3d29" opacity=".7"/>
+  </g>
+  <circle cx="256" cy="256" r="198" fill="none" stroke="#ffffff" stroke-opacity=".10" stroke-width="3"/>
+  <circle cx="256" cy="256" r="214" fill="none" stroke="#e0b96a" stroke-width="9"/>
+  <circle cx="256" cy="256" r="226" fill="none" stroke="#e0b96a" stroke-opacity=".28" stroke-width="2"/>
+</svg>

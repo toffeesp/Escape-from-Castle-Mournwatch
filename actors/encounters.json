@@ -3,7 +3,7 @@
     "key": "watch-sergeant",
     "name": "Watch Sergeant",
     "type": "npc",
-    "img": "icons/svg/mystery-man.svg",
+    "img": "modules/escape-from-castle-mournwatch/assets/tokens/watch-sergeant.svg",
     "system": {
       "abilities": {
         "str": {
@@ -121,7 +121,7 @@
     "key": "guard",
     "name": "Guard",
     "type": "npc",
-    "img": "icons/svg/mystery-man.svg",
+    "img": "modules/escape-from-castle-mournwatch/assets/tokens/guard.svg",
     "system": {
       "abilities": {
         "str": {
@@ -241,7 +241,7 @@
     "key": "animated-armor",
     "name": "Animated Armor",
     "type": "npc",
-    "img": "icons/svg/mystery-man.svg",
+    "img": "modules/escape-from-castle-mournwatch/assets/tokens/animated-armor.svg",
     "system": {
       "abilities": {
         "str": {
@@ -372,7 +372,7 @@
     "key": "crypt-revenant",
     "name": "Crypt Revenant",
     "type": "npc",
-    "img": "icons/svg/mystery-man.svg",
+    "img": "modules/escape-from-castle-mournwatch/assets/tokens/crypt-revenant.svg",
     "system": {
       "abilities": {
         "str": {
@@ -556,7 +556,7 @@
     "key": "statue-sentinel",
     "name": "Statue Sentinel",
     "type": "npc",
-    "img": "icons/svg/mystery-man.svg",
+    "img": "modules/escape-from-castle-mournwatch/assets/tokens/statue-sentinel.svg",
     "system": {
       "abilities": {
         "str": {
@@ -1192,7 +1192,7 @@
     "key": "elowen",
     "name": "Elowen, Keeper of the Lantern Glade",
     "type": "npc",
-    "img": "icons/svg/mystery-man.svg",
+    "img": "modules/escape-from-castle-mournwatch/assets/tokens/elowen.svg",
     "system": {
       "abilities": {
         "str": {
@@ -1595,7 +1595,7 @@
     "key": "wolf",
     "name": "Wolf",
     "type": "npc",
-    "img": "icons/svg/mystery-man.svg",
+    "img": "modules/escape-from-castle-mournwatch/assets/tokens/wolf.svg",
     "system": {
       "abilities": {
         "str": {
@@ -1708,7 +1708,7 @@
     "key": "poacher",
     "name": "Poacher",
     "type": "npc",
-    "img": "icons/svg/mystery-man.svg",
+    "img": "modules/escape-from-castle-mournwatch/assets/tokens/poacher.svg",
     "system": {
       "abilities": {
         "str": {
@@ -1886,7 +1886,7 @@
     "key": "mossback",
     "name": "Mossback the Bridge-Troll",
     "type": "npc",
-    "img": "icons/svg/mystery-man.svg",
+    "img": "modules/escape-from-castle-mournwatch/assets/tokens/mossback.svg",
     "system": {
       "abilities": {
         "str": {
@@ -2065,7 +2065,7 @@
     "key": "giant-spider",
     "name": "Giant Spider",
     "type": "npc",
-    "img": "icons/svg/mystery-man.svg",
+    "img": "modules/escape-from-castle-mournwatch/assets/tokens/giant-spider.svg",
     "system": {
       "abilities": {
         "str": {
@@ -2179,7 +2179,7 @@
     "key": "hollow-warden",
     "name": "The Hollow Warden",
     "type": "npc",
-    "img": "icons/svg/mystery-man.svg",
+    "img": "modules/escape-from-castle-mournwatch/assets/tokens/hollow-warden.svg",
     "system": {
       "abilities": {
         "str": {
@@ -2303,7 +2303,7 @@
     "key": "zombie",
     "name": "Zombie",
     "type": "npc",
-    "img": "icons/svg/mystery-man.svg",
+    "img": "modules/escape-from-castle-mournwatch/assets/tokens/zombie.svg",
     "system": {
       "abilities": {
         "str": {
@@ -2426,7 +2426,7 @@
     "key": "corpse-cart-husk",
     "name": "Corpse-Cart Husk",
     "type": "npc",
-    "img": "icons/svg/mystery-man.svg",
+    "img": "modules/escape-from-castle-mournwatch/assets/tokens/corpse-cart-husk.svg",
     "system": {
       "abilities": {
         "str": {
@@ -2460,6 +2460,12 @@
         },
         "movement": {
           "walk": 25
+        },
+        "spellcasting": "con"
+      },
+      "bonuses": {
+        "spell": {
+          "dc": "-1"
         }
       },
       "details": {
@@ -2580,7 +2586,7 @@
                   "con"
                 ],
                 "dc": {
-                  "calculation": "flat",
+                  "calculation": "",
                   "formula": "12"
                 }
               },
@@ -2607,7 +2613,7 @@
     "key": "sister-maren",
     "name": "Sister Maren",
     "type": "npc",
-    "img": "icons/svg/mystery-man.svg",
+    "img": "modules/escape-from-castle-mournwatch/assets/tokens/sister-maren.svg",
     "system": {
       "abilities": {
         "str": {
@@ -2641,7 +2647,8 @@
         },
         "movement": {
           "walk": 30
-        }
+        },
+        "spellcasting": "wis"
       },
       "details": {
         "cr": 0.25,
@@ -2827,7 +2834,7 @@
     "key": "greymark-villager",
     "name": "Greymark Villager",
     "type": "npc",
-    "img": "icons/svg/mystery-man.svg",
+    "img": "modules/escape-from-castle-mournwatch/assets/tokens/greymark-villager.svg",
     "system": {
       "abilities": {
         "str": {

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="78%">
+      <stop offset="0" stop-color="#04100f"/><stop offset="1" stop-color="#0c2a26"/>
+    </radialGradient>
+    <radialGradient id="field" cx="50%" cy="36%" r="76%">
+      <stop offset="0" stop-color="#176052"/><stop offset="1" stop-color="#082521"/>
+    </radialGradient>
+    <clipPath id="disc"><circle cx="256" cy="256" r="198"/></clipPath>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff0b3" stop-opacity=".75"/>
+      <stop offset=".55" stop-color="#ffd166" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#edf5e2"/><stop offset="1" stop-color="#b9d2b8"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a8068"/><stop offset="1" stop-color="#0a2a23"/>
+    </linearGradient>
+    <linearGradient id="robe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#25806a"/><stop offset="1" stop-color="#0a2c25"/>
+    </linearGradient>
+    <radialGradient id="lamp" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff6ce"/><stop offset="1" stop-color="#ffb347"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="214" fill="url(#field)"/>
+  <g clip-path="url(#disc)">
+    <circle cx="256" cy="236" r="132" fill="url(#halo)"/>
+    <circle cx="256" cy="236" r="132" fill="none" stroke="#ffd166" stroke-opacity=".35" stroke-width="3"/>
+    <!-- back hair -->
+    <path d="M154 398 Q128 304 158 204 Q190 136 256 130 Q322 136 354 204 Q384 304 358 398 Z" fill="url(#hair)" stroke="#08221d" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M172 356 Q156 286 174 222 M340 356 Q356 286 338 222" fill="none" stroke="#3f9a80" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/>
+    <!-- robe -->
+    <path d="M150 434 Q162 370 210 350 L302 350 Q350 370 362 434 Z" fill="url(#robe)" stroke="#08221d" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M226 352 L256 398 L286 352" fill="none" stroke="#ffd166" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="256" cy="400" r="11" fill="#ffd166" stroke="#9c7222" stroke-width="4"/>
+    <!-- ears -->
+    <path d="M206 228 Q152 212 102 212 Q138 244 206 268 Z" fill="url(#skin)" stroke="#3f6b58" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M192 238 Q152 226 124 224" fill="none" stroke="#8fb59d" stroke-width="4" stroke-linecap="round"/>
+    <path d="M306 228 Q360 212 410 212 Q374 244 306 268 Z" fill="url(#skin)" stroke="#3f6b58" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M320 238 Q360 226 388 224" fill="none" stroke="#8fb59d" stroke-width="4" stroke-linecap="round"/>
+    <!-- face -->
+    <path d="M256 200 Q302 200 308 258 Q310 312 280 340 Q256 358 232 340 Q202 312 204 258 Q210 200 256 200 Z" fill="url(#skin)" stroke="#3f6b58" stroke-width="5" stroke-linejoin="round"/>
+    <!-- front hair and fringe -->
+    <path d="M204 194 Q170 238 174 322 Q176 360 200 390 Q188 326 196 272 Q200 230 224 204 Z" fill="url(#hair)" stroke="#08221d" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M308 194 Q342 238 338 322 Q336 360 312 390 Q324 326 316 272 Q312 230 288 204 Z" fill="url(#hair)" stroke="#08221d" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M208 208 Q256 170 304 208 Q280 190 256 194 Q232 190 208 208 Z" fill="url(#hair)" stroke="#08221d" stroke-width="5" stroke-linejoin="round"/>
+    <!-- circlet -->
+    <path d="M207 214 Q256 194 305 214" fill="none" stroke="#ffd166" stroke-width="8" stroke-linecap="round"/>
+    <path d="M256 192 L266 206 L256 220 L246 206 Z" fill="#ffe89e" stroke="#9c7222" stroke-width="3" stroke-linejoin="round"/>
+    <!-- features -->
+    <g stroke="#2c5d4c" stroke-width="4" stroke-linecap="round" fill="none">
+      <path d="M220 246 Q234 238 248 244"/><path d="M264 244 Q278 238 292 246"/>
+    </g>
+    <path d="M222 260 Q234 250 246 260 Q234 268 222 260 Z" fill="#123c33"/>
+    <path d="M290 260 Q278 250 266 260 Q278 268 290 260 Z" fill="#123c33"/>
+    <circle cx="230" cy="258" r="2.6" fill="#ffffff"/><circle cx="274" cy="258" r="2.6" fill="#ffffff"/>
+    <path d="M254 274 Q250 292 256 297 Q260 299 264 294" fill="none" stroke="#93b59b" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M243 316 Q256 310 269 316 Q256 330 243 316 Z" fill="#c07f73"/>
+    <!-- lantern -->
+    <circle cx="256" cy="82" r="8" fill="none" stroke="#ffd166" stroke-width="5"/>
+    <path d="M234 102 L256 88 L278 102 Z" fill="#ffd166" stroke="#9c7222" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="238" y="102" width="36" height="40" rx="7" fill="url(#lamp)" stroke="#d9a93f" stroke-width="4"/>
+    <path d="M256 112 Q266 124 256 138 Q246 124 256 112 Z" fill="#e07a1f"/>
+    <rect x="232" y="140" width="48" height="10" rx="5" fill="#ffd166" stroke="#9c7222" stroke-width="4"/>
+  </g>
+  <circle cx="256" cy="256" r="198" fill="none" stroke="#ffffff" stroke-opacity=".10" stroke-width="3"/>
+  <circle cx="256" cy="256" r="214" fill="none" stroke="#ffd166" stroke-width="9"/>
+  <circle cx="256" cy="256" r="226" fill="none" stroke="#ffd166" stroke-opacity=".28" stroke-width="2"/>
+</svg>

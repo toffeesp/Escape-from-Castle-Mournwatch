@@ -236,7 +236,13 @@ async function importActors(replace, errors) {
           results[def.key] = "kept";
           continue;
         }
-        await existing.update({ img: def.img, system: def.system, ownership: { default: ownershipFor(def) } });
+        // Follow the actor's new art for the token too, unless a GM has
+        // deliberately given the prototype token custom artwork of its own.
+        const oldImg = existing._source?.img ?? existing.img;
+        const tokenSrc = existing.prototypeToken?.texture?.src;
+        const update = { img: def.img, system: def.system, ownership: { default: ownershipFor(def) } };
+        if (!tokenSrc || tokenSrc === oldImg) update["prototypeToken.texture.src"] = def.img;
+        await existing.update(update);
         await existing.deleteEmbeddedDocuments("Item", existing.items.map((i) => i.id));
         if (def.items?.length) await existing.createEmbeddedDocuments("Item", def.items);
         results[def.key] = "replaced";
@@ -246,6 +252,7 @@ async function importActors(replace, errors) {
         name: def.name,
         type: def.type,
         img: def.img,
+        prototypeToken: { texture: { src: def.img } },
         system: def.system,
         items: def.items ?? [],
         folder: folder?.id ?? null,
@@ -278,7 +285,7 @@ function dialogContent() {
   const actorRow = `
     <label style="display:flex;gap:6px;align-items:center">
       <input type="checkbox" name="actors" checked />
-      <span>Actors: encounter NPCs and creatures (Castle and Mournwatch Wood stat blocks)</span>
+      <span>Actors: encounter NPCs and creatures (all parts, with token art)</span>
     </label>`;
 
   return `
