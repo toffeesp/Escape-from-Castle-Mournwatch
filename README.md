@@ -1,6 +1,6 @@
 # Escape from Castle Mournwatch
 
-A three-part adventure for Foundry VTT (v14+), packaged as a module.
+A four-part adventure for Foundry VTT (v14+), packaged as a module.
 
 ## Contents
 
@@ -94,16 +94,60 @@ party arrives as the village is overrun.
   reset progress. The GM runs it once first to create the "Greymark Rescue —
   State" journal (created with Owner permission for players).
 
+### Part 4 — Shadowfen: The Grand Wizard's Sanctum (boss battle)
+
+The north road from Greymark leads at last to Shadowfen, where the party faces
+their patron, the **Grand Wizard of Shadowfen**, in the main hall of his
+sanctum. The bargain is broken: the potions of transformation were never meant
+for them, and the Grand Wizard means to take the Sentient Spellbook and add
+the party to his dead.
+
+- **Shadowfen — The Grand Wizard's Sanctum** scene: one big battle map of the
+  Grand Wizard's main room — a south double-door entrance with a carpet runner
+  to the north dais, six obsidian pillars and two guardian statues for cover,
+  the glowing **ritual circle** at the centre, four **rune circles** for the
+  Acolytes at (1000,850), (1500,850), (1000,1350) and (1500,1350), four
+  **crypt niches** on the side walls, the tiered dais and **Shadow Throne**,
+  the Eye of Shadowfen stained-glass window, a west study of Shadowfen tomes,
+  an east alchemy lab holding the **potions of transformation**, a tribute
+  chest, an embalming slab, the shadow mirror and ambient green braziers and
+  lights.
+- **The Grand Wizard of Shadowfen** (CR 5, 1,800 XP) — the boss. AC 15 (17
+  while his Soul Ward holds), 99 HP, Umbral Bolt and Staff of Shadowfen,
+  spellcasting up to 3rd level, Shadow Step, Legendary Resistance (2/day),
+  two legendary actions per round and an **Umbral Form** phase when reduced to
+  49 HP or fewer. At 0 HP he dies and the ritual collapses.
+- **Shadowfen Acolytes** (CR 1/2, 100 XP each) — four chanters on the rune
+  circles. While at least two chant, the Grand Wizard has **Soul Ward** (+2
+  AC, damage taken reduced by 5) and the ritual raises one **Zombie** in a
+  free crypt niche at the end of each round (maximum 4 raised).
+- **Zombies** — the existing Zombie actor (CR 1/4). Four start in the hall;
+  more rise from the crypt niches while the chorus holds.
+- **Goal:** break the Acolytes' chorus to drop Soul Ward, then destroy the
+  Grand Wizard. He enters Umbral Form at 49 HP or fewer (resistant to
+  nonmagical bludgeoning, piercing and slashing, stronger Umbral Bolts).
+  Scaling for 3, 4 and 5 PCs is in `docs/gm-run-notes.md` and
+  `docs/encounters.md`.
+- **Shadowfen Boss Battle** macro: Part 4 tracker. Shows the round, Acolytes
+  chanting/silent, Soul Ward state, the Grand Wizard's phase and the Zombies
+  risen. The GM can set each Acolyte Chanting or Silent, set the boss phase,
+  **End round** (auto-raises one Zombie while 2+ Acolytes chant and the boss
+  lives, up to 4; ±1 buttons adjust by hand) and reset progress. The GM runs
+  it once first to create the "Shadowfen Boss Battle — State" journal
+  (created with Owner permission for players).
+
 ### Encounter actors and token art
 
-Encounter NPCs and creatures for all three parts are imported as actors. Each
+Encounter NPCs and creatures for all four parts are imported as actors. Each
 has a simple, identifiable token image bundled with the module under
 `assets/tokens/` — for example the watch sergeant's gold-chevron shield,
-Mossback's tusked troll face and the Hollow Warden's bramble-crowned tree.
-The Sentient Spellbook keeps its book icon. Existing actors imported before
-the token art was added need the actors import with **Replace existing copies**
-ticked to pick up the new portraits and prototype token art; unlinked tokens
-already placed on a scene keep their old art until they are replaced.
+Mossback's tusked troll face, the Hollow Warden's bramble-crowned tree, the
+Shadowfen Acolyte's masked hood and the Grand Wizard's emerald circlet and
+shadow staff. The Sentient Spellbook keeps its book icon. Existing actors
+imported before a token was added need the actors import with **Replace
+existing copies** ticked to pick up the new portraits and prototype token
+art; unlinked tokens already placed on a scene keep their old art until they
+are replaced.
 
 ## Install
 
@@ -135,9 +179,10 @@ Console API (GM):
 names or file paths.
 
 Players need the **Use Script Macros** permission to run Vault Seals, Lantern
-Glade, Forest Trail and Greymark Rescue. The GM runs each macro once first to
-create its state journal; the Lantern Glade, Forest Trail and Greymark Rescue
-journals are created with Owner permission for players by default.
+Glade, Forest Trail, Greymark Rescue and Shadowfen Boss Battle. The GM runs
+each macro once first to create its state journal; the Lantern Glade, Forest
+Trail, Greymark Rescue and Shadowfen Boss Battle journals are created with
+Owner permission for players by default.
 
 Vault Seals and Lantern Glade open their door or gate through a connected GM
 client (the module relays the update over its socket, because Foundry does not
@@ -150,11 +195,13 @@ door or gate manually, and a GM Reset relocks it as usual.
     python tools/build_castle_scene.py
     python tools/build_forest_scenes.py
     python tools/build_greymark_scene.py
+    python tools/build_shadowfen_scene.py
     node tools/build-module.mjs
 
 `build_castle_scene.py` writes `scenes/castle-mournwatch.json`.
 `build_forest_scenes.py` writes the five `scenes/forest-*.json` Part 2 scenes.
 `build_greymark_scene.py` writes `scenes/greymark-under-siege.json`.
+`build_shadowfen_scene.py` writes `scenes/shadowfen-sanctum.json`.
 `build-module.mjs` writes the module folder and release assets to `dist/`.
 
 ## Publish

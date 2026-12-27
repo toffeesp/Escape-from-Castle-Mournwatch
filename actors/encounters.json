@@ -2947,5 +2947,806 @@
         }
       }
     ]
+  },
+  {
+    "key": "shadowfen-acolyte",
+    "name": "Shadowfen Acolyte",
+    "type": "npc",
+    "img": "modules/escape-from-castle-mournwatch/assets/tokens/shadowfen-acolyte.svg",
+    "system": {
+      "abilities": {
+        "str": {
+          "value": 10
+        },
+        "dex": {
+          "value": 14
+        },
+        "con": {
+          "value": 10
+        },
+        "int": {
+          "value": 12
+        },
+        "wis": {
+          "value": 14
+        },
+        "cha": {
+          "value": 10
+        }
+      },
+      "attributes": {
+        "hp": {
+          "value": 22,
+          "max": 22,
+          "formula": "5d8"
+        },
+        "ac": {
+          "flat": 12,
+          "calc": "flat"
+        },
+        "movement": {
+          "walk": 30
+        },
+        "spellcasting": "wis"
+      },
+      "details": {
+        "cr": 0.5,
+        "alignment": "neutral evil",
+        "type": {
+          "value": "humanoid"
+        },
+        "biography": {
+          "value": "<p><strong>Shadow Flame (Cantrip).</strong> Ranged spell attack +4 to hit, range 60 ft. Hit: 1d8+2 necrotic damage.</p><p><strong>Ritual Dagger.</strong> Melee or ranged attack +4 to hit, reach 5 ft or range 20/60 ft. Hit: 1d4+2 piercing damage.</p><p><strong>Spellcasting.</strong> Wisdom (spell save DC 12, +4 to hit). 1st level (2 slots): <em>inflict wounds</em> (2d10 necrotic).</p><p><strong>Chant of Shadow (Action).</strong> While standing on its rune circle, the acolyte chants. It must use its action each round to keep chanting; the chant ends if it moves off the circle, is incapacitated, or stops. While 2 or more Acolytes chant, the Grand Wizard of Shadowfen has Soul Ward (AC 17, damage he takes reduced by 5) and the ritual raises one Zombie in a free crypt niche at the end of each round (maximum 4).</p><p>Skills Religion +3, Stealth +4. Darkvision 60 ft, passive Perception 12. Languages Common.</p><p>Source: Escape from Castle Mournwatch, Part 4 - Shadowfen, The Grand Wizard's Sanctum. Chorus of Shadow chanter; 4 start on the rune circles.</p>"
+        }
+      },
+      "traits": {
+        "size": "med",
+        "languages": {
+          "value": [
+            "common"
+          ]
+        }
+      },
+      "spells": {
+        "spell1": {
+          "value": 2,
+          "override": 2
+        }
+      },
+      "skills": {
+        "rel": {
+          "value": 1
+        },
+        "ste": {
+          "value": 1
+        }
+      }
+    },
+    "items": [
+      {
+        "_id": "fzafKuyg2PDGlKUl",
+        "name": "Ritual Dagger",
+        "type": "weapon",
+        "img": "icons/svg/sword.svg",
+        "system": {
+          "description": {
+            "value": "<p>Melee (reach 5 ft) or thrown (range 20/60 ft). Hit: 1d4+2 piercing.</p>"
+          },
+          "type": {
+            "value": "simpleM",
+            "baseItem": ""
+          },
+          "properties": [
+            "fin",
+            "lgt",
+            "thr"
+          ],
+          "equipped": true,
+          "proficient": 1,
+          "range": {
+            "value": 20,
+            "long": 60,
+            "reach": 5,
+            "units": "ft"
+          },
+          "activities": {
+            "0gWZsTtPpm9noqFm": {
+              "_id": "0gWZsTtPpm9noqFm",
+              "type": "attack",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "attack": {
+                "flat": true,
+                "bonus": "4",
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                }
+              },
+              "damage": {
+                "includeBaseDamage": false,
+                "parts": [
+                  {
+                    "number": 1,
+                    "denomination": 4,
+                    "bonus": "2",
+                    "types": [
+                      "piercing"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "cvCa9hF7X36PIJr6",
+        "name": "Shadow Flame",
+        "type": "spell",
+        "img": "icons/svg/daze.svg",
+        "system": {
+          "description": {
+            "value": "<p>Cantrip. Ranged spell attack, range 60 ft. Hit: 1d8+2 necrotic.</p>"
+          },
+          "level": 0,
+          "school": "nec",
+          "method": "spell",
+          "prepared": 2,
+          "properties": [
+            "vocal",
+            "somatic"
+          ],
+          "activation": {
+            "type": "action",
+            "value": null,
+            "condition": ""
+          },
+          "range": {
+            "value": 60,
+            "units": "ft"
+          },
+          "activities": {
+            "YfizVX5AgFUCQDG4": {
+              "_id": "YfizVX5AgFUCQDG4",
+              "type": "attack",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "attack": {
+                "flat": true,
+                "bonus": "4",
+                "type": {
+                  "value": "ranged",
+                  "classification": "spell"
+                }
+              },
+              "damage": {
+                "includeBaseDamage": false,
+                "parts": [
+                  {
+                    "number": 1,
+                    "denomination": 8,
+                    "bonus": "2",
+                    "types": [
+                      "necrotic"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "yGD84wBwgAKwFj4R",
+        "name": "Inflict Wounds",
+        "type": "spell",
+        "img": "icons/svg/daze.svg",
+        "system": {
+          "description": {
+            "value": "<p>Melee spell attack, reach 5 ft. Hit: 2d10 necrotic.</p>"
+          },
+          "level": 1,
+          "school": "nec",
+          "method": "spell",
+          "prepared": 2,
+          "properties": [
+            "vocal",
+            "somatic"
+          ],
+          "activation": {
+            "type": "action",
+            "value": null,
+            "condition": ""
+          },
+          "range": {
+            "units": "touch"
+          },
+          "activities": {
+            "XaEaSo4Yybi7D04q": {
+              "_id": "XaEaSo4Yybi7D04q",
+              "type": "attack",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "attack": {
+                "flat": true,
+                "bonus": "4",
+                "type": {
+                  "value": "melee",
+                  "classification": "spell"
+                }
+              },
+              "damage": {
+                "includeBaseDamage": false,
+                "parts": [
+                  {
+                    "number": 2,
+                    "denomination": 10,
+                    "bonus": "0",
+                    "types": [
+                      "necrotic"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "key": "grand-wizard-of-shadowfen",
+    "name": "Grand Wizard of Shadowfen",
+    "type": "npc",
+    "img": "modules/escape-from-castle-mournwatch/assets/tokens/grand-wizard-of-shadowfen.svg",
+    "system": {
+      "abilities": {
+        "str": {
+          "value": 9
+        },
+        "dex": {
+          "value": 14
+        },
+        "con": {
+          "value": 12
+        },
+        "int": {
+          "value": 18,
+          "proficient": 1
+        },
+        "wis": {
+          "value": 13,
+          "proficient": 1
+        },
+        "cha": {
+          "value": 16,
+          "proficient": 1
+        }
+      },
+      "attributes": {
+        "hp": {
+          "value": 99,
+          "max": 99,
+          "formula": "18d8 + 18"
+        },
+        "ac": {
+          "flat": 15,
+          "calc": "flat"
+        },
+        "movement": {
+          "walk": 30
+        },
+        "spellcasting": "int"
+      },
+      "details": {
+        "cr": 5,
+        "alignment": "lawful evil",
+        "type": {
+          "value": "humanoid"
+        },
+        "biography": {
+          "value": "<p><strong>Umbral Bolt.</strong> Ranged spell attack +7 to hit, range 120 ft, one target. Hit: 2d6+3 necrotic damage (3d6+3 in Umbral Form).</p><p><strong>Staff of Shadowfen.</strong> Melee spell attack +7 to hit, reach 5 ft, one target. Hit: 1d6+3 necrotic damage.</p><p><strong>Spellcasting.</strong> Intelligence (spell save DC 15, +7 to hit with spell attacks). At will: <em>mage hand, prestidigitation</em>. 1st level (4 slots): <em>magic missile, shield</em>. 2nd level (3 slots): <em>hold person, misty step, web</em>. 3rd level (2 slots): <em>vampiric touch, animate dead</em>.</p><p><strong>Legendary Resistance (2/Day).</strong> If the Grand Wizard fails a saving throw, he can choose to succeed instead.</p><p><strong>Shadow Step (Bonus Action).</strong> The Grand Wizard teleports up to 30 ft to an unoccupied space he can see that is in dim light or darkness.</p><p><strong>Soul Ward.</strong> While 2 or more Shadowfen Acolytes chant at the rune circles, the Grand Wizard's AC is 17 and any damage he takes is reduced by 5.</p><p><strong>Umbral Form (Triggers when first reduced to 49 HP or fewer).</strong> Shadow tears free from the Grand Wizard's body. He has resistance to bludgeoning, piercing and slashing damage from nonmagical attacks, his Umbral Bolt deals 3d6+3 necrotic damage, and he can't be grappled, restrained or knocked prone.</p><p><strong>Legendary Actions (2 per round).</strong> The Grand Wizard can take 2 legendary actions, choosing from the options below. Only one legendary action can be used at a time, and only at the end of another creature's turn. He regains spent legendary actions at the start of his turn. <em>Umbral Bolt (Costs 1 Action):</em> The Grand Wizard makes one Umbral Bolt attack. <em>Shadow Step (Costs 1 Action):</em> The Grand Wizard uses Shadow Step. <em>Dread Command (Costs 2 Actions):</em> One Zombie or Acolyte he can see within 30 ft of him can move up to its speed or make one attack as a reaction.</p><p>Saving Throws Int +7, Wis +4, Cha +6. Skills Arcana +7, Deception +6, Insight +4, Perception +4. Damage Resistances cold, necrotic. Condition Immunities charmed, frightened. Darkvision 60 ft, passive Perception 14. Languages Common, Abyssal, Infernal.</p><p>Source: Escape from Castle Mournwatch, Part 4 - Shadowfen, The Grand Wizard's Sanctum. Final boss (CR 5); the party's patron from the bargain that sent them to steal the Sentient Spellbook.</p>"
+        }
+      },
+      "traits": {
+        "size": "med",
+        "ci": {
+          "value": [
+            "charmed",
+            "frightened"
+          ]
+        },
+        "dr": {
+          "value": [
+            "cold",
+            "necrotic"
+          ]
+        },
+        "languages": {
+          "value": [
+            "common",
+            "abyssal",
+            "infernal"
+          ]
+        }
+      },
+      "spells": {
+        "spell1": {
+          "value": 4,
+          "override": 4
+        },
+        "spell2": {
+          "value": 3,
+          "override": 3
+        },
+        "spell3": {
+          "value": 2,
+          "override": 2
+        }
+      },
+      "skills": {
+        "arc": {
+          "value": 1
+        },
+        "dec": {
+          "value": 1
+        },
+        "ins": {
+          "value": 1
+        },
+        "prc": {
+          "value": 1
+        }
+      }
+    },
+    "items": [
+      {
+        "_id": "QHJvA8SFzzBPMUXj",
+        "name": "Staff of Shadowfen",
+        "type": "weapon",
+        "img": "icons/svg/sword.svg",
+        "system": {
+          "description": {
+            "value": "<p>Melee spell attack, reach 5 ft. Hit: 1d6+3 necrotic.</p>"
+          },
+          "type": {
+            "value": "simpleM",
+            "baseItem": ""
+          },
+          "properties": [],
+          "equipped": true,
+          "proficient": 1,
+          "range": {
+            "value": null,
+            "long": null,
+            "reach": 5,
+            "units": "ft"
+          },
+          "activities": {
+            "jjoEFpgIkq59a0Q8": {
+              "_id": "jjoEFpgIkq59a0Q8",
+              "type": "attack",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "attack": {
+                "flat": true,
+                "bonus": "7",
+                "type": {
+                  "value": "melee",
+                  "classification": "spell"
+                }
+              },
+              "damage": {
+                "includeBaseDamage": false,
+                "parts": [
+                  {
+                    "number": 1,
+                    "denomination": 6,
+                    "bonus": "3",
+                    "types": [
+                      "necrotic"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "RtHHSEIZOJ1zqiIt",
+        "name": "Umbral Bolt",
+        "type": "spell",
+        "img": "icons/svg/daze.svg",
+        "system": {
+          "description": {
+            "value": "<p>Cantrip. Ranged spell attack, range 120 ft. Hit: 2d6+3 necrotic (3d6+3 in Umbral Form).</p>"
+          },
+          "level": 0,
+          "school": "nec",
+          "method": "spell",
+          "prepared": 2,
+          "properties": [
+            "vocal",
+            "somatic"
+          ],
+          "activation": {
+            "type": "action",
+            "value": null,
+            "condition": ""
+          },
+          "range": {
+            "value": 120,
+            "units": "ft"
+          },
+          "activities": {
+            "JSS2TqrnNV4xZNgQ": {
+              "_id": "JSS2TqrnNV4xZNgQ",
+              "type": "attack",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "attack": {
+                "flat": true,
+                "bonus": "7",
+                "type": {
+                  "value": "ranged",
+                  "classification": "spell"
+                }
+              },
+              "damage": {
+                "includeBaseDamage": false,
+                "parts": [
+                  {
+                    "number": 2,
+                    "denomination": 6,
+                    "bonus": "3",
+                    "types": [
+                      "necrotic"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "9cWxNeXOlB1Kwn7a",
+        "name": "Magic Missile",
+        "type": "spell",
+        "img": "icons/svg/daze.svg",
+        "system": {
+          "description": {
+            "value": "<p>Three darts, each 1d4+1 force, that never miss.</p>"
+          },
+          "level": 1,
+          "school": "evo",
+          "method": "spell",
+          "prepared": 2,
+          "properties": [
+            "vocal",
+            "somatic"
+          ],
+          "activation": {
+            "type": "action",
+            "value": null,
+            "condition": ""
+          },
+          "range": {
+            "value": 120,
+            "units": "ft"
+          },
+          "activities": {
+            "0LDtYFBVpMp44gDL": {
+              "_id": "0LDtYFBVpMp44gDL",
+              "type": "damage",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "damage": {
+                "includeBaseDamage": false,
+                "parts": [
+                  {
+                    "number": 3,
+                    "denomination": 4,
+                    "bonus": "3",
+                    "types": [
+                      "force"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "bngjUEI9tWvEmkzC",
+        "name": "Shield",
+        "type": "spell",
+        "img": "icons/svg/daze.svg",
+        "system": {
+          "description": {
+            "value": "<p>Reaction. +5 AC until the start of the wizard's next turn (use with Legendary Resistance).</p>"
+          },
+          "level": 1,
+          "school": "abj",
+          "method": "spell",
+          "prepared": 2,
+          "properties": [
+            "vocal",
+            "somatic"
+          ],
+          "activation": {
+            "type": "reaction",
+            "value": null,
+            "condition": ""
+          },
+          "range": {
+            "units": "self"
+          },
+          "activities": {
+            "c267aBuIEH4iuiqC": {
+              "_id": "c267aBuIEH4iuiqC",
+              "type": "utility",
+              "activation": {
+                "type": "reaction",
+                "value": null,
+                "condition": ""
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "viUI8lG5NI7S4MmE",
+        "name": "Hold Person",
+        "type": "spell",
+        "img": "icons/svg/daze.svg",
+        "system": {
+          "description": {
+            "value": "<p>Wisdom save or be paralyzed (effect applied manually); the wizard maintains concentration.</p>"
+          },
+          "level": 2,
+          "school": "enc",
+          "method": "spell",
+          "prepared": 2,
+          "properties": [
+            "vocal",
+            "somatic"
+          ],
+          "activation": {
+            "type": "action",
+            "value": null,
+            "condition": ""
+          },
+          "range": {
+            "value": 60,
+            "units": "ft"
+          },
+          "activities": {
+            "oe6tS21oERhYUckq": {
+              "_id": "oe6tS21oERhYUckq",
+              "type": "save",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "save": {
+                "ability": [
+                  "wis"
+                ],
+                "dc": {
+                  "calculation": "spellcasting",
+                  "formula": ""
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "ShBUw3nQqwVcMiko",
+        "name": "Misty Step",
+        "type": "spell",
+        "img": "icons/svg/daze.svg",
+        "system": {
+          "description": {
+            "value": "<p>Bonus action. Teleport up to 30 ft to a visible unoccupied space.</p>"
+          },
+          "level": 2,
+          "school": "con",
+          "method": "spell",
+          "prepared": 2,
+          "properties": [
+            "vocal",
+            "somatic"
+          ],
+          "activation": {
+            "type": "bonus",
+            "value": null,
+            "condition": ""
+          },
+          "range": {
+            "units": "self"
+          },
+          "activities": {
+            "oZxy1WnC7Rb9vfZb": {
+              "_id": "oZxy1WnC7Rb9vfZb",
+              "type": "utility",
+              "activation": {
+                "type": "bonus",
+                "value": null,
+                "condition": ""
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "mz6u5mYFPlH7fhrI",
+        "name": "Web",
+        "type": "spell",
+        "img": "icons/svg/daze.svg",
+        "system": {
+          "description": {
+            "value": "<p>Dexterity save or be restrained by webbing (effect applied manually); the wizard maintains concentration.</p>"
+          },
+          "level": 2,
+          "school": "con",
+          "method": "spell",
+          "prepared": 2,
+          "properties": [
+            "vocal",
+            "somatic"
+          ],
+          "activation": {
+            "type": "action",
+            "value": null,
+            "condition": ""
+          },
+          "range": {
+            "value": 60,
+            "units": "ft"
+          },
+          "activities": {
+            "Z8kNJ813vzEZNzqV": {
+              "_id": "Z8kNJ813vzEZNzqV",
+              "type": "save",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "save": {
+                "ability": [
+                  "dex"
+                ],
+                "dc": {
+                  "calculation": "spellcasting",
+                  "formula": ""
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "SKyAkrV6XscMN5f1",
+        "name": "Vampiric Touch",
+        "type": "spell",
+        "img": "icons/svg/daze.svg",
+        "system": {
+          "description": {
+            "value": "<p>Melee spell attack, reach 5 ft. Hit: 3d6 necrotic. The wizard regains hit points equal to half the necrotic damage dealt.</p>"
+          },
+          "level": 3,
+          "school": "nec",
+          "method": "spell",
+          "prepared": 2,
+          "properties": [
+            "vocal",
+            "somatic"
+          ],
+          "activation": {
+            "type": "action",
+            "value": null,
+            "condition": ""
+          },
+          "range": {
+            "units": "touch"
+          },
+          "activities": {
+            "ZU3qccQX7ex7RYkA": {
+              "_id": "ZU3qccQX7ex7RYkA",
+              "type": "attack",
+              "activation": {
+                "type": "action",
+                "value": null,
+                "condition": ""
+              },
+              "attack": {
+                "flat": true,
+                "bonus": "7",
+                "type": {
+                  "value": "melee",
+                  "classification": "spell"
+                }
+              },
+              "damage": {
+                "includeBaseDamage": false,
+                "parts": [
+                  {
+                    "number": 3,
+                    "denomination": 6,
+                    "bonus": "0",
+                    "types": [
+                      "necrotic"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "YBF3ThQ3r7r0n630",
+        "name": "Animate Dead",
+        "type": "spell",
+        "img": "icons/svg/daze.svg",
+        "system": {
+          "description": {
+            "value": "<p>Casting time 1 minute. The wizard has already used this ritual to raise the zombies in his sanctum.</p>"
+          },
+          "level": 3,
+          "school": "nec",
+          "method": "spell",
+          "prepared": 2,
+          "properties": [
+            "vocal",
+            "somatic"
+          ],
+          "activation": {
+            "type": "minute",
+            "value": 1,
+            "condition": ""
+          },
+          "range": {
+            "units": "touch"
+          },
+          "activities": {
+            "2U3riVvb7HhzGvxu": {
+              "_id": "2U3riVvb7HhzGvxu",
+              "type": "utility",
+              "activation": {
+                "type": "minute",
+                "value": 1,
+                "condition": ""
+              }
+            }
+          }
+        }
+      }
+    ]
   }
 ]

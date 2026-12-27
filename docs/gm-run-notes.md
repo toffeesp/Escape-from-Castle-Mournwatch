@@ -1,6 +1,6 @@
 # GM Run Notes: Escape from Castle Mournwatch
 
-Version 2.3.3. Rules: D&D 2024 (5.5e), dnd5e system, Foundry VTT v14+. Party: 3–5 characters at level 3.
+Version 2.4.0. Rules: D&D 2024 (5.5e), dnd5e system, Foundry VTT v14+. Party: 3–5 characters at level 3.
 
 This guide covers setup, running each scene in order, puzzle answers, encounters, traps and hazards, and resets. Stat blocks are in `docs/encounters.md`. The GM room notes inside each scene carry the same detail at the table.
 
@@ -19,8 +19,8 @@ This guide covers setup, running each scene in order, puzzle answers, encounters
 - Activate **Castle Mournwatch** to start. Activate each Mournwatch Wood scene as the party reaches it, or use the Forest Trail "Go to" button (it moves everyone). Activate **Greymark — Under Siege** when the party leaves the Warden's Gate for the Wayfarer's Road.
 
 ### Macros and journals
-- Players need the **Use Script Macros** permission to run Vault Seals, Lantern Glade, Forest Trail and Greymark Rescue.
-- Run each macro once as GM first. This creates its state journal: "Vault Seals — State", "Lantern Glade — State", "Forest Trail — State" and "Greymark Rescue — State". The journals are created with Owner permission for players.
+- Players need the **Use Script Macros** permission to run Vault Seals, Lantern Glade, Forest Trail, Greymark Rescue and Shadowfen Boss Battle.
+- Run each macro once as GM first. This creates its state journal: "Vault Seals — State", "Lantern Glade — State", "Forest Trail — State", "Greymark Rescue — State" and "Shadowfen Boss Battle — State". The journals are created with Owner permission for players.
 - A connected GM client must be online for a puzzle solve to open a door or gate. If none is connected, the solve is still saved and you open it by hand.
 
 ### Party prep
@@ -31,7 +31,7 @@ This guide covers setup, running each scene in order, puzzle answers, encounters
 
 ### Materials to have open
 - `docs/encounters.md` (stat blocks and budgets).
-- The Forest Trail macro (for the forest scenes), the Lantern Glade macro and the Greymark Rescue macro (for Part 3).
+- The Forest Trail macro (for the forest scenes), the Lantern Glade macro, the Greymark Rescue macro (for Part 3) and the Shadowfen Boss Battle macro (for Part 4).
 - This file.
 
 ---
@@ -48,6 +48,9 @@ This guide covers setup, running each scene in order, puzzle answers, encounters
 | Poison needle trap | DC 15 Perception to spot, DC 15 Thieves' Tools to disable, DC 15 Constitution save, 2d6 poison on failure |
 | Sentient Spellbook | Never destroyed unless the party attacks it. Destroying it fails the mission. It wiped the party's memory of the castle. |
 | Warden's Favor | Earned by solving the Lantern Glade puzzle. Forcing the thorn gate earns no favor. |
+| Shadowfen Soul Ward | While 2+ Shadowfen Acolytes chant on the rune circles: Grand Wizard AC 17 and damage he takes reduced by 5 |
+| Grand Wizard phases | Phase 1 above 49 HP; Umbral Form at 49 HP or fewer (nonmagical B/P/S resistance, Umbral Bolt 3d6+3); dead at 0 HP |
+| Warden's Gate to Shadowfen | Greymark's north road continues to Shadowfen; the sanctum boss battle is the Part 4 finale |
 
 ---
 
@@ -58,6 +61,8 @@ The party wakes in the **Magic Room** of Castle Mournwatch with their memories o
 They leave through the castle, into the old **Mournwatch Wood**, and north along the Warden's Walk through five forest scenes. Each forest scene has a puzzle, a fight, or a choice. The Warden's Gate leads to the Wayfarer's Road and the village of Greymark, which ends Part 2.
 
 In **Part 3**, the party reaches Greymark on the way to Shadowfen to find the village invaded by zombies loosed from a Shadowfen corpse-cart. They must save as many of its 12 villagers as possible and stop the dead by destroying or consecrating the Necrotic Shard.
+
+In **Part 4**, the north road reaches Shadowfen and the party enters the Grand Wizard's sanctum to claim their bargain. The Grand Wizard means to take the Sentient Spellbook and turn the party into his dead. The finale is a boss battle against the Grand Wizard of Shadowfen, his chanting Acolytes and the Zombies rising from his crypt niches.
 
 The spellbook is awake from the start and is the source of the party's memory loss. It **helps or hinders as it sees fit** and can keep doing so through the whole adventure. Plan its behaviour in advance: each scene lists sample help and hinder actions in `docs/encounters.md`.
 
@@ -230,6 +235,73 @@ A **roaming Zombie** starts in the square at (1200,1030); the mill wheel or cart
 
 ---
 
+## 6c. Part 4: Shadowfen — The Grand Wizard's Sanctum (boss battle)
+
+**Read-aloud:** "The black doors of the sanctum swing open on a hall of obsidian and emerald fire. Six pillars march toward a tiered dais where the Grand Wizard of Shadowfen waits before a throne of glass. On the floor a vast ritual circle crawls with green light. Four hooded acolytes stand at rune circles around it, chanting in a hiss that echoes off the stone. On the dais, a tray of emerald vials glitters: the potions of transformation he promised you. The Grand Wizard smiles. 'You brought the book after all,' he says. 'The potions were never part of the bargain. Acolytes — begin the chorus. Rise, my dead.'"
+
+**Goal:** defeat the **Grand Wizard of Shadowfen**. Break the Acolytes' chorus to drop his **Soul Ward**, weather his **Umbral Form**, and end the ritual before the crypt niches empty. Activate **Shadowfen — The Grand Wizard's Sanctum** when the party leaves Greymark by the north road.
+
+### The room (one big battle map)
+- **Entrance (south):** double doors at (1150–1350, y 1900) onto the carpet runner. Two guardian statues at (950,1790) and (1550,1790) flank the way in; two green braziers at (1050,1750) and (1450,1750).
+- **Pillars:** six obsidian pillars at (650,650), (650,1050), (650,1450), (1850,650), (1850,1050) and (1850,1450). They block movement and line of sight and make Shadow Step anchors.
+- **Ritual circle:** centred at (1250,1100). **Rune circles** at (1000,850), (1500,850), (1000,1350), (1500,1350) — the Acolytes' chant stations.
+- **Crypt niches:** (350,750), (2150,750), (350,1350), (2150,1350) — a Zombie can rise in a free niche.
+- **Dais & throne:** the tiered dais fills the north end (tiers end at y 650, 610 and 570); the Shadow Throne is at (1250,332). The **Grand Wizard starts at (1250,470)**.
+- **Loot spots:** reading desk (480,430) — 2 rare Shadowfen tomes (150 gp); alchemy table (2020,430) — 4 potions of transformation + 2 potions of healing; tribute chest (2220,300) — 120 gp, Shadowfen signet, iron circlet (150 gp).
+- **Other features:** north-wall Eye of Shadowfen stained-glass window; shadow mirror at (2262,1080); embalming slab at (228,1080); crates and cobwebs in the south corners.
+
+### Starting positions and round flow
+| Side | Tokens |
+|---|---|
+| Boss | Grand Wizard of Shadowfen at (1250,470) |
+| Acolytes | 4 Shadowfen Acolytes on the four rune circles: (1000,850), (1500,850), (1000,1350), (1500,1350) |
+| Zombies | 4 Zombies at (350,750), (2150,750), (650,1650), (1850,1650) — use the existing Zombie actor |
+| Party | Through the south doors, on or below the carpet runner |
+
+1. **Acolytes.** On its turn an Acolyte standing on its rune circle uses its action to **chant** (it must keep using its action each round). If fewer than 2 Acolytes are chanting, free Acolytes attack with *Shadow Flame* (+4, 60 ft, 1d8+2 necrotic) or *inflict wounds* (+4, 2d10 necrotic, 2 slots).
+2. **Grand Wizard.** Acts on his initiative. Roll or assign initiative 20 for him so the fight opens before the party can burst him down.
+3. **End of round.** If 2+ Acolytes are chanting and the Grand Wizard lives, **one Zombie rises in a free crypt niche** (max 4 raised this way). The Shadowfen Boss Battle macro's **End round** button does this automatically while Soul Ward is active.
+
+### Soul Ward, the chorus and Umbral Form
+- **Soul Ward (derived, not a separately tracked buff):** while **2 or more Acolytes chant** and the Grand Wizard is not defeated, his AC is **17** and any damage he takes is reduced by **5**. With 4 Acolytes the party must silence **3** to switch the ward off; with 3 (the 3-PC scaling) they must silence **2**.
+- **Chant of Shadow:** ends if the Acolyte moves off its rune circle, is incapacitated, or stops. Killing or knocking out an Acolyte (22 HP, AC 12) ends it at once. Shoving an Acolyte off its circle ends the chant, but it can step back on with its movement and re-chant with its action on its turn.
+- **Umbral Form (49 HP or fewer):** the Grand Wizard gains resistance to bludgeoning, piercing and slashing from nonmagical attacks, his Umbral Bolt becomes 3d6+3 necrotic, and he can't be grappled, restrained or knocked prone. Radiant damage, magic weapons and spells still work normally.
+- **At 0 HP:** the Grand Wizard dies; the ritual collapses and **every remaining Zombie drops inert at the end of the round**. Award **2,400 XP** (2,200 with the 3-PC scaling). If the party flees through the south doors he does not follow beyond them.
+
+### Boss actions cheat sheet
+- **Umbral Bolt:** +7 ranged spell attack, 120 ft, 2d6+3 necrotic (3d6+3 in Umbral Form).
+- **Staff of Shadowfen:** +7 melee spell attack, 5 ft, 1d6+3 necrotic.
+- **Spellcasting (Int, DC 15, +7):** *magic missile* (1st, 4 slots), *shield* (1st, reaction), *hold person* / *misty step* / *web* (2nd, 3 slots), *vampiric touch* (3rd, 2 slots; heals half damage dealt), *animate dead* (already cast on these Zombies). Use the imported spell items; concentration and conditions are applied by hand.
+- **Shadow Step (bonus action):** teleport up to 30 ft to a visible unoccupied space in dim light or darkness — the shadow mirror, beside braziers, behind pillars, inside the crypt niches (GM's ruling).
+- **Legendary Resistance (2/day):** turn a failed save into a success.
+- **Legendary Actions (2 per round; one at a time at the end of another creature's turn):** Umbral Bolt (1), Shadow Step (1), Dread Command (2 — a Zombie or Acolyte within 30 ft moves up to its speed or makes one attack as a reaction).
+- **Pacing tip:** don't fire two Umbral Bolts every round. Mix in Shadow Step to escape melee and Dread Command to push Zombies onto the back line. At 3 PCs he has only 1 legendary action per round.
+
+### Scaling
+| Party | Grand Wizard HP | Acolytes | Starting Zombies | Legendary actions/round | Max raised |
+|---|---:|---:|---:|---:|---:|
+| 3 PCs | 80 | 3 (NW, NE, SW rune circles) | 2 at (350,750), (2150,750) | 1 | 2 |
+| 4 PCs | 99 | 4 | 4 (as printed) | 2 | 4 |
+| 5 PCs | 115 | 4 | 4 at start, +2 more at (1000,650) and (1500,650) on round 2 | 2 | 4 |
+
+Set the boss token's HP to the scaled maximum before the fight and put the extra 5-PC Zombies in the crypt niches or in reserve. Full stat blocks are in `docs/encounters.md`.
+
+### Running the Shadowfen Boss Battle macro
+- The GM runs the macro once first to create the **"Shadowfen Boss Battle — State"** journal (Owner permission for players). Players can run it to see the shared progress; only the GM sees the buttons.
+- **Boss phase:** Phase 1 — Grand Wizard / Phase 2 — Umbral Form (≤49 HP) / Defeated (0 HP). The chip and reminder text update; **Defeated** ends the Soul Ward and stops Zombie raising.
+- **Acolytes:** each of the four rows has **Chanting** / **Silent** buttons. Set an Acolyte to Silent when it is killed, knocked out, shoved off its circle or stops chanting. Soul Ward shows **Active** while 2+ are Chanting (or **Down** at 0–1) and the reminder text explains the current AC and damage reduction.
+- **End round:** advances the round and, if Soul Ward is active and fewer than 4 Zombies have risen, adds 1 to **Zombies risen** (place the Zombie token in a free crypt niche). **−1 risen / +1 risen** correct it by hand (for example if the party flees, you want a 5th corpse from the embalming slab, or you raised one outside the ritual).
+- **Reset all progress** (click twice) clears rounds, acolytes, phase and risen count for a replay.
+
+### Rewards
+- **Potions of transformation (4):** on the alchemy table at (2020,430) — each works as a Potion of Polymorph (wolf, raven or serpent form; 1 hour, concentration).
+- **Tribute chest (2220,300):** 120 gp in blackened Shadowfen coins, the Shadowfen signet ring and an iron circlet with an emerald (150 gp).
+- **Reading desk (480,430):** 2 rare Shadowfen tomes (150 gp to a wizard or sage).
+- **Staff of Shadowfen:** the boss's staff (uncommon; +1 to spell attacks, or a 1d6+1 necrotic melee spell attack — GM's choice).
+- **The Sentient Spellbook:** now free of Shadowfen's claim. Decide whether it gloats, bargains, leaves, or stays with the party.
+
+---
+
 ## 7. The Sentient Spellbook
 
 The book is the party's objective and it never stops being a wildcard.
@@ -258,6 +330,7 @@ The book is the party's objective and it never stops being a wildcard.
 | Forest: Lantern Glade | Elowen (non-combat) | — | Only if attacked. |
 | Forest: Warden's Gate | Hollow Warden (Awakened Tree) | 450 | Medium (3 PCs). Trial or combat. |
 | Village: Greymark | 10 Zombies + Corpse-Cart Husk | 950 raw | Staged in 5 buildings: Medium–Hard per wave. 7 Zombies / Husk 45 HP for 3 PCs. |
+| Sanctum: Shadowfen | Grand Wizard of Shadowfen + 4 Shadowfen Acolytes + 4 Zombies | 2,400 raw (4,800 adjusted) | Deadly finale by design. Acolytes chant (no damage) while Soul Ward holds. 3-PC scaling: 80 HP wizard, 3 Acolytes, 2 Zombies, 1 legendary action (2,200 raw). |
 
 Budgets for 3–5 PCs are in `docs/encounters.md`.
 
@@ -277,6 +350,7 @@ Budgets for 3–5 PCs are in `docs/encounters.md`.
 - **Lantern Glade:** GM Reset in the macro. It relocks the gate. It does not remove the Warden's Favor unless the GM clears it in the macro.
 - **Forest Trail:** clear progress from the macro's GM tools.
 - **Greymark Rescue:** "Reset all progress" in the macro's GM tools (click twice to confirm). Return surviving zombies and the shard to active by hand if you replay the scene.
+- **Shadowfen Boss Battle:** "Reset all progress" in the macro's GM tools (click twice to confirm). Remove the boss, acolyte and zombie tokens (and any raised zombies) and restore the boss's HP if you replay the fight.
 
 ### Known gaps and manual steps
 - **Forest fall damage** is not applied automatically. The GM applies it.
@@ -287,6 +361,7 @@ Budgets for 3–5 PCs are in `docs/encounters.md`.
 - **Hollow Warden** and **Elowen** are narrative. There is no automatic combat or parley flow.
 - The **Crypt Revenant's** max-HP reduction (Grave Touch) and **Spider Web** restraint are manual.
 - **Greymark** rescue status, round pressure, zombie escalation, the Necrotic Shard and the building hazards (oil lamp, mill wheel, hot forge, barricades) are all resolved at the table; the Greymark Rescue macro is a shared progress tracker, not an automated combat or hazard system.
+- **Shadowfen** boss abilities (Soul Ward's AC/damage reduction, Umbral Form, legendary actions, Spellcasting, Shadow Step and Dread Command), Acolyte chanting and Zombie raising are resolved at the table; the Shadowfen Boss Battle macro is a shared tracker (it derives Soul Ward from the Chanting/Silent buttons and counts Zombies raised on End round). It does not change actor HP, AC or tokens.
 
 ---
 
@@ -309,8 +384,9 @@ Budgets for 3–5 PCs are in `docs/encounters.md`.
 ## 11. Session Checklist
 
 **Before:**
-- [ ] Module on version 2.3.3 (or the latest release), imported with Replace if upgrading.
+- [ ] Module on version 2.4.0 (or the latest release), imported with Replace if upgrading.
 - [ ] If running Part 3, import the Greymark scene, Greymark Rescue macro and Part 3 actors with Replace if upgrading.
+- [ ] If running Part 4, import the Shadowfen scene, Shadowfen Boss Battle macro and the Part 4 actors (Grand Wizard of Shadowfen, Shadowfen Acolyte, Zombie) with Replace if upgrading.
 - [ ] Macros run once as GM; state journals exist.
 - [ ] Players have Use Script Macros.
 - [ ] PCs have assigned characters.
@@ -327,7 +403,8 @@ Budgets for 3–5 PCs are in `docs/encounters.md`.
 - [ ] Lantern Glade: Fox → Owl → Stag.
 - [ ] Warden's Gate: favor, trial or combat.
 - [ ] Greymark: run Greymark Rescue as GM once, stage the zombies, track the 12 villagers and resolve the Necrotic Shard.
+- [ ] Shadowfen: set the scaled boss HP, place the Grand Wizard (1250,470), Acolytes on the four rune circles and starting Zombies; run Shadowfen Boss Battle as GM once. Mark each Acolyte Chanting/Silent, set the boss phase, and use End round so raised Zombies are counted. Remember: 2+ chanters = Soul Ward (AC 17, −5 damage); Umbral Form at 49 HP; all Zombies drop when the boss dies.
 
 **After:**
-- [ ] Note what the party kept and what they lost, including the Greymark rescue score.
-- [ ] Reset hazards, the Forest Trail and Greymark Rescue for the next session, or keep them as they stand.
+- [ ] Note what the party kept and what they lost, including the Greymark rescue score and the Shadowfen outcome.
+- [ ] Reset hazards, the Forest Trail, Greymark Rescue and Shadowfen Boss Battle for the next session, or keep them as they stand.

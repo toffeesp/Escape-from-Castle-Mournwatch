@@ -3,10 +3,11 @@
 
    Imports the adventure content into the world: Castle Mournwatch and the
    Vault Seals puzzle macro (Part 1), the five Mournwatch Wood scenes and
-   the Lantern Glade and Forest Trail macros (Part 2), and Greymark under
-   siege with the Greymark Rescue macro (Part 3). The active GM is asked
-   once per module version. Existing documents are kept unless the GM chooses
-   to replace them.
+   the Lantern Glade and Forest Trail macros (Part 2), Greymark under
+   siege with the Greymark Rescue macro (Part 3), and the Grand Wizard of
+   Shadowfen boss battle in his sanctum with the Shadowfen Boss Battle
+   tracker (Part 4). The active GM is asked once per module version.
+   Existing documents are kept unless the GM chooses to replace them.
 
    Content:
      Part 1  Castle Mournwatch (scene), Vault Seals (macro)
@@ -15,6 +16,9 @@
              (scenes), Lantern Glade and Forest Trail (macros)
      Part 3  Greymark — Under Siege (scene), Greymark Rescue (macro)
              Actors: encounter NPCs and creatures (actors/encounters.json)
+     Part 4  Shadowfen — The Grand Wizard's Sanctum (scene),
+             Shadowfen Boss Battle (macro); actors: Grand Wizard of
+             Shadowfen, Shadowfen Acolyte, Zombie
 
    Console API (GM):
      game.castleMournwatch.open()     show the import dialog
@@ -81,6 +85,10 @@ const SCENES = [
   {
     key: "greymark", part: 3, name: "Greymark — Under Siege",
     file: "scenes/greymark-under-siege.json"
+  },
+  {
+    key: "shadowfen", part: 4, name: "Shadowfen — The Grand Wizard's Sanctum",
+    file: "scenes/shadowfen-sanctum.json"
   }
 ];
 
@@ -108,6 +116,12 @@ const MACROS = [
     file: "macros/greymark-rescue.js",
     aliases: ["Greymark Rescue", "greymark-rescue", "Greymark Under Siege"],
     img: "icons/svg/shield.svg"
+  },
+  {
+    key: "shadowfen-boss-battle", part: 4, name: "Shadowfen Boss Battle",
+    file: "macros/shadowfen-boss-battle.js",
+    aliases: ["Shadowfen Boss Battle", "shadowfen-boss-battle", "Shadowfen Boss", "Grand Wizard Boss Battle"],
+    img: "icons/svg/skull.svg"
   }
 ];
 
@@ -297,7 +311,7 @@ function dialogContent() {
     <div style="display:flex;flex-direction:column;gap:6px;max-height:60vh;overflow:auto;padding-right:4px">
       <p style="margin:0">Escape from Castle Mournwatch ${escapeText(moduleVersion())}</p>
       <p style="margin:0;font-size:.9em;opacity:.8">The party wakes in the Magic Room with their memory of the castle wiped by the Sentient Spellbook, which they agreed to steal for the Grand Wizard of Shadowfen in return for potions of transformation.</p>
-      <p style="margin:0;font-size:.9em;opacity:.8">Part 1 is the castle and Vault Seals. Part 2 adds the five Mournwatch Wood scenes, Lantern Glade and Forest Trail. Part 3 adds Greymark — Under Siege and the Greymark Rescue tracker. Scenes import with Observer ownership for players; change it per scene if you want a scene hidden.</p>
+      <p style="margin:0;font-size:.9em;opacity:.8">Part 1 is the castle and Vault Seals. Part 2 adds the five Mournwatch Wood scenes, Lantern Glade and Forest Trail. Part 3 adds Greymark — Under Siege and the Greymark Rescue tracker. Part 4 adds Shadowfen — The Grand Wizard's Sanctum, the Grand Wizard's boss battle and the Shadowfen Boss Battle tracker. Scenes import with Observer ownership for players; change it per scene if you want a scene hidden.</p>
       ${heading("Scenes")}
       ${sceneRows}
       ${heading("Macros")}

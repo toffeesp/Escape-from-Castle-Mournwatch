@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="78%">
+      <stop offset="0" stop-color="#0a1f1a"/><stop offset="1" stop-color="#050a0d"/>
+    </radialGradient>
+    <radialGradient id="field" cx="50%" cy="36%" r="76%">
+      <stop offset="0" stop-color="#1c6a4f"/><stop offset="1" stop-color="#081c17"/>
+    </radialGradient>
+    <linearGradient id="robe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f5b4c"/><stop offset="0.45" stop-color="#1c2f33"/><stop offset="1" stop-color="#0c1218"/>
+    </linearGradient>
+    <linearGradient id="hood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a6f5b"/><stop offset="1" stop-color="#101a20"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cdd8d2"/><stop offset="1" stop-color="#8fa39c"/>
+    </linearGradient>
+    <linearGradient id="staff" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6e5a3a"/><stop offset="0.5" stop-color="#2b2118"/><stop offset="1" stop-color="#0d0a08"/>
+    </linearGradient>
+    <radialGradient id="orb" cx="42%" cy="38%" r="65%">
+      <stop offset="0" stop-color="#f0fff6"/><stop offset="0.35" stop-color="#7dffc4"/><stop offset="0.75" stop-color="#1f9c68"/><stop offset="1" stop-color="#0a3a2a"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#7dffc4" stop-opacity=".45"/><stop offset="1" stop-color="#7dffc4" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="disc"><circle cx="256" cy="256" r="198"/></clipPath>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="214" fill="url(#field)"/>
+  <g clip-path="url(#disc)">
+    <circle cx="256" cy="256" r="170" fill="#ffffff" opacity=".03"/>
+    <!-- shadow tendrils rising behind the wizard -->
+    <g fill="none" stroke="#0b2a22" stroke-width="10" stroke-linecap="round" opacity=".85">
+      <path d="M122 430 Q98 352 140 286 Q168 240 138 188"/>
+      <path d="M390 430 Q412 352 372 280 Q346 236 378 184"/>
+      <path d="M170 420 Q140 360 172 318"/>
+      <path d="M342 420 Q372 356 342 312"/>
+    </g>
+    <g fill="none" stroke="#3fe0a0" stroke-width="3" stroke-linecap="round" opacity=".55">
+      <path d="M126 420 Q106 356 142 296"/>
+      <path d="M388 420 Q408 360 372 292"/>
+    </g>
+    <!-- cloak shoulders -->
+    <path d="M96 452 Q104 370 184 340 L328 340 Q408 372 418 452 Z" fill="url(#robe)" stroke="#060d0d" stroke-width="6" stroke-linejoin="round"/>
+    <!-- collar & emerald mantle -->
+    <path d="M182 342 Q218 384 256 386 Q294 384 330 342 L348 366 Q300 414 256 416 Q212 414 164 366 Z" fill="#133c33" stroke="#3fe0a0" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M256 392 L276 418 L256 444 L236 418 Z" fill="#7dffc4" stroke="#0d3a2a" stroke-width="4"/>
+    <circle cx="256" cy="418" r="7" fill="#eafff4"/>
+    <!-- gold trim clasp -->
+    <circle cx="216" cy="392" r="8" fill="#d9b45a" stroke="#6e5110" stroke-width="3"/>
+    <circle cx="296" cy="392" r="8" fill="#d9b45a" stroke="#6e5110" stroke-width="3"/>
+    <!-- raised collar wings -->
+    <path d="M176 344 L150 284 L214 326 Z" fill="#1c3d36" stroke="#08110f" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M336 344 L362 284 L298 326 Z" fill="#1c3d36" stroke="#08110f" stroke-width="5" stroke-linejoin="round"/>
+    <!-- hood silhouette -->
+    <path d="M158 262 Q154 132 256 112 Q358 132 354 262 Q352 326 300 356 Q256 376 212 356 Q160 326 158 262 Z" fill="url(#hood)" stroke="#070d0d" stroke-width="7" stroke-linejoin="round"/>
+    <!-- cowl shadow opening -->
+    <path d="M186 262 Q188 168 256 150 Q324 168 326 262 Q318 316 256 338 Q194 316 186 262 Z" fill="#07100e"/>
+    <!-- face -->
+    <path d="M200 264 Q198 198 256 184 Q314 198 312 264 Q308 316 256 330 Q204 316 200 264 Z" fill="url(#skin)" stroke="#3c4e48" stroke-width="4"/>
+    <!-- cheek hollows -->
+    <ellipse cx="222" cy="286" rx="12" ry="18" fill="#7a8c86" opacity=".5"/>
+    <ellipse cx="290" cy="286" rx="12" ry="18" fill="#7a8c86" opacity=".5"/>
+    <!-- brows -->
+    <path d="M204 238 Q226 220 250 238" fill="none" stroke="#25322e" stroke-width="9" stroke-linecap="round"/>
+    <path d="M308 238 Q286 220 262 238" fill="none" stroke="#25322e" stroke-width="9" stroke-linecap="round"/>
+    <!-- glowing eyes -->
+    <ellipse cx="228" cy="252" rx="18" ry="13" fill="#0a2018"/>
+    <ellipse cx="284" cy="252" rx="18" ry="13" fill="#0a2018"/>
+    <circle cx="228" cy="252" r="8" fill="#8dffc8"/>
+    <circle cx="284" cy="252" r="8" fill="#8dffc8"/>
+    <circle cx="226" cy="251" r="3.5" fill="#ffffff"/>
+    <circle cx="282" cy="251" r="3.5" fill="#ffffff"/>
+    <!-- nose & mouth -->
+    <path d="M256 262 L246 284 Q256 290 266 284 Z" fill="#70857f" stroke="#3c4e48" stroke-width="2"/>
+    <path d="M236 302 Q256 296 276 302 Q268 314 256 314 Q244 314 236 302 Z" fill="#2a1a1e" stroke="#3c4e48" stroke-width="2.5"/>
+    <!-- forehead rune -->
+    <path d="M256 196 L266 210 L256 224 L246 210 Z" fill="none" stroke="#3fe0a0" stroke-width="4"/>
+    <circle cx="256" cy="210" r="3.5" fill="#b9ffd6"/>
+    <!-- iron circlet with emerald -->
+    <path d="M190 214 Q256 186 322 214 L318 196 Q256 168 194 196 Z" fill="#2a2d33" stroke="#07090c" stroke-width="4"/>
+    <path d="M246 182 L256 158 L266 182 L256 196 Z" fill="#5fd68a" stroke="#0d3a2a" stroke-width="3"/>
+    <circle cx="256" cy="178" r="4" fill="#eafff4"/>
+    <!-- beard -->
+    <path d="M214 306 Q256 420 298 306 Q288 350 256 372 Q224 350 214 306 Z" fill="#c9d4cf" stroke="#5f716b" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M242 320 Q256 370 270 320" fill="none" stroke="#8fa39c" stroke-width="3"/>
+    <!-- staff with glowing orb (right side) -->
+    <g>
+      <circle cx="396" cy="182" r="74" fill="url(#halo)"/>
+      <path d="M404 438 L378 216" stroke="#06090a" stroke-width="13" stroke-linecap="round"/>
+      <path d="M404 438 L378 216" stroke="url(#staff)" stroke-width="8" stroke-linecap="round"/>
+      <path d="M388 200 Q368 176 382 150 Q396 126 424 132" fill="none" stroke="#2a1f16" stroke-width="12" stroke-linecap="round"/>
+      <path d="M388 200 Q368 176 382 150 Q396 126 424 132" fill="none" stroke="#8c6a3f" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="402" cy="154" r="24" fill="url(#orb)" stroke="#0c2f22" stroke-width="4"/>
+      <circle cx="395" cy="146" r="7" fill="#ffffff" opacity=".85"/>
+      <circle cx="424" cy="176" r="4" fill="#b9ffd6" opacity=".9"/>
+      <circle cx="446" cy="150" r="3" fill="#b9ffd6" opacity=".75"/>
+      <circle cx="370" cy="182" r="3" fill="#b9ffd6" opacity=".75"/>
+    </g>
+    <!-- left hand with crackling shadow -->
+    <path d="M142 396 Q132 352 158 330 Q176 344 168 372 Q188 356 196 374 Q186 400 166 416 Z" fill="#8fa39c" stroke="#3c4e48" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="156" cy="342" r="22" fill="url(#halo)"/>
+  </g>
+  <circle cx="256" cy="256" r="198" fill="none" stroke="#ffffff" stroke-opacity=".10" stroke-width="3"/>
+  <circle cx="256" cy="256" r="214" fill="none" stroke="#5fd68a" stroke-width="9"/>
+  <circle cx="256" cy="256" r="226" fill="none" stroke="#5fd68a" stroke-opacity=".28" stroke-width="2"/>
+</svg>
